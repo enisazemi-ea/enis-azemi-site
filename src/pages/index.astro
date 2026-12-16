@@ -1,0 +1,213 @@
+---
+import '@fontsource-variable/instrument-sans';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '../styles/global.css';
+import {
+  person, seo, chart, linkSheet, proof, campaigns, reviews, steps, services, tools, promises,
+} from '../data/site';
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+// Chart geometry: x runs 20 to 500, y maps DR 0 to 60 onto 200 to 20.
+const xs = chart.values.map((_, i) => 20 + (i * 480) / (chart.values.length - 1));
+const ys = chart.values.map((v) => 200 - v * 3);
+const line = xs.map((x, i) => `${x.toFixed(1)},${ys[i]}`).join(' ');
+const area = `${line} 500,200 20,200`;
+const first = chart.values[0];
+const last = chart.values[chart.values.length - 1];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: `${person.name} · ${person.role}`,
+  description: seo.description,
+  url: canonical,
+  email: person.email,
+  founder: { '@type': 'Person', name: person.name, sameAs: [person.linkedin, person.upwork] },
+  areaServed: 'Worldwide',
+  knowsLanguage: ['en', 'de', 'sq'],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="#top">{person.name}</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#results">Results</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#how">How it works</a>
+        <a href="#services">Services</a>
+      </nav>
+      <a class="btn btn-primary" href="#contact">Send your website</a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">Link building · Cold email outreach</p>
+        <h1>Stop buying links. <span class="accent">Earn the ones</span> that move rankings.</h1>
+        <p class="lead">
+          White-hat editorial backlinks, measured in Ahrefs and logged link by link in a sheet you can open at any time.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#contact">Send your website</a>
+          <a class="btn" href="#results">See the results</a>
+        </div>
+      </section>
+
+      <section class="section" style="padding-bottom: 96px">
+        <div class="wrap stage">
+          <figure class="card card-chart">
+            <figcaption class="card-head">
+              <span>{chart.label}</span>
+              <span class="gain">{chart.gain}</span>
+            </figcaption>
+            <svg class="chart" viewBox="0 0 520 220" role="img"
+              aria-label={`Line chart of Domain Rating rising from ${first} in ${chart.from} to ${last} in ${chart.to}`}>
+              <line x1="20" y1="200" x2="500" y2="200" stroke="#D5DCE6" />
+              <line x1="20" y1="140" x2="500" y2="140" stroke="#EDF1F4" />
+              <line x1="20" y1="80" x2="500" y2="80" stroke="#EDF1F4" />
+              <line x1="20" y1="20" x2="500" y2="20" stroke="#EDF1F4" />
+              <polygon points={area} fill="#0F766E" fill-opacity="0.1" />
+              <polyline points={line} fill="none" stroke="#0F766E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+              <circle cx={xs[0]} cy={ys[0]} r="5" fill="#0F766E" />
+              <circle cx={xs[xs.length - 1]} cy={ys[ys.length - 1]} r="5" fill="#0F766E" />
+              <text x="28" y={ys[0] + 22} fill="#14213D" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DR {first}</text>
+              <text x="436" y={ys[ys.length - 1] + 29} fill="#14213D" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DR {last}</text>
+            </svg>
+            <div class="chart-axis"><span>{chart.from}</span><span>{chart.note}</span><span>{chart.to}</span></div>
+          </figure>
+
+          <div class="card card-sheet">
+            <div class="card-head" style="align-items: center">
+              <span class="accent" style="font-weight: 600">Your link sheet</span>
+              <span class="pill">Shared with you</span>
+            </div>
+            <p class="sheet-title">{linkSheet.title}</p>
+            <ul class="sheet">
+              {linkSheet.rows.map((row) => (
+                <li><span>{row.site}</span><span class="meta">DR {row.dr} · <b>Live</b></span></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section proof">
+        <div class="wrap">
+          <h2>Top Rated Plus on Upwork, with a 100% Job Success Score.</h2>
+          <div class="grid grid-3">
+            {proof.map((item) => (
+              <div class:list={['tile', { dark: item.dark }]}><strong>{item.value}</strong>{item.label}</div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="results">
+        <div class="wrap">
+          <div class="head-row">
+            <h2>Six campaigns, by the numbers.</h2>
+            <a class="more" href={person.upwork} rel="noopener">See the full portfolio →</a>
+          </div>
+          <div class="grid grid-2">
+            {campaigns.map((c) => (
+              <article class="campaign">
+                <h3>{c.name}</h3>
+                <p>{c.summary}</p>
+                <div class="stats">
+                  {c.stats.map((s) => (<div><strong>{s.value}</strong><span>{s.label}</span></div>))}
+                </div>
+                <p class="note">{c.note}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="reviews">
+        <div class="wrap">
+          <h2>What clients say on Upwork.</h2>
+          <div class="grid grid-3">
+            {reviews.map((r) => (
+              <figure class="review">
+                <span class="score">5.0 / 5</span>
+                <blockquote>{r.quote}</blockquote>
+                <figcaption>{r.job}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p class="after"><a class="more" href={person.upwork} rel="noopener">Read every review on Upwork →</a></p>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <div class="wrap">
+          <h2>Approved by you. Built by hand.</h2>
+          <ol class="steps">
+            {steps.map((s) => (
+              <li>
+                <span class="tag">{s.tag}</span>
+                <div class="body"><strong>{s.title}</strong>{s.text}</div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="services">
+        <div class="wrap">
+          <h2>What I can help with.</h2>
+          <div class="grid grid-3">
+            {services.map((s) => (
+              <div class="service"><h3>{s.title}</h3><p>{s.text}</p></div>
+            ))}
+          </div>
+          <p class="tools">Tools: {tools.join(' · ')}</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap promise">
+          <h2>White-hat only. Every link accounted for.</h2>
+          <p>No PBNs, link farms or spam. If a site would not pass my own Ahrefs check, it does not get pitched.</p>
+          <ul class="checks">
+            {promises.map((p) => (<li>{p}</li>))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <h2>Stop renting authority. Start earning it.</h2>
+        <p>Send me your website and your goals. I will reply with the first link angles I would test.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={`mailto:${person.email}`}>{person.email}</a>
+          <a class="btn" href={person.upwork} rel="noopener">Hire me on Upwork</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span><strong>{person.name}</strong> · Link building and outreach · {person.location}</span>
+      <nav aria-label="Profiles">
+        <a href={person.upwork} rel="noopener">Upwork</a>
+        <a href={person.linkedin} rel="noopener">LinkedIn</a>
+      </nav>
+    </footer>
+  </body>
+</html>

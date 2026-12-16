@@ -1,0 +1,17 @@
+{
+  "name": "enis-azemi-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "latest",
+    "@fontsource-variable/instrument-sans": "latest",
+    "@fontsource/jetbrains-mono": "latest",
+    "astro": "latest"
+  }
+}
