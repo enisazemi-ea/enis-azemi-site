@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+import { person, ui, chart, linkSheet, campaigns, reviews, tools, type Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
+
+// Chart geometry: x runs 20 to 500, y maps DR 0 to 60 onto 200 to 20.
+const xs = chart.values.map((_, i) => 20 + (i * 480) / (chart.values.length - 1));
+const ys = chart.values.map((v) => 200 - v * 3);
+const line = xs.map((x, i) => `${x.toFixed(1)},${ys[i]}`).join(' ');
+const first = chart.values[0];
+const last = chart.values[chart.values.length - 1];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: `${person.name} · ${t.eyebrow}`,
+    description: t.seoDesc,
+    url: abs(lang === 'de' ? '/de/' : '/'),
+    email: person.email,
+    image: abs('/og.png'),
+    founder: { '@type': 'Person', name: person.name, sameAs: [person.linkedin, person.upwork] },
+    areaServed: 'Worldwide',
+    knowsLanguage: ['en', 'de', 'sq'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: t.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+<Base lang={lang} title={t.seoTitle} description={t.seoDesc} alternates jsonLd={jsonLd}>
+  <section class="hero">
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h1>{t.h1[0]} <span class="accent">{t.h1[1]}</span> {t.h1[2]}</h1>
+    <p class="lead">{t.lead}</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#contact">{t.cta}</a>
+      <a class="btn" href="#results">{t.seeResults}</a>
+    </div>
+  </section>
+
+  <section class="section" style="padding-bottom: 96px">
+    <div class="wrap stage">
+      <figure class="card card-chart">
+        <figcaption class="card-head">
+          <span>{t.chartLabel}</span>
+          <span class="gain">{chart.gain}</span>
+        </figcaption>
+        <svg class="chart" viewBox="0 0 520 220" role="img" aria-label={t.chartAlt}>
+          <line x1="20" y1="200" x2="500" y2="200" stroke="#D5DCE6" />
+          <line x1="20" y1="140" x2="500" y2="140" stroke="#EDF1F4" />
+          <line x1="20" y1="80" x2="500" y2="80" stroke="#EDF1F4" />
+          <line x1="20" y1="20" x2="500" y2="20" stroke="#EDF1F4" />
+          <polygon points={`${line} 500,200 20,200`} fill="#0F766E" fill-opacity="0.1" />
+          <polyline points={line} fill="none" stroke="#0F766E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+          <circle cx={xs[0]} cy={ys[0]} r="5" fill="#0F766E" />
+          <circle cx={xs[xs.length - 1]} cy={ys[ys.length - 1]} r="5" fill="#0F766E" />
+          <text x="28" y={ys[0] + 22} fill="#14213D" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DR {first}</text>
+          <text x="436" y={ys[ys.length - 1] + 29} fill="#14213D" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DR {last}</text>
+        </svg>
+        <div class="chart-axis"><span>{chart.from[lang]}</span><span>{chart.note[lang]}</span><span>{chart.to[lang]}</span></div>
+      </figure>
+
+      <div class="card card-sheet">
+        <div class="card-head" style="align-items: center">
+          <span class="accent" style="font-weight: 600">{t.sheetLabel}</span>
+          <span class="pill">{t.shared}</span>
+        </div>
+        <p class="sheet-title">{t.sheetTitle}</p>
+        <ul class="sheet">
+          {linkSheet.map((row) => (
+            <li><span>{row.site}</span><span class="meta">DR {row.dr} · <b>{t.live}</b></span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section proof">
+    <div class="wrap">
+      <h2>{t.proofTitle}</h2>
+      <div class="grid grid-3">
+        {t.proof.map((item, i) => (
+          <div class:list={['tile', { dark: i === 2 }]}><strong>{item.value}</strong>{item.label}</div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="results">
+    <div class="wrap">
+      <div class="head-row">
+        <h2>{t.resultsTitle}</h2>
+        <a class="more" href={person.upwork} rel="noopener">{t.portfolio}</a>
+      </div>
+      <div class="grid grid-2">
+        {campaigns.map((c) => (
+          <article class="campaign">
+            <p class="tag">{c.tag[lang]}</p>
+            <h3><a href={`${base}/work/${c.slug}/`}>{c.name}</a></h3>
+            <p>{c.summary[lang]}</p>
+            <div class="stats">
+              {c.stats.map((s) => (<div><strong>{s.value}</strong><span>{s.label[lang]}</span></div>))}
+            </div>
+            <p class="note">{c.note[lang]}</p>
+            <a class="more case-link" href={`${base}/work/${c.slug}/`} aria-label={`${t.readCase} ${c.name}`}>{t.readCase}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews">
+    <div class="wrap">
+      <h2>{t.reviewsTitle}</h2>
+      <div class="grid grid-3">
+        {reviews.map((r) => (
+          <figure class="review">
+            <span class="score" aria-label="5.0 / 5">★★★★★ <span>5.0</span></span>
+            <blockquote lang="en">{r.quote}</blockquote>
+            <figcaption>
+              {r.name && <strong>{r.name}{r.company && `, ${r.company}`}</strong>}
+              <span>{r.job[lang]}</span>
+              <span class="verified">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                {t.verified} · {r.period[lang]}
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="after"><a class="more" href={person.upwork} rel="noopener">{t.allReviews}</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <h2>{t.howTitle}</h2>
+      <ol class="steps">
+        {t.steps.map((s) => (
+          <li>
+            <span class="tag">{s.tag}</span>
+            <div class="body"><strong>{s.title}</strong>{s.text}</div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <h2>{t.servicesTitle}</h2>
+      <div class="grid grid-3">
+        {t.services.map((s) => (
+          <div class="service"><h3>{s.title}</h3><p>{s.text}</p></div>
+        ))}
+      </div>
+      <p class="tools">{t.toolsLabel}: {tools.join(' · ')}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap promise">
+      <h2>{t.promiseTitle}</h2>
+      <p>{t.promiseText}</p>
+      <ul class="checks">
+        {t.promises.map((p) => (<li>{p}</li>))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap faq-wrap">
+      <h2>{t.faqTitle}</h2>
+      <div class="faq">
+        {t.faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-copy">
+        <h2>{t.contactTitle}</h2>
+        <p>{t.contactText}</p>
+        <p class="alt">
+          {t.orEmail} <a class="more" href={`mailto:${person.email}`}>{person.email}</a>
+        </p>
+        <div class="btn-row start">
+          {person.bookingUrl && <a class="btn btn-primary" href={person.bookingUrl} rel="noopener">{t.book}</a>}
+          <a class="btn" href={person.upwork} rel="noopener">{t.hire}</a>
+        </div>
+      </div>
+      <form class="form" action={`https://formsubmit.co/${person.email}`} method="POST">
+        <input type="hidden" name="_subject" value={t.form.subject} />
+        <input type="hidden" name="_next" value={abs(lang === 'de' ? '/de/danke/' : '/thanks/')} />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label>{t.form.name}<input type="text" name="name" autocomplete="name" required /></label>
+        <label>{t.form.email}<input type="email" name="email" autocomplete="email" required /></label>
+        <label>{t.form.website}<input type="text" name="website" inputmode="url" placeholder="example.com" required /></label>
+        <label>{t.form.goal}<textarea name="message" rows="4" required></textarea></label>
+        <button class="btn btn-primary" type="submit">{t.form.send}</button>
+      </form>
+    </div>
+  </section>
+</Base>

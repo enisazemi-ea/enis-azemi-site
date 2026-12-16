@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import { campaigns, chart, person, ui } from '../../data/site';
+
+export function getStaticPaths() {
+  return campaigns.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+
+const { c } = Astro.props;
+const t = ui.en;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const title = `${c.name}: ${c.stats.map((s) => `${s.value} ${s.label.en}`).join(', ')} | ${person.name}`;
+const showChart = c.slug === 'qr-code-saas';
+
+const xs = chart.values.map((_, i) => 20 + (i * 480) / (chart.values.length - 1));
+const ys = chart.values.map((v) => 200 - v * 3);
+const line = xs.map((x, i) => `${x.toFixed(1)},${ys[i]}`).join(' ');
+const others = campaigns.filter((o) => o.slug !== c.slug).slice(0, 3);
+---
+<Base title={title} description={`${c.brief} ${c.result}`.slice(0, 300)}>
+  <article class="case">
+    <div class="wrap narrow">
+      <a class="more" href={`${base}/#results`}>{t.caseBack}</a>
+      <p class="eyebrow" style="margin-top: 32px">{c.tag.en}</p>
+      <h1>{c.name}</h1>
+      <div class="stats big">
+        {c.stats.map((s) => (<div><strong>{s.value}</strong><span>{s.label.en}</span></div>))}
+      </div>
+
+      {showChart && (
+        <figure class="card card-chart case-chart">
+          <figcaption class="card-head"><span>{t.chartLabel}</span><span class="gain">{chart.gain}</span></figcaption>
+          <svg class="chart" viewBox="0 0 520 220" role="img" aria-label={t.chartAlt}>
+            <line x1="20" y1="200" x2="500" y2="200" stroke="#D5DCE6" />
+            <line x1="20" y1="140" x2="500" y2="140" stroke="#EDF1F4" />
+            <line x1="20" y1="80" x2="500" y2="80" stroke="#EDF1F4" />
+            <line x1="20" y1="20" x2="500" y2="20" stroke="#EDF1F4" />
+            <polygon points={`${line} 500,200 20,200`} fill="#0F766E" fill-opacity="0.1" />
+            <polyline points={line} fill="none" stroke="#0F766E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+          </svg>
+          <div class="chart-axis"><span>{chart.from.en}</span><span>{chart.note.en}</span><span>{chart.to.en}</span></div>
+        </figure>
+      )}
+
+      <h2>{t.caseBrief}</h2>
+      <p class="prose">{c.brief}</p>
+
+      <h2>{t.caseApproach}</h2>
+      <ul class="checks one">
+        {c.approach.map((a) => <li>{a}</li>)}
+      </ul>
+
+      <h2>{t.caseResult}</h2>
+      <p class="prose">{c.result}</p>
+
+      <h2>{t.casePlacements}</h2>
+      <ul class="placements">
+        {c.placements.map((p) => (
+          <li>
+            {p.dr && <span class="dr">DR {p.dr}</span>}
+            <div><strong>{p.site}</strong>{p.detail && <span>{p.detail}</span>}</div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </article>
+
+  <section class="section" id="contact">
+    <div class="wrap promise case-cta">
+      <h2>{t.caseCta}</h2>
+      <p>{t.contactText}</p>
+      <div class="btn-row start">
+        <a class="btn btn-primary" href={`${base}/#contact`}>{t.cta}</a>
+        <a class="btn" href={person.upwork} rel="noopener">{t.hire}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>More campaigns</h2>
+      <div class="grid grid-3">
+        {others.map((o) => (
+          <a class="campaign link-card" href={`${base}/work/${o.slug}/`}>
+            <p class="tag">{o.tag.en}</p>
+            <h3>{o.name}</h3>
+            <div class="stats">
+              <div><strong>{o.stats[0].value}</strong><span>{o.stats[0].label.en}</span></div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

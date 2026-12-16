@@ -6,5 +6,5 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: process.env.SITE_URL || 'https://enisazemi-ea.github.io',
   base: process.env.BASE_PATH || '/',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !/\/(thanks|danke)\/$/.test(page) })],
 });

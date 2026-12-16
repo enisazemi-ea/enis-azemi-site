@@ -1,0 +1,107 @@
+---
+import '@fontsource-variable/instrument-sans';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '../styles/global.css';
+import { person, ui, type Lang } from '../data/site';
+
+interface Props {
+  lang?: Lang;
+  title: string;
+  description: string;
+  alternates?: boolean; // true when the page exists in both languages
+  noindex?: boolean;
+  jsonLd?: object[];
+}
+const { lang = 'en', title, description, alternates = false, noindex = false, jsonLd = [] } = Astro.props;
+const t = ui[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const home = lang === 'de' ? `${base}/de/` : `${base}/`;
+const links = [
+  { href: `${home}#results`, label: t.nav.results },
+  { href: `${home}#reviews`, label: t.nav.reviews },
+  { href: `${home}#how`, label: t.nav.how },
+  { href: `${home}#services`, label: t.nav.services },
+  { href: `${home}#faq`, label: t.nav.faq },
+];
+const other = lang === 'de' ? { href: `${base}/`, label: 'EN', name: 'English' } : { href: `${base}/de/`, label: 'DE', name: 'Deutsch' };
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {alternates && (
+      <>
+        <link rel="alternate" hreflang="en" href={abs('/')} />
+        <link rel="alternate" hreflang="de" href={abs('/de/')} />
+        <link rel="alternate" hreflang="x-default" href={abs('/')} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={person.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={abs('/og.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={abs('/og.png')} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    {jsonLd.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href={home}>{person.name}</a>
+      <nav class="nav" aria-label="Sections">
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+      <div class="header-end">
+        <a class="lang" href={other.href} hreflang={other.label.toLowerCase()} aria-label={other.name}>{other.label}</a>
+        <a class="btn btn-primary header-cta" href={`${home}#contact`}>{t.cta}</a>
+        <details class="menu">
+          <summary aria-label={t.menu}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </summary>
+          <nav aria-label={t.menu}>
+            {links.map((l) => <a href={l.href}>{l.label}</a>)}
+            <a href={other.href}>{other.name}</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="top"><slot /></main>
+
+    <footer class="footer">
+      <span><strong>{person.name}</strong> · {t.footer}</span>
+      <nav aria-label="Profiles">
+        <a href={person.upwork} rel="noopener">Upwork</a>
+        <a href={person.linkedin} rel="noopener">LinkedIn</a>
+        <a href={other.href}>{other.name}</a>
+      </nav>
+    </footer>
+
+    <a class="sticky-cta btn btn-primary" href={`${home}#contact`}>{t.cta}</a>
+
+    <script is:inline>
+      // Close the phone menu after a link is tapped.
+      document.querySelectorAll('.menu nav a').forEach((a) =>
+        a.addEventListener('click', () => a.closest('details').removeAttribute('open'))
+      );
+      // Hide the sticky button while the contact section is on screen.
+      const contact = document.getElementById('contact');
+      const sticky = document.querySelector('.sticky-cta');
+      if (contact && sticky && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => sticky.classList.toggle('is-hidden', e.isIntersecting)).observe(contact);
+      }
+    </script>
+  </body>
+</html>

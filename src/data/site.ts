@@ -1,180 +1,513 @@
-// All site copy and numbers live here. Edit this file to update the page.
+// All site copy and numbers live here. Edit this file to update the pages.
+
+export type Lang = 'en' | 'de';
 
 export const person = {
   name: 'Enis Azemi',
-  role: 'Link building and cold email outreach',
   email: 'azemienis@gmail.com',
   upwork: 'https://www.upwork.com/freelancers/~01da220b9fb2a543fb',
   linkedin: 'https://www.linkedin.com/in/enis-azemi/',
-  location: 'New York, US Eastern Time',
-};
-
-export const seo = {
-  title: 'Enis Azemi | White-Hat Link Building and Cold Email Outreach',
-  description:
-    'White-hat editorial backlinks and cold email outreach for e-commerce brands, SaaS, local businesses and agencies. Top Rated Plus on Upwork with a 100% Job Success Score.',
+  // Paste a scheduling link here (Calendly, Cal.com, Google Calendar) to show a "Book a call" button.
+  bookingUrl: '',
 };
 
 // Monthly Domain Rating for qrcodeveloper.com, from Ahrefs.
 export const chart = {
-  label: 'QR code SaaS tool · Domain Rating (Ahrefs)',
   gain: '+47 DR',
-  from: 'Sep 2024',
-  to: 'Oct 2025',
-  note: '23+ links',
+  from: { en: 'Sep 2024', de: 'Sep. 2024' },
+  to: { en: 'Oct 2025', de: 'Okt. 2025' },
+  note: { en: '23+ links', de: '23+ Links' },
   values: [12, 14, 17, 21, 21, 27, 30, 33, 39, 44, 47, 55, 57, 59],
 };
 
-export const linkSheet = {
-  title: 'Enterprise software campaign',
-  rows: [
-    { site: 'techbullion.com', dr: 81 },
-    { site: 'analyticsinsight.net', dr: 80 },
-    { site: 'educba.com', dr: 75 },
-    { site: 'roboticsandautomationnews.com', dr: 74 },
-    { site: 'businesscloud.co.uk', dr: 73 },
-  ],
-};
-
-export const proof = [
-  { value: '19', label: 'jobs completed on Upwork' },
-  { value: '4+ yrs', label: 'with SEO and marketing agencies' },
-  { value: '1,650 h', label: 'for one US agency, both contracts rated 5.0', dark: true },
-];
-
-export const campaigns = [
-  {
-    name: 'QR code SaaS tool',
-    summary: 'Contextual link insertions on SaaS, marketing and e-commerce blogs.',
-    stats: [
-      { value: '12 → 59', label: 'Domain Rating' },
-      { value: '23+', label: 'live links' },
-    ],
-    note: '13 months · educba.com · opencart.com · engagebay.com',
-  },
-  {
-    name: 'Kiss Me in Paris',
-    summary: 'Wedding, lifestyle and travel publications in English and French.',
-    stats: [
-      { value: '43 → 50', label: 'Domain Rating' },
-      { value: '20', label: 'live links' },
-    ],
-    note: '4 months · kulfiy.com DR 74 · anationofmoms.com DR 58',
-  },
-  {
-    name: 'Enterprise software company',
-    summary: 'Dofollow links to finance and manufacturing pages.',
-    stats: [
-      { value: '13', label: 'live links' },
-      { value: '11 of 13', label: 'on DR 68+ sites' },
-    ],
-    note: 'techbullion.com DR 81 · analyticsinsight.net DR 80',
-  },
-  {
-    name: 'WOW Remote Teams',
-    summary: 'Editorial links on HR and recruitment publications.',
-    stats: [
-      { value: '11', label: 'live links' },
-      { value: 'DR 76', label: 'top placement' },
-    ],
-    note: 'Since July 2026 · thehrdirector.com · manatal.com DR 72',
-  },
-  {
-    name: 'Flying Cat Marketing',
-    summary: 'A monthly link quota for a B2B SaaS SEO agency.',
-    stats: [
-      { value: '14', label: 'live links' },
-      { value: '2 months', label: 'to deliver' },
-    ],
-    note: 'raptorkit.com DR 77 · aicontentfy.com DR 73',
-  },
-  {
-    name: 'Western Pavers and Amaalah',
-    summary: 'Consistent citations and profiles for two brands.',
-    stats: [
-      { value: '73', label: 'live listings' },
-      { value: 'DR 91', label: 'top placement' },
-    ],
-    note: 'producthunt.com DR 91 · hackernoon.com DR 88',
-  },
-];
-
-// Excerpts quoted word for word from Upwork client feedback.
-export const reviews = [
-  {
-    quote:
-      'He secured quality placements on relevant, real-traffic sites through genuine manual outreach.',
-    job: 'Off-page SEO and backlink building',
-  },
-  {
-    quote:
-      'He was reliable, communicated clearly, and delivered what he said he would without needing to be chased.',
-    job: 'White-hat link building',
-  },
-  {
-    quote:
-      'He broke down complex technical SEO issues into a clear, prioritized action plan so I know exactly what to fix first.',
-    job: '1-on-1 Ahrefs training',
-  },
-  {
-    quote:
-      'Enis has been a tremendous help in setting up our backlink outreach strategy. He brings a wealth of outreach experience to the table.',
-    job: 'German-speaking outreach for a B2B SEO agency',
-  },
-  {
-    quote:
-      'He consistently delivered quality work on time, and his deep knowledge of SEO and off-page strategies really made a difference.',
-    job: 'SEO backlink manager',
-  },
-  {
-    quote: 'Very much enjoyed the laughs and the backlinks and responsiveness. Merci',
-    job: 'Kiss Me in Paris',
-  },
-];
-
-export const steps = [
-  {
-    tag: 'Step 01',
-    title: 'Audit and plan',
-    text: 'Competitor backlink analysis, target pages and anchors agreed before anything goes out.',
-  },
-  {
-    tag: 'Step 02',
-    title: 'Prospects you approve',
-    text: 'Every site is checked in Ahrefs for real traffic, relevance and a clean link profile.',
-  },
-  {
-    tag: 'Step 03',
-    title: 'Manual outreach',
-    text: 'Personal pitches to real editors and site owners, in English and German.',
-  },
-  {
-    tag: 'Every week',
-    title: 'Live links, logged',
-    text: 'Each placement lands in your sheet with its anchor, target page and DR, plus a weekly update.',
-  },
-];
-
-export const services = [
-  {
-    title: 'Link building',
-    text: 'Guest posts, niche edits, resource pages, broken link building, expert quotes, local citations and digital PR.',
-  },
-  {
-    title: 'Cold email outreach',
-    text: 'Campaigns and follow-up sequences in Instantly, contact sourcing with Hunter and Snov, and pipeline tracking.',
-  },
-  {
-    title: 'SEO support',
-    text: 'Technical and on-page audits, keyword research, internal linking plans and competitor backlink analysis.',
-  },
+export const linkSheet = [
+  { site: 'techbullion.com', dr: 81 },
+  { site: 'analyticsinsight.net', dr: 80 },
+  { site: 'educba.com', dr: 75 },
+  { site: 'roboticsandautomationnews.com', dr: 74 },
+  { site: 'businesscloud.co.uk', dr: 73 },
 ];
 
 export const tools = ['Ahrefs', 'Semrush', 'Moz', 'Instantly', 'Hunter', 'Snov', 'Google Analytics'];
 
-export const promises = [
-  'Every prospect, pitch and live link in a shared Google Sheet',
-  'Weekly updates without being asked',
-  'Targets approved by you before outreach starts',
-  'Outreach in English and German',
+type L = Record<Lang, string>;
+
+export interface Campaign {
+  slug: string;
+  name: string;
+  tag: L;
+  summary: L;
+  stats: { value: string; label: L }[];
+  note: L;
+  // Case study page (English).
+  brief: string;
+  approach: string[];
+  result: string;
+  placements: { site: string; dr?: number; detail?: string }[];
+}
+
+export const campaigns: Campaign[] = [
+  {
+    slug: 'qr-code-saas',
+    name: 'QR code SaaS tool',
+    tag: { en: 'SaaS · Link insertions', de: 'SaaS · Link-Platzierungen' },
+    summary: {
+      en: 'Contextual link insertions on SaaS, marketing and e-commerce blogs.',
+      de: 'Kontextuelle Link-Platzierungen auf SaaS-, Marketing- und E-Commerce-Blogs.',
+    },
+    stats: [
+      { value: '12 → 59', label: { en: 'Domain Rating', de: 'Domain Rating' } },
+      { value: '23+', label: { en: 'live links', de: 'Live-Links' } },
+    ],
+    note: {
+      en: '13 months · educba.com · opencart.com · engagebay.com',
+      de: '13 Monate · educba.com · opencart.com · engagebay.com',
+    },
+    brief:
+      'A QR code generator SaaS needed authority in a competitive niche, with links from SaaS, marketing and e-commerce blogs to its homepage and use-case guides.',
+    approach: [
+      'Sourced, vetted and negotiated contextual link insertions.',
+      'Checked every prospect in Ahrefs for real traffic, relevance and a clean link profile.',
+      'Wrote each insertion sentence to fit the article and matched the anchor to the most relevant page.',
+    ],
+    result:
+      'Domain Rating grew from 12 to 59 in 13 months, measured in Ahrefs, with 23+ live links.',
+    placements: [
+      { site: 'educba.com' },
+      { site: 'webdew.com' },
+      { site: 'cs-cart.com' },
+      { site: 'opencart.com' },
+      { site: 'engagebay.com' },
+    ],
+  },
+  {
+    slug: 'kiss-me-in-paris',
+    name: 'Kiss Me in Paris',
+    tag: { en: 'Local business · Paris', de: 'Lokales Unternehmen · Paris' },
+    summary: {
+      en: 'Wedding, lifestyle and travel publications in English and French.',
+      de: 'Hochzeits-, Lifestyle- und Reisemagazine auf Englisch und Französisch.',
+    },
+    stats: [
+      { value: '43 → 50', label: { en: 'Domain Rating', de: 'Domain Rating' } },
+      { value: '20', label: { en: 'live links', de: 'Live-Links' } },
+    ],
+    note: {
+      en: '4 months · kulfiy.com DR 74 · anationofmoms.com DR 58',
+      de: '4 Monate · kulfiy.com DR 74 · anationofmoms.com DR 58',
+    },
+    brief:
+      'Kiss Me in Paris plans proposals and weddings. The goal was to raise authority for its proposal and wedding planner pages with links from lifestyle, wedding and travel sites.',
+    approach: [
+      'Targeted wedding, parenting, beauty and travel publications in English and French.',
+      'Matched every link to the most relevant service page.',
+    ],
+    result:
+      'Domain Rating grew from 43 to 50 in four months with 20 links. A sister site, photographer.paris, went from DR 0 to 15 with 8 links in one month.',
+    placements: [
+      { site: 'kulfiy.com', dr: 74 },
+      { site: 'anationofmoms.com', dr: 58 },
+      { site: 'daysofadomesticdad.com', dr: 51 },
+      { site: 'valeurnette.fr', dr: 50 },
+    ],
+  },
+  {
+    slug: 'enterprise-software',
+    name: 'Enterprise software company',
+    tag: { en: 'Enterprise software · Guest posts', de: 'Unternehmenssoftware · Gastbeiträge' },
+    summary: {
+      en: 'Dofollow links to finance and manufacturing pages.',
+      de: 'Dofollow-Links auf Finanz- und Fertigungsseiten.',
+    },
+    stats: [
+      { value: '13', label: { en: 'live links', de: 'Live-Links' } },
+      { value: '11 of 13', label: { en: 'on DR 68+ sites', de: 'auf Seiten mit DR 68+' } },
+    ],
+    note: {
+      en: 'techbullion.com DR 81 · analyticsinsight.net DR 80',
+      de: 'techbullion.com DR 81 · analyticsinsight.net DR 80',
+    },
+    brief:
+      'An enterprise software company needed dofollow links from high-authority B2B tech publications to its finance and manufacturing pages.',
+    approach: [
+      'Worked from the client keyword map of about 250 terms.',
+      'Proposed every placement with the exact sentence, anchor and target page for client approval.',
+      'Wrote guest articles where needed and spaced links over time.',
+    ],
+    result: '13 live dofollow links, 11 of them on DR 68+ sites.',
+    placements: [
+      { site: 'techbullion.com', dr: 81, detail: 'Anchor: "Banking software development"' },
+      { site: 'analyticsinsight.net', dr: 80, detail: 'Anchor: "agentic AI in manufacturing"' },
+      { site: 'educba.com', dr: 75, detail: 'Anchor: "financial software development"' },
+      { site: 'roboticsandautomationnews.com', dr: 74, detail: 'Anchor: "predictive maintenance in automotive"' },
+      { site: 'businesscloud.co.uk', dr: 73, detail: 'Anchor: "Custom banking software development"' },
+    ],
+  },
+  {
+    slug: 'wow-remote-teams',
+    name: 'WOW Remote Teams',
+    tag: { en: 'Staffing · Editorial links', de: 'Personalvermittlung · Redaktionelle Links' },
+    summary: {
+      en: 'Editorial links on HR and recruitment publications.',
+      de: 'Redaktionelle Links in HR- und Recruiting-Publikationen.',
+    },
+    stats: [
+      { value: '11', label: { en: 'live links', de: 'Live-Links' } },
+      { value: 'DR 76', label: { en: 'top placement', de: 'beste Platzierung' } },
+    ],
+    note: {
+      en: 'Since July 2026 · thehrdirector.com · manatal.com DR 72',
+      de: 'Seit Juli 2026 · thehrdirector.com · manatal.com DR 72',
+    },
+    brief:
+      'WOW Remote Teams is a US nearshore staffing agency that helps companies hire talent in Latin America. The goal was to earn relevant links from HR, recruitment and business publications.',
+    approach: [
+      'Researched existing articles on staffing, hiring and remote work.',
+      'Pitched editors a single sentence that fit naturally into each article.',
+      'Tracked every pitch, placement and anchor in a shared Google Sheet.',
+    ],
+    result: '11 live links since July 2026.',
+    placements: [
+      { site: 'thehrdirector.com', dr: 76, detail: 'Anchor: "nearshore recruitment agency"' },
+      { site: 'agilityportal.io', dr: 74, detail: 'Anchor: "hire virtual assistant"' },
+      { site: 'manatal.com', dr: 72, detail: 'Anchor: "remote LATAM talent"' },
+      { site: 'projectmanagers.net', dr: 70, detail: 'Anchor: "nearshore staffing"' },
+      { site: 'peoplebox.ai', dr: 63, detail: 'Anchor: "hiring virtual assistants in LATAM"' },
+    ],
+  },
+  {
+    slug: 'flying-cat-marketing',
+    name: 'Flying Cat Marketing',
+    tag: { en: 'B2B SaaS SEO agency', de: 'B2B-SaaS-SEO-Agentur' },
+    summary: {
+      en: 'A monthly link quota for a B2B SaaS SEO agency.',
+      de: 'Ein monatliches Link-Kontingent für eine B2B-SaaS-SEO-Agentur.',
+    },
+    stats: [
+      { value: '14', label: { en: 'live links', de: 'Live-Links' } },
+      { value: '2 months', label: { en: 'to deliver', de: 'bis zur Lieferung' } },
+    ],
+    note: {
+      en: 'raptorkit.com DR 77 · aicontentfy.com DR 73',
+      de: 'raptorkit.com DR 77 · aicontentfy.com DR 73',
+    },
+    brief:
+      'Flying Cat Marketing is a B2B SaaS SEO agency. The brief was a monthly link quota pointing to its "SaaS SEO agencies" page, from sites relevant to SaaS, marketing and SEO.',
+    approach: [
+      'Built a prospect list of SaaS and marketing blogs and pitched contextual placements.',
+      'Had every target approved by the client before outreach.',
+      'Logged all links with anchor, target page, DR and traffic.',
+    ],
+    result: '14 live links in two months.',
+    placements: [
+      { site: 'raptorkit.com', dr: 77, detail: 'Anchor: "SEO for SaaS article"' },
+      { site: 'aicontentfy.com', dr: 73, detail: 'Anchor: "SEO guide"' },
+      { site: 'webdew.com', dr: 70, detail: 'Anchor: "SaaS marketing agency"' },
+      { site: 'leadgenapp.io', dr: 66, detail: 'Roundup: "12 best SaaS content marketing agencies"' },
+    ],
+  },
+  {
+    slug: 'western-pavers-amaalah',
+    name: 'Western Pavers and Amaalah',
+    tag: { en: 'Local SEO · Citations', de: 'Lokale SEO · Verzeichniseinträge' },
+    summary: {
+      en: 'Consistent citations and profiles for two brands.',
+      de: 'Einheitliche Verzeichniseinträge und Profile für zwei Marken.',
+    },
+    stats: [
+      { value: '73', label: { en: 'live listings', de: 'Live-Einträge' } },
+      { value: 'DR 91', label: { en: 'top placement', de: 'beste Platzierung' } },
+    ],
+    note: {
+      en: 'producthunt.com DR 91 · hackernoon.com DR 88',
+      de: 'producthunt.com DR 91 · hackernoon.com DR 88',
+    },
+    brief:
+      'Western Pavers is a hardscape contractor in San Marcos, California. Amaalah is a jobs platform for expats in Jeddah, Saudi Arabia. Both needed a consistent presence on directories and high-authority profile sites.',
+    approach: [
+      'Built listings with the same name, address, phone and website for each brand.',
+      'Placed Western Pavers on US directories such as Hotfrog and Brownbook.',
+      'Created Amaalah profiles on Product Hunt, HackerNoon and Medium.',
+    ],
+    result: '73 live citations and profiles: 25 for Western Pavers and 48 for Amaalah.',
+    placements: [
+      { site: 'producthunt.com', dr: 91, detail: 'Amaalah product listing' },
+      { site: 'provenexpert.com', dr: 91, detail: 'Business profiles for both brands' },
+      { site: 'hackernoon.com', dr: 88, detail: 'Amaalah brand profile' },
+      { site: 'brownbook.net', dr: 80, detail: 'Business listings for both brands' },
+      { site: 'storeboard.com', dr: 78, detail: 'Business listings for both brands' },
+    ],
+  },
 ];
+
+// Excerpts quoted word for word from Upwork client feedback.
+// With a client's permission, add `name` and `company` to show them on the card.
+export interface Review {
+  quote: string;
+  job: L;
+  period: L;
+  name?: string;
+  company?: string;
+}
+
+export const reviews: Review[] = [
+  {
+    quote: 'He secured quality placements on relevant, real-traffic sites through genuine manual outreach.',
+    job: { en: 'Off-page SEO and backlink building', de: 'Off-Page-SEO und Backlink-Aufbau' },
+    period: { en: 'Nov 2025 to Aug 2026', de: 'Nov. 2025 bis Aug. 2026' },
+  },
+  {
+    quote: 'He was reliable, communicated clearly, and delivered what he said he would without needing to be chased.',
+    job: { en: 'White-hat link building', de: 'White-Hat-Linkaufbau' },
+    period: { en: 'Aug 2026', de: 'Aug. 2026' },
+  },
+  {
+    quote:
+      'He broke down complex technical SEO issues into a clear, prioritized action plan so I know exactly what to fix first.',
+    job: { en: '1-on-1 Ahrefs training', de: 'Ahrefs-Einzeltraining' },
+    period: { en: 'Mar 2026', de: 'März 2026' },
+  },
+  {
+    quote:
+      'Enis has been a tremendous help in setting up our backlink outreach strategy. He brings a wealth of outreach experience to the table.',
+    job: {
+      en: 'German-speaking outreach for a B2B SEO agency',
+      de: 'Deutschsprachiges Outreach für eine B2B-SEO-Agentur',
+    },
+    period: { en: 'Mar to Apr 2026', de: 'März bis Apr. 2026' },
+  },
+  {
+    quote:
+      'He consistently delivered quality work on time, and his deep knowledge of SEO and off-page strategies really made a difference.',
+    job: { en: 'SEO backlink manager', de: 'SEO-Backlink-Manager' },
+    period: { en: 'Jan to Mar 2025', de: 'Jan. bis März 2025' },
+  },
+  {
+    quote: 'Very much enjoyed the laughs and the backlinks and responsiveness. Merci',
+    job: { en: 'Kiss Me in Paris', de: 'Kiss Me in Paris' },
+    period: { en: 'Jul to Dec 2025', de: 'Juli bis Dez. 2025' },
+  },
+];
+
+export const ui = {
+  en: {
+    seoTitle: 'Enis Azemi | White-Hat Link Building and Cold Email Outreach',
+    seoDesc:
+      'White-hat editorial backlinks and cold email outreach for e-commerce brands, SaaS, local businesses and agencies. Top Rated Plus on Upwork with a 100% Job Success Score.',
+    nav: { results: 'Results', reviews: 'Reviews', how: 'How it works', services: 'Services', faq: 'FAQ' },
+    menu: 'Menu',
+    cta: 'Send your website',
+    eyebrow: 'Link building · Cold email outreach',
+    h1: ['Stop buying links.', 'Earn the ones', 'that move rankings.'],
+    lead: 'White-hat editorial backlinks, measured in Ahrefs and logged link by link in a sheet you can open at any time.',
+    seeResults: 'See the results',
+    chartLabel: 'QR code SaaS tool · Domain Rating (Ahrefs)',
+    chartAlt: 'Line chart of Domain Rating rising from 12 in September 2024 to 59 in October 2025',
+    sheetLabel: 'Your link sheet',
+    shared: 'Shared with you',
+    sheetTitle: 'Enterprise software campaign',
+    live: 'Live',
+    proofTitle: 'Top Rated Plus on Upwork, with a 100% Job Success Score.',
+    proof: [
+      { value: '19', label: 'jobs completed on Upwork' },
+      { value: '4+ yrs', label: 'with SEO and marketing agencies' },
+      { value: '1,650 h', label: 'for one US agency, both contracts rated 5.0' },
+    ],
+    resultsTitle: 'Six campaigns, by the numbers.',
+    portfolio: 'See the full portfolio →',
+    readCase: 'Read the case study →',
+    reviewsTitle: 'What clients say on Upwork.',
+    verified: 'Verified Upwork contract',
+    allReviews: 'Read every review on Upwork →',
+    howTitle: 'Approved by you. Built by hand.',
+    steps: [
+      { tag: 'Step 01', title: 'Audit and plan', text: 'Competitor backlink analysis, target pages and anchors agreed before anything goes out.' },
+      { tag: 'Step 02', title: 'Prospects you approve', text: 'Every site is checked in Ahrefs for real traffic, relevance and a clean link profile.' },
+      { tag: 'Step 03', title: 'Manual outreach', text: 'Personal pitches to real editors and site owners, in English and German.' },
+      { tag: 'Every week', title: 'Live links, logged', text: 'Each placement lands in your sheet with its anchor, target page and DR, plus a weekly update.' },
+    ],
+    servicesTitle: 'What I can help with.',
+    services: [
+      { title: 'Link building', text: 'Guest posts, niche edits, resource pages, broken link building, expert quotes, local citations and digital PR.' },
+      { title: 'Cold email outreach', text: 'Campaigns and follow-up sequences in Instantly, contact sourcing with Hunter and Snov, and pipeline tracking.' },
+      { title: 'SEO support', text: 'Technical and on-page audits, keyword research, internal linking plans and competitor backlink analysis.' },
+    ],
+    toolsLabel: 'Tools',
+    promiseTitle: 'White-hat only. Every link accounted for.',
+    promiseText: 'No PBNs, link farms or spam. If a site would not pass my own Ahrefs check, it does not get pitched.',
+    promises: [
+      'Every prospect, pitch and live link in a shared Google Sheet',
+      'Weekly updates without being asked',
+      'Targets approved by you before outreach starts',
+      'Outreach in English and German',
+    ],
+    faqTitle: 'Questions clients ask first.',
+    faq: [
+      {
+        q: 'What kind of links do you build?',
+        a: 'Guest posts, niche edits (link insertions in existing articles), resource page links, broken link building, expert quote placements, local citations and digital PR. Which mix fits depends on your niche and your target pages.',
+      },
+      {
+        q: 'Do you use PBNs or link farms?',
+        a: 'No. Every link comes from manual outreach to a real site with real traffic. If a site would not pass my own Ahrefs check for traffic, relevance and a clean link profile, it does not get pitched.',
+      },
+      {
+        q: 'How do I know what I am paying for?',
+        a: 'You approve the target sites before outreach starts. Every prospect, pitch and live link is logged in a shared Google Sheet with its anchor, target page and DR, and you get a weekly update.',
+      },
+      {
+        q: 'How long until I see results?',
+        a: 'It depends on your niche and where the site starts. In past campaigns, a new domain went from DR 0 to 15 in one month, an established site from DR 43 to 50 in four months, and a SaaS tool from DR 12 to 59 in 13 months.',
+      },
+      {
+        q: 'Which niches have you worked in?',
+        a: 'E-commerce, SaaS, job portals and HR, higher education, travel and photography, and local services.',
+      },
+      {
+        q: 'Do you work with agencies?',
+        a: 'Yes. I work with business owners directly and with agencies that manage client accounts, from a few links a month to campaigns across several sites.',
+      },
+      {
+        q: 'How does pricing work?',
+        a: 'Projects run hourly or at a fixed scope, depending on what suits the campaign. Send me your website and goals and I will reply with a quote and the first link angles I would test.',
+      },
+      {
+        q: 'Which languages do you run outreach in?',
+        a: 'English and German, including campaigns for the DACH market.',
+      },
+    ],
+    contactTitle: 'Stop renting authority. Start earning it.',
+    contactText: 'Send me your website and your goals. I will reply with the first link angles I would test.',
+    form: {
+      name: 'Your name',
+      email: 'Your email',
+      website: 'Your website',
+      goal: 'What do you want to achieve?',
+      send: 'Send message',
+      subject: 'New enquiry from the website',
+    },
+    orEmail: 'Or write to',
+    book: 'Book a call',
+    hire: 'Hire me on Upwork',
+    footer: 'Link building and outreach · New York, US Eastern Time',
+    thanksTitle: 'Thank you. Your message is on its way.',
+    thanksText: 'I will read it and reply by email.',
+    back: 'Back to the homepage',
+    caseBrief: 'The brief',
+    caseApproach: 'What I did',
+    caseResult: 'The result',
+    casePlacements: 'Selected placements',
+    caseBack: '← All campaigns',
+    caseCta: 'Want results like this for your site?',
+  },
+  de: {
+    seoTitle: 'Enis Azemi | White-Hat-Linkaufbau und Cold-E-Mail-Outreach',
+    seoDesc:
+      'Redaktionelle White-Hat-Backlinks und Cold-E-Mail-Outreach für E-Commerce, SaaS, lokale Unternehmen und Agenturen. Top Rated Plus auf Upwork mit 100 % Job Success Score.',
+    nav: { results: 'Ergebnisse', reviews: 'Bewertungen', how: 'Ablauf', services: 'Leistungen', faq: 'FAQ' },
+    menu: 'Menü',
+    cta: 'Website senden',
+    eyebrow: 'Linkaufbau · Cold-E-Mail-Outreach',
+    h1: ['Schluss mit gekauften Links.', 'Verdiente Links,', 'die Rankings bewegen.'],
+    lead: 'Redaktionelle White-Hat-Backlinks, gemessen in Ahrefs und Link für Link in einer Tabelle dokumentiert, die Sie jederzeit öffnen können.',
+    seeResults: 'Ergebnisse ansehen',
+    chartLabel: 'QR-Code-SaaS-Tool · Domain Rating (Ahrefs)',
+    chartAlt: 'Liniendiagramm: Domain Rating steigt von 12 im September 2024 auf 59 im Oktober 2025',
+    sheetLabel: 'Ihre Link-Tabelle',
+    shared: 'Für Sie freigegeben',
+    sheetTitle: 'Kampagne für Unternehmenssoftware',
+    live: 'Live',
+    proofTitle: 'Top Rated Plus auf Upwork, mit 100 % Job Success Score.',
+    proof: [
+      { value: '19', label: 'abgeschlossene Aufträge auf Upwork' },
+      { value: '4+ J.', label: 'Erfahrung mit SEO- und Marketingagenturen' },
+      { value: '1.650 Std.', label: 'für eine US-Agentur, beide Verträge mit 5,0 bewertet' },
+    ],
+    resultsTitle: 'Sechs Kampagnen in Zahlen.',
+    portfolio: 'Zum gesamten Portfolio →',
+    readCase: 'Fallstudie lesen (Englisch) →',
+    reviewsTitle: 'Was Kunden auf Upwork sagen.',
+    verified: 'Verifizierter Upwork-Vertrag',
+    allReviews: 'Alle Bewertungen auf Upwork lesen →',
+    howTitle: 'Von Ihnen freigegeben. Von Hand aufgebaut.',
+    steps: [
+      { tag: 'Schritt 01', title: 'Analyse und Plan', text: 'Backlink-Analyse der Wettbewerber, Zielseiten und Ankertexte werden abgestimmt, bevor etwas verschickt wird.' },
+      { tag: 'Schritt 02', title: 'Zielseiten, die Sie freigeben', text: 'Jede Website wird in Ahrefs auf echten Traffic, Relevanz und ein sauberes Linkprofil geprüft.' },
+      { tag: 'Schritt 03', title: 'Manuelles Outreach', text: 'Persönliche Anfragen an echte Redakteure und Website-Betreiber, auf Englisch und Deutsch.' },
+      { tag: 'Jede Woche', title: 'Live-Links, dokumentiert', text: 'Jede Platzierung landet mit Ankertext, Zielseite und DR in Ihrer Tabelle, dazu ein wöchentliches Update.' },
+    ],
+    servicesTitle: 'Wobei ich helfen kann.',
+    services: [
+      { title: 'Linkaufbau', text: 'Gastbeiträge, Niche Edits, Ressourcenseiten, Broken-Link-Building, Expertenzitate, lokale Verzeichniseinträge und digitale PR.' },
+      { title: 'Cold-E-Mail-Outreach', text: 'Kampagnen und Follow-up-Sequenzen in Instantly, Kontaktrecherche mit Hunter und Snov sowie Pipeline-Tracking.' },
+      { title: 'SEO-Unterstützung', text: 'Technische und On-Page-Audits, Keyword-Recherche, Pläne für interne Verlinkung und Backlink-Analyse der Wettbewerber.' },
+    ],
+    toolsLabel: 'Tools',
+    promiseTitle: 'Nur White Hat. Jeder Link nachvollziehbar.',
+    promiseText: 'Keine PBNs, Linkfarmen oder Spam. Besteht eine Website meine eigene Ahrefs-Prüfung nicht, wird sie nicht angeschrieben.',
+    promises: [
+      'Jede Zielseite, jede Anfrage und jeder Live-Link in einer geteilten Google-Tabelle',
+      'Wöchentliche Updates, ohne dass Sie nachfragen müssen',
+      'Zielseiten werden vor dem Outreach von Ihnen freigegeben',
+      'Outreach auf Englisch und Deutsch',
+    ],
+    faqTitle: 'Fragen, die Kunden zuerst stellen.',
+    faq: [
+      {
+        q: 'Welche Arten von Links bauen Sie auf?',
+        a: 'Gastbeiträge, Niche Edits (Link-Platzierungen in bestehenden Artikeln), Links von Ressourcenseiten, Broken-Link-Building, Expertenzitate, lokale Verzeichniseinträge und digitale PR. Welche Mischung passt, hängt von Ihrer Nische und Ihren Zielseiten ab.',
+      },
+      {
+        q: 'Nutzen Sie PBNs oder Linkfarmen?',
+        a: 'Nein. Jeder Link entsteht durch manuelles Outreach an eine echte Website mit echtem Traffic. Besteht eine Website meine Ahrefs-Prüfung auf Traffic, Relevanz und ein sauberes Linkprofil nicht, wird sie nicht angeschrieben.',
+      },
+      {
+        q: 'Woher weiß ich, wofür ich bezahle?',
+        a: 'Sie geben die Zielseiten frei, bevor das Outreach beginnt. Jede Zielseite, jede Anfrage und jeder Live-Link wird mit Ankertext, Zielseite und DR in einer geteilten Google-Tabelle dokumentiert, dazu erhalten Sie ein wöchentliches Update.',
+      },
+      {
+        q: 'Wie lange dauert es, bis Ergebnisse sichtbar sind?',
+        a: 'Das hängt von Ihrer Nische und dem Ausgangspunkt der Website ab. In früheren Kampagnen stieg eine neue Domain in einem Monat von DR 0 auf 15, eine etablierte Website in vier Monaten von DR 43 auf 50 und ein SaaS-Tool in 13 Monaten von DR 12 auf 59.',
+      },
+      {
+        q: 'In welchen Branchen haben Sie gearbeitet?',
+        a: 'E-Commerce, SaaS, Jobportale und HR, Hochschulbildung, Reise und Fotografie sowie lokale Dienstleistungen.',
+      },
+      {
+        q: 'Arbeiten Sie mit Agenturen zusammen?',
+        a: 'Ja. Ich arbeite direkt mit Unternehmen und mit Agenturen, die Kundenkonten betreuen, von wenigen Links im Monat bis zu Kampagnen über mehrere Websites.',
+      },
+      {
+        q: 'Wie funktioniert die Preisgestaltung?',
+        a: 'Projekte laufen auf Stundenbasis oder mit festem Umfang, je nachdem, was zur Kampagne passt. Senden Sie mir Ihre Website und Ihre Ziele, und ich antworte mit einem Angebot und den ersten Link-Ansätzen, die ich testen würde.',
+      },
+      {
+        q: 'In welchen Sprachen führen Sie Outreach durch?',
+        a: 'Auf Englisch und Deutsch, einschließlich Kampagnen für den DACH-Markt.',
+      },
+    ],
+    contactTitle: 'Autorität nicht mieten. Verdienen.',
+    contactText: 'Senden Sie mir Ihre Website und Ihre Ziele. Ich antworte mit den ersten Link-Ansätzen, die ich testen würde.',
+    form: {
+      name: 'Ihr Name',
+      email: 'Ihre E-Mail-Adresse',
+      website: 'Ihre Website',
+      goal: 'Was möchten Sie erreichen?',
+      send: 'Nachricht senden',
+      subject: 'Neue Anfrage über die Website',
+    },
+    orEmail: 'Oder schreiben Sie an',
+    book: 'Gespräch buchen',
+    hire: 'Auf Upwork beauftragen',
+    footer: 'Linkaufbau und Outreach · New York, US Eastern Time',
+    thanksTitle: 'Vielen Dank. Ihre Nachricht ist unterwegs.',
+    thanksText: 'Ich lese sie und antworte per E-Mail.',
+    back: 'Zurück zur Startseite',
+    caseBrief: 'The brief',
+    caseApproach: 'What I did',
+    caseResult: 'The result',
+    casePlacements: 'Selected placements',
+    caseBack: '← All campaigns',
+    caseCta: 'Want results like this for your site?',
+  },
+} as const;
