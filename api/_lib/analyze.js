@@ -165,19 +165,25 @@ export async function analyze(input, { ahrefsKey = '', allowPrivate = false } = 
 
   // Authority: Domain Rating by Ahrefs (free endpoint, key stays on the server).
   let domainRating = null;
+  let domainRatingStatus = 'no_key'; // shown in the response to help with setup; never includes the key
   if (ahrefsKey) {
     try {
       const api = `https://api.ahrefs.com/v3/public/domain-rating-free?target=${encodeURIComponent(finalUrl.hostname)}`;
       const r = await fetch(api, {
         signal: AbortSignal.timeout(6000),
-        headers: { authorization: `Bearer ${ahrefsKey}`, accept: 'application/json' },
+        headers: { authorization: `Bearer ${ahrefsKey.trim()}`, accept: 'application/json' },
       });
       if (r.ok) {
         const j = await r.json();
-        const v = j?.domain_rating?.domain_rating;
-        if (typeof v === 'number') domainRating = Math.round(v);
+        const v = j?.domain_rating?.domain_rating ?? j?.domain_rating?.targets?.[0]?.domain_rating;
+        if (typeof v === 'number') { domainRating = Math.round(v); domainRatingStatus = 'ok'; }
+        else domainRatingStatus = 'unexpected_response';
+      } else {
+        domainRatingStatus = `ahrefs_http_${r.status}`;
       }
-    } catch {}
+    } catch (err) {
+      domainRatingStatus = err.name === 'TimeoutError' ? 'ahrefs_timeout' : 'ahrefs_unreachable';
+    }
   }
 
   const counts = { pass: 0, warn: 0, fail: 0 };
@@ -188,6 +194,7 @@ export async function analyze(input, { ahrefsKey = '', allowPrivate = false } = 
     score: Math.round(((counts.pass + counts.warn * 0.5) / checks.length) * 100),
     counts,
     domainRating,
+    domainRatingStatus,
     checks,
   };
 }
