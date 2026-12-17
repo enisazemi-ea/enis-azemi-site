@@ -10,8 +10,9 @@ export const person = {
   // Paste a scheduling link here (Calendly, Cal.com, Google Calendar) to show a "Book a call" button.
   bookingUrl: 'https://calendar.app.google/qEChxy3e1UtHcZAN9',
   // Free access key from web3forms.com (enter your email there, the key arrives by mail).
-  // While this is empty, the contact form opens the visitor's email app with the message filled in.
-  web3formsKey: '',
+  // It is not a secret: it only lets the form deliver messages to your inbox.
+  // If it is ever empty, the contact form opens the visitor's email app with the message filled in.
+  web3formsKey: '0860387f-6baa-41dd-9333-0acf3d174b3d',
 };
 
 // Monthly Domain Rating for qrcodeveloper.com, from Ahrefs.
