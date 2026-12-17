@@ -1,5 +1,5 @@
 // Vercel serverless function: GET /api/check?url=example.com
-// Set AHREFS_API_KEY in the Vercel project settings to include Domain Rating.
+// The Ahrefs key is read from the Vercel environment variable AHREFS_API_KEY (or Ahrefs).
 import { analyze } from './_lib/analyze.js';
 
 // Small per-instance rate limit: 8 checks per minute per visitor.
@@ -22,7 +22,7 @@ export default async function handler(req, res) {
   if (limited(ip)) return res.status(429).send(JSON.stringify({ error: 'Too many checks. Please wait a minute and try again.' }));
 
   try {
-    const result = await analyze(req.query?.url, { ahrefsKey: process.env.AHREFS_API_KEY || '' });
+    const result = await analyze(req.query?.url, { ahrefsKey: process.env.AHREFS_API_KEY || process.env.Ahrefs || process.env.AHREFS || '' });
     return res.status(200).send(JSON.stringify(result));
   } catch (err) {
     return res.status(400).send(JSON.stringify({ error: err.message || 'The check failed.' }));
