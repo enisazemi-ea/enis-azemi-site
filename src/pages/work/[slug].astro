@@ -9,7 +9,8 @@ export function getStaticPaths() {
 const { c } = Astro.props;
 const t = ui.en;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const title = `${c.name}: ${c.stats.map((s) => `${s.value} ${s.label.en}`).join(', ')} | ${person.name}`;
+const title = `${c.name} case study | ${person.name}`;
+const clip = (text: string, max = 155) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max - 1))}…`);
 const showChart = c.slug === 'qr-code-saas';
 
 const xs = chart.values.map((_, i) => 20 + (i * 480) / (chart.values.length - 1));
@@ -17,7 +18,7 @@ const ys = chart.values.map((v) => 200 - v * 3);
 const line = xs.map((x, i) => `${x.toFixed(1)},${ys[i]}`).join(' ');
 const others = campaigns.filter((o) => o.slug !== c.slug).slice(0, 3);
 ---
-<Base title={title} description={`${c.brief} ${c.result}`.slice(0, 300)}>
+<Base title={title} description={clip(c.result.length < 90 ? `${c.result} ${c.summary.en}` : c.result)}>
   <article class="case">
     <div class="wrap narrow">
       <a class="more" href={`${base}/#results`}>{t.caseBack}</a>

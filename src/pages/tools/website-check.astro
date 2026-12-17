@@ -1,0 +1,136 @@
+---
+import Base from '../../layouts/Base.astro';
+import { person, ui } from '../../data/site';
+
+const t = ui.en;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const enabled = Boolean(import.meta.env.PUBLIC_TOOL);
+---
+<Base
+  title="Free Website SEO Check | Enis Azemi"
+  description="Check the on-page and technical SEO basics of any page in seconds: title, meta description, headings, indexing, sitemap, HTTPS and Domain Rating by Ahrefs."
+  noindex={!enabled}
+>
+  <section class="hero tool-hero">
+    <p class="eyebrow">Free tool</p>
+    <h1>Check your website's <span class="accent">SEO basics.</span></h1>
+    <p class="lead">Enter a page address to see how it does on the on-page and technical basics. Free, with no sign-up.</p>
+
+    {enabled ? (
+      <form class="tool-form" id="check-form" novalidate>
+        <label class="sr-only" for="check-url">Website address</label>
+        <input id="check-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="example.com" required />
+        <button class="btn btn-primary" type="submit">Check website</button>
+      </form>
+      <p class="tool-status" id="check-status" role="status" aria-live="polite"></p>
+    ) : (
+      <div class="btn-row">
+        <a class="btn btn-primary" href={`${base}/#contact`}>Send me your website for a manual check</a>
+      </div>
+    )}
+  </section>
+
+  {enabled && (
+    <section class="section" id="check-results" hidden>
+      <div class="wrap narrow">
+        <div class="tool-summary">
+          <div class="tile dark"><strong id="r-score">0</strong>out of 100 on the basics</div>
+          <div class="tile"><strong id="r-dr">n/a</strong><span id="r-dr-label">Domain Rating by <a href="https://ahrefs.com/" rel="noopener">Ahrefs</a></span></div>
+        </div>
+        <p class="tool-url" id="r-url"></p>
+
+        <h2>On-page SEO</h2>
+        <ul class="results" id="r-onpage"></ul>
+
+        <h2>Technical SEO</h2>
+        <ul class="results" id="r-technical"></ul>
+
+        <p class="tool-note">
+          This check reads one page and covers the basics only. It does not replace a full audit of your backlinks,
+          content and site structure.
+        </p>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap promise case-cta">
+      <h2>Want the full picture?</h2>
+      <p>Send me your website and I will review its backlinks, on-page and technical SEO, then tell you what to fix first.</p>
+      <div class="btn-row start">
+        <a class="btn btn-primary" href={`${base}/#contact`}>{t.cta}</a>
+        {person.bookingUrl && <a class="btn" href={person.bookingUrl} rel="noopener">{t.book}</a>}
+      </div>
+    </div>
+  </section>
+
+  {enabled && (
+    <script is:inline>
+      (() => {
+        const form = document.getElementById('check-form');
+        const status = document.getElementById('check-status');
+        const results = document.getElementById('check-results');
+        const icons = { pass: '✓', warn: '!', fail: '×' };
+        const words = { pass: 'Passed', warn: 'Could be better', fail: 'Needs fixing' };
+
+        const row = (c) => {
+          const li = document.createElement('li');
+          li.className = 'is-' + c.status;
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = icons[c.status];
+          badge.setAttribute('aria-label', words[c.status]);
+          const body = document.createElement('div');
+          const label = document.createElement('strong');
+          label.textContent = c.label;
+          const detail = document.createElement('span');
+          detail.textContent = c.detail;
+          body.append(label, detail);
+          li.append(badge, body);
+          return li;
+        };
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const url = form.url.value.trim();
+          if (!url) { status.textContent = 'Enter a website address first.'; return; }
+          const button = form.querySelector('button');
+          button.disabled = true;
+          status.textContent = 'Checking the page. This takes a few seconds.';
+          results.hidden = true;
+          try {
+            const res = await fetch('/api/check?url=' + encodeURIComponent(url), { signal: AbortSignal.timeout(35000) });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'The check failed.');
+            document.getElementById('r-score').textContent = data.score;
+            document.getElementById('r-url').textContent = 'Checked: ' + data.url;
+            const dr = document.getElementById('r-dr');
+            if (data.domainRating === null) {
+              dr.textContent = 'DR';
+              const label = document.getElementById('r-dr-label');
+              label.textContent = '';
+              const a = document.createElement('a');
+              a.href = 'https://ahrefs.com/website-authority-checker/?input=' + encodeURIComponent(data.host);
+              a.rel = 'noopener';
+              a.textContent = 'See the Domain Rating on Ahrefs →';
+              label.append(a);
+            } else {
+              dr.textContent = data.domainRating;
+            }
+            for (const group of ['onpage', 'technical']) {
+              const list = document.getElementById('r-' + group);
+              list.replaceChildren(...data.checks.filter((c) => c.group === group).map(row));
+            }
+            status.textContent = data.counts.pass + ' passed, ' + data.counts.warn + ' could be better, ' + data.counts.fail + ' need fixing.';
+            results.hidden = false;
+            results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } catch (err) {
+            status.textContent = err.name === 'TimeoutError' ? 'The check took too long. Please try again.' : err.message;
+          } finally {
+            button.disabled = false;
+          }
+        });
+      })();
+    </script>
+  )}
+</Base>

@@ -286,3 +286,37 @@ h2 {
   .sticky-cta.is-hidden { transform: translateY(120%); opacity: 0; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) { .sticky-cta { transition: none; } }
+
+/* Form status */
+.form-status { margin: 0; font-size: 15px; color: var(--ink-soft); min-height: 1.4em; }
+.form-status:empty { display: none; }
+
+/* Free website check */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tool-form { display: flex; flex-wrap: wrap; gap: 10px; max-width: 620px; margin: 0 auto; }
+.tool-form input {
+  flex: 1 1 260px; font: inherit; font-size: 18px; color: var(--ink); border: 1px solid #d5dce6;
+  border-radius: 99px; padding: 14px 22px; min-width: 0;
+}
+.tool-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.tool-form button { cursor: pointer; font: inherit; font-weight: 500; }
+.tool-form button:disabled { opacity: 0.6; cursor: progress; }
+.tool-status { margin-top: 18px; color: var(--ink-soft); min-height: 1.6em; }
+.tool-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; }
+.tool-summary a { text-decoration: underline; }
+.tool-url { margin: 16px 0 0; font-family: var(--mono); font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+#check-results h2 { font-size: 26px; margin: 48px 0 14px; }
+.results li { display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-top: 1px solid #e6ebf0; }
+.results li:last-child { border-bottom: 1px solid #e6ebf0; }
+.results .badge {
+  flex: none; width: 28px; height: 28px; border-radius: 99px; display: grid; place-items: center;
+  font-family: var(--mono); font-weight: 700; font-size: 15px; color: #fff;
+}
+.results .is-pass .badge { background: var(--accent); }
+.results .is-warn .badge { background: #b45309; }
+.results .is-fail .badge { background: #b42318; }
+.results div { display: flex; flex-direction: column; min-width: 0; }
+.results strong { font-weight: 600; }
+.results div span { font-size: 16px; color: var(--ink-soft); overflow-wrap: anywhere; }
+.tool-note { margin-top: 28px; font-size: 15px; color: var(--muted); max-width: 64ch; }
+@media (max-width: 720px) { .tool-form button { flex: 1 1 100%; } }

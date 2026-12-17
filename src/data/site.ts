@@ -8,7 +8,10 @@ export const person = {
   upwork: 'https://www.upwork.com/freelancers/~01da220b9fb2a543fb',
   linkedin: 'https://www.linkedin.com/in/enis-azemi/',
   // Paste a scheduling link here (Calendly, Cal.com, Google Calendar) to show a "Book a call" button.
-  bookingUrl: '',
+  bookingUrl: 'https://calendar.app.google/qEChxy3e1UtHcZAN9',
+  // Free access key from web3forms.com (enter your email there, the key arrives by mail).
+  // While this is empty, the contact form opens the visitor's email app with the message filled in.
+  web3formsKey: '',
 };
 
 // Monthly Domain Rating for qrcodeveloper.com, from Ahrefs.
@@ -28,7 +31,7 @@ export const linkSheet = [
   { site: 'businesscloud.co.uk', dr: 73 },
 ];
 
-export const tools = ['Ahrefs', 'Semrush', 'Moz', 'Instantly', 'Hunter', 'Snov', 'Google Analytics'];
+export const tools = ['Ahrefs', 'Semrush', 'Moz', 'Instantly', 'Hunter', 'Snov', 'Google Analytics', 'Google Search Console'];
 
 type L = Record<Lang, string>;
 
@@ -291,13 +294,13 @@ export const reviews: Review[] = [
 
 export const ui = {
   en: {
-    seoTitle: 'Enis Azemi | White-Hat Link Building and Cold Email Outreach',
+    seoTitle: 'Enis Azemi | Link Building, SEO and Cold Email Outreach',
     seoDesc:
-      'White-hat editorial backlinks and cold email outreach for e-commerce brands, SaaS, local businesses and agencies. Top Rated Plus on Upwork with a 100% Job Success Score.',
-    nav: { results: 'Results', reviews: 'Reviews', how: 'How it works', services: 'Services', faq: 'FAQ' },
+      'White-hat link building, on-page and technical SEO, and cold email outreach. Top Rated Plus on Upwork with a 100% Job Success Score.',
+    nav: { results: 'Results', reviews: 'Reviews', how: 'How it works', services: 'Services', faq: 'FAQ', tool: 'Free SEO check' },
     menu: 'Menu',
     cta: 'Send your website',
-    eyebrow: 'Link building · Cold email outreach',
+    eyebrow: 'Link building · SEO · Cold email outreach',
     h1: ['Stop buying links.', 'Earn the ones', 'that move rankings.'],
     lead: 'White-hat editorial backlinks, measured in Ahrefs and logged link by link in a sheet you can open at any time.',
     seeResults: 'See the results',
@@ -330,7 +333,8 @@ export const ui = {
     services: [
       { title: 'Link building', text: 'Guest posts, niche edits, resource pages, broken link building, expert quotes, local citations and digital PR.' },
       { title: 'Cold email outreach', text: 'Campaigns and follow-up sequences in Instantly, contact sourcing with Hunter and Snov, and pipeline tracking.' },
-      { title: 'SEO support', text: 'Technical and on-page audits, keyword research, internal linking plans and competitor backlink analysis.' },
+      { title: 'On-page SEO', text: 'Keyword research and mapping, title and meta description rewrites, heading and content structure, and internal linking plans, so pages are ready to rank before links go live.' },
+      { title: 'Technical SEO', text: 'Site audits in Ahrefs, crawl and indexing checks, broken links and redirects, page speed review and a prioritized list of what to fix first.' },
     ],
     toolsLabel: 'Tools',
     promiseTitle: 'White-hat only. Every link accounted for.',
@@ -385,6 +389,10 @@ export const ui = {
       goal: 'What do you want to achieve?',
       send: 'Send message',
       subject: 'New enquiry from the website',
+      sending: 'Sending your message.',
+      sent: 'Thank you. Your message was sent and I will reply by email.',
+      mailto: 'Your email app should now be open with the message filled in. Press send there to reach me.',
+      failed: 'The form could not send right now. Your email app should open with the message filled in, or write to',
     },
     orEmail: 'Or write to',
     book: 'Book a call',
@@ -401,13 +409,13 @@ export const ui = {
     caseCta: 'Want results like this for your site?',
   },
   de: {
-    seoTitle: 'Enis Azemi | White-Hat-Linkaufbau und Cold-E-Mail-Outreach',
+    seoTitle: 'Enis Azemi | Linkaufbau, SEO und Cold-E-Mail-Outreach',
     seoDesc:
-      'Redaktionelle White-Hat-Backlinks und Cold-E-Mail-Outreach für E-Commerce, SaaS, lokale Unternehmen und Agenturen. Top Rated Plus auf Upwork mit 100 % Job Success Score.',
-    nav: { results: 'Ergebnisse', reviews: 'Bewertungen', how: 'Ablauf', services: 'Leistungen', faq: 'FAQ' },
+      'White-Hat-Linkaufbau, On-Page- und technisches SEO sowie Cold-E-Mail-Outreach. Top Rated Plus auf Upwork mit 100 % Job Success Score.',
+    nav: { results: 'Ergebnisse', reviews: 'Bewertungen', how: 'Ablauf', services: 'Leistungen', faq: 'FAQ', tool: 'Kostenloser SEO-Check' },
     menu: 'Menü',
     cta: 'Website senden',
-    eyebrow: 'Linkaufbau · Cold-E-Mail-Outreach',
+    eyebrow: 'Linkaufbau · SEO · Cold-E-Mail-Outreach',
     h1: ['Schluss mit gekauften Links.', 'Verdiente Links,', 'die Rankings bewegen.'],
     lead: 'Redaktionelle White-Hat-Backlinks, gemessen in Ahrefs und Link für Link in einer Tabelle dokumentiert, die Sie jederzeit öffnen können.',
     seeResults: 'Ergebnisse ansehen',
@@ -440,7 +448,8 @@ export const ui = {
     services: [
       { title: 'Linkaufbau', text: 'Gastbeiträge, Niche Edits, Ressourcenseiten, Broken-Link-Building, Expertenzitate, lokale Verzeichniseinträge und digitale PR.' },
       { title: 'Cold-E-Mail-Outreach', text: 'Kampagnen und Follow-up-Sequenzen in Instantly, Kontaktrecherche mit Hunter und Snov sowie Pipeline-Tracking.' },
-      { title: 'SEO-Unterstützung', text: 'Technische und On-Page-Audits, Keyword-Recherche, Pläne für interne Verlinkung und Backlink-Analyse der Wettbewerber.' },
+      { title: 'On-Page-SEO', text: 'Keyword-Recherche und Keyword-Mapping, Überarbeitung von Titeln und Meta-Beschreibungen, Überschriften- und Inhaltsstruktur sowie Pläne für interne Verlinkung, damit Seiten rankingbereit sind, bevor Links live gehen.' },
+      { title: 'Technisches SEO', text: 'Website-Audits in Ahrefs, Prüfung von Crawling und Indexierung, defekte Links und Weiterleitungen, Analyse der Ladezeit und eine priorisierte Liste der wichtigsten Korrekturen.' },
     ],
     toolsLabel: 'Tools',
     promiseTitle: 'Nur White Hat. Jeder Link nachvollziehbar.',
@@ -495,6 +504,10 @@ export const ui = {
       goal: 'Was möchten Sie erreichen?',
       send: 'Nachricht senden',
       subject: 'Neue Anfrage über die Website',
+      sending: 'Ihre Nachricht wird gesendet.',
+      sent: 'Vielen Dank. Ihre Nachricht wurde gesendet, ich antworte per E-Mail.',
+      mailto: 'Ihr E-Mail-Programm sollte jetzt mit der ausgefüllten Nachricht geöffnet sein. Senden Sie sie dort ab.',
+      failed: 'Das Formular konnte gerade nicht senden. Ihr E-Mail-Programm sollte sich mit der ausgefüllten Nachricht öffnen, oder schreiben Sie an',
     },
     orEmail: 'Oder schreiben Sie an',
     book: 'Gespräch buchen',

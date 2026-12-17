@@ -25,6 +25,7 @@ const links = [
   { href: `${home}#how`, label: t.nav.how },
   { href: `${home}#services`, label: t.nav.services },
   { href: `${home}#faq`, label: t.nav.faq },
+  ...(import.meta.env.PUBLIC_TOOL ? [{ href: `${base}/tools/website-check/`, label: t.nav.tool }] : []),
 ];
 const other = lang === 'de' ? { href: `${base}/`, label: 'EN', name: 'English' } : { href: `${base}/de/`, label: 'DE', name: 'Deutsch' };
 ---
@@ -96,6 +97,42 @@ const other = lang === 'de' ? { href: `${base}/`, label: 'EN', name: 'English' }
       document.querySelectorAll('.menu nav a').forEach((a) =>
         a.addEventListener('click', () => a.closest('details').removeAttribute('open'))
       );
+      // Contact form: send through Web3Forms when a key is set, otherwise hand the message to the visitor's email app.
+      const form = document.getElementById('contact-form');
+      if (form) {
+        const status = document.getElementById('form-status');
+        const d = form.dataset;
+        const openMail = (f) => {
+          const body = 'Name: ' + f.name + '\nEmail: ' + f.email + '\nWebsite: ' + f.website + '\n\n' + f.message;
+          window.location.href = 'mailto:' + d.email + '?subject=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(body);
+        };
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const f = Object.fromEntries(new FormData(form));
+          if (f.botcheck) return;
+          const button = form.querySelector('button');
+          if (!d.key) { openMail(f); status.textContent = d.mailto; return; }
+          button.disabled = true;
+          status.textContent = d.sending;
+          try {
+            const res = await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ access_key: d.key, subject: d.subject, from_name: f.name, name: f.name, email: f.email, website: f.website, message: f.message }),
+              signal: AbortSignal.timeout(12000),
+            });
+            const json = await res.json();
+            if (!res.ok || !json.success) throw new Error('send failed');
+            form.reset();
+            status.textContent = d.sent;
+          } catch {
+            status.textContent = d.failed + ' ' + d.email + '.';
+            openMail(f);
+          } finally {
+            button.disabled = false;
+          }
+        });
+      }
       // Hide the sticky button while the contact section is on screen.
       const contact = document.getElementById('contact');
       const sticky = document.querySelector('.sticky-cta');
