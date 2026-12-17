@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Redirect GitHub Pages to the main site
 
 on:
   push:
@@ -24,10 +24,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The main site lives on Vercel. This address only forwards visitors and search engines there.
       - run: npm run build
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io
           BASE_PATH: /${{ github.event.repository.name }}
+      - run: node scripts/redirect-pages.mjs dist https://enis-azemi-site.vercel.app /${{ github.event.repository.name }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

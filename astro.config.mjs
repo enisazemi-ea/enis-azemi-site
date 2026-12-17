@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 // Vercel: the site is served from the root, and the free website check (which needs /api/check) is switched on.
 const onVercel = Boolean(process.env.VERCEL);
 const site = process.env.SITE_URL
-  || (onVercel && process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://enisazemi-ea.github.io');
+  || (onVercel && process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://enis-azemi-site.vercel.app');
 const toolOn = onVercel || process.env.PUBLIC_TOOL === '1';
 
 export default defineConfig({

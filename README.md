@@ -17,16 +17,15 @@ Then open the address the terminal prints (usually http://localhost:4321).
 
 ## Deploy
 
-Every push to `main` builds and publishes the site through `.github/workflows/deploy.yml`.
+The main site is hosted on Vercel at https://enis-azemi-site.vercel.app and redeploys on every push to `main`.
 
-One-time setup in the repository: **Settings → Pages → Source → GitHub Actions**.
+The old GitHub Pages address (`enisazemi-ea.github.io/enis-azemi-site`) only forwards to the main site. `.github/workflows/deploy.yml` builds those forwarding pages.
 
-## Free website check (needs Vercel)
+## Free website check
 
-The tool at `/tools/website-check/` calls a small server function in `api/check.js`. GitHub Pages cannot run server functions, so the tool stays hidden there and switches on automatically when the site is deployed on Vercel.
+The tool at `/tools/website-check/` calls a small server function in `api/check.js`. It runs on Vercel.
 
-1. Sign in at vercel.com with GitHub and import this repository. No settings need changing.
-2. Optional, for Domain Rating in the results: in Ahrefs, create an API key (Account settings → API keys), then add it in Vercel under Settings → Environment Variables as `AHREFS_API_KEY` and redeploy. The key stays on the server and is never sent to visitors.
+For Domain Rating in the results: in Ahrefs, create an API key (Account settings → API keys), then add it in Vercel under Settings → Environment Variables as `AHREFS_API_KEY` and redeploy. The key stays on the server and is never sent to visitors.
 
 ## Contact form
 
@@ -34,4 +33,4 @@ Set `web3formsKey` in `src/data/site.ts` to a free access key from web3forms.com
 
 ## Moving to a custom domain later
 
-In `.github/workflows/deploy.yml`, set `SITE_URL` to the domain (for example `https://example.com`) and `BASE_PATH` to `/`, then add the domain under Settings → Pages.
+Add the domain in Vercel under Settings → Domains and follow the DNS steps shown there. Then update the address in `.github/workflows/deploy.yml` so the old GitHub Pages address forwards to the new domain.
