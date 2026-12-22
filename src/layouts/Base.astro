@@ -56,6 +56,9 @@ const other = lang === 'de' ? { href: `${base}/`, label: 'EN', name: 'English' }
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={abs('/og.png')} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    {person.ahrefsAnalyticsKey && import.meta.env.PROD && (
+      <script src="https://analytics.ahrefs.com/analytics.js" data-key={person.ahrefsAnalyticsKey} async></script>
+    )}
     {jsonLd.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
   <body>

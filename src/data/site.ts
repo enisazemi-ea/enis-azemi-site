@@ -12,6 +12,8 @@ export const person = {
   // Free access key from web3forms.com (enter your email there, the key arrives by mail).
   // It is not a secret: it only lets the form deliver messages to your inbox.
   // If it is ever empty, the contact form opens the visitor's email app with the message filled in.
+  // Ahrefs Web Analytics key for the enisazemi.me project. Public by design.
+  ahrefsAnalyticsKey: 'psKFPYSxTtETm3tEdtBrUA',
   web3formsKey: '0860387f-6baa-41dd-9333-0acf3d174b3d',
 };
 
