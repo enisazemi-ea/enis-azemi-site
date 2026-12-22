@@ -48,6 +48,8 @@ export interface Campaign {
   note: L;
   // Domain Rating before and after, when the campaign moved it.
   dr?: { before: number; after: number };
+  // Monthly Domain Rating from Ahrefs, for the chart on the case study page.
+  series?: { start: string; values: number[]; gain: string; note: string; label: string; alt: string };
   // Case study page (English).
   brief: string;
   approach: string[];
@@ -60,6 +62,14 @@ export const campaigns: Campaign[] = [
     slug: 'qr-code-saas',
     name: 'QR code SaaS tool',
     dr: { before: 12, after: 59 },
+    series: {
+      start: '2024-09',
+      values: [12, 14, 17, 21, 21, 27, 30, 33, 39, 44, 47, 55, 57, 59],
+      gain: '+47 DR',
+      note: '23+ links',
+      label: 'QR code SaaS tool · Domain Rating (Ahrefs)',
+      alt: 'Line chart of Domain Rating rising from 12 in September 2024 to 59 in October 2025',
+    },
     tag: { en: 'SaaS · Link insertions', de: 'SaaS · Link-Platzierungen' },
     summary: {
       en: 'Contextual link insertions on SaaS, marketing and e-commerce blogs.',
@@ -94,6 +104,15 @@ export const campaigns: Campaign[] = [
     slug: 'kiss-me-in-paris',
     name: 'Kiss Me in Paris',
     dr: { before: 43, after: 50 },
+    // kissinparis.com, monthly, from Ahrefs.
+    series: {
+      start: '2025-04',
+      values: [43, 42, 42, 49, 50, 50],
+      gain: '+7 DR',
+      note: '20 links',
+      label: 'Kiss Me in Paris · Domain Rating (Ahrefs)',
+      alt: 'Line chart of Domain Rating rising from 43 in April 2025 to 50 in September 2025',
+    },
     tag: { en: 'Local business · Paris', de: 'Lokales Unternehmen · Paris' },
     summary: {
       en: 'Wedding, lifestyle and travel publications in English and French.',
@@ -263,6 +282,12 @@ export interface Review {
 
 export const reviews: Review[] = [
   {
+    quote:
+      'He broke down complex technical SEO issues into a clear, prioritized action plan so I know exactly what to fix first.',
+    job: { en: '1-on-1 Ahrefs training', de: 'Ahrefs-Einzeltraining' },
+    period: { en: 'Mar 2026', de: 'März 2026' },
+  },
+  {
     quote: 'He secured quality placements on relevant, real-traffic sites through genuine manual outreach.',
     job: { en: 'Off-page SEO and backlink building', de: 'Off-Page-SEO und Backlink-Aufbau' },
     period: { en: 'Nov 2025 to Aug 2026', de: 'Nov. 2025 bis Aug. 2026' },
@@ -271,12 +296,6 @@ export const reviews: Review[] = [
     quote: 'He was reliable, communicated clearly, and delivered what he said he would without needing to be chased.',
     job: { en: 'White-hat link building', de: 'White-Hat-Linkaufbau' },
     period: { en: 'Aug 2026', de: 'Aug. 2026' },
-  },
-  {
-    quote:
-      'He broke down complex technical SEO issues into a clear, prioritized action plan so I know exactly what to fix first.',
-    job: { en: '1-on-1 Ahrefs training', de: 'Ahrefs-Einzeltraining' },
-    period: { en: 'Mar 2026', de: 'März 2026' },
   },
   {
     quote:
@@ -302,17 +321,17 @@ export const reviews: Review[] = [
 
 export const ui = {
   en: {
-    seoTitle: 'Enis Azemi | Link Building, SEO and Cold Email Outreach',
+    seoTitle: 'Enis Azemi | SEO Specialist: Technical SEO, On-page SEO and Link Building',
     seoDesc:
-      'White-hat link building, on-page and technical SEO, and cold email outreach. Top Rated Plus on Upwork with a 100% Job Success Score.',
+      'Full SEO from one specialist: technical audits and fixes, on-page optimization and white-hat link building. Top Rated Plus on Upwork with a 100% Job Success Score.',
     nav: { results: 'Results', reviews: 'Reviews', how: 'How it works', services: 'Services', faq: 'FAQ', tool: 'Free SEO check' },
     menu: 'Menu',
     cta: 'Send your website',
-    eyebrow: 'Link building · SEO · Cold email outreach',
-    h1: ['Stop buying links.', 'Earn the ones', 'that move rankings.'],
-    lead: 'White-hat editorial backlinks, measured in Ahrefs and logged link by link in a sheet you can open at any time.',
+    eyebrow: 'Technical SEO · On-page SEO · Link building',
+    h1: ['Fix the site.', 'Sharpen the pages.', 'Earn the links.'],
+    lead: 'Full SEO from one specialist: technical fixes, on-page optimization and white-hat link building. Measured in Ahrefs, with every task and every link logged in a sheet you can open at any time.',
     seeResults: 'See the results',
-    tickerLabel: 'Sites where my links are live',
+    tickerLabel: 'Sites where I have placed links',
     chartLabel: 'QR code SaaS tool · Domain Rating (Ahrefs)',
     chartAlt: 'Line chart of Domain Rating rising from 12 in September 2024 to 59 in October 2025',
     sheetLabel: 'Your link sheet',
@@ -333,29 +352,37 @@ export const ui = {
     allReviews: 'Read every review on Upwork →',
     howTitle: 'Approved by you. Built by hand.',
     steps: [
-      { tag: 'Step 01', title: 'Audit and plan', text: 'Competitor backlink analysis, target pages and anchors agreed before anything goes out.' },
-      { tag: 'Step 02', title: 'Prospects you approve', text: 'Every site is checked in Ahrefs for real traffic, relevance and a clean link profile.' },
-      { tag: 'Step 03', title: 'Manual outreach', text: 'Personal pitches to real editors and site owners, in English and German.' },
-      { tag: 'Every week', title: 'Live links, logged', text: 'Each placement lands in your sheet with its anchor, target page and DR, plus a weekly update.' },
+      { tag: 'Step 01', title: 'Audit and plan', text: 'A technical and on-page audit, keyword and competitor research, and a prioritized plan agreed before any work starts.' },
+      { tag: 'Step 02', title: 'Fix the foundation', text: 'Crawl, indexing and speed issues resolved, then titles, headings, content structure and internal links, so the pages are ready to rank.' },
+      { tag: 'Step 03', title: 'Build authority', text: 'Link prospects checked in Ahrefs and approved by you, then personal pitches to real editors, in English and German.' },
+      { tag: 'Every week', title: 'Progress, logged', text: 'Each fix, page change and live link lands in your sheet, plus a weekly update.' },
     ],
     servicesTitle: 'What I can help with.',
     services: [
+      { title: 'Technical SEO', text: 'Site audits in Ahrefs, crawl and indexing checks, broken links and redirects, page speed review and a prioritized list of what to fix first.' },
+      { title: 'On-page SEO', text: 'Keyword research and mapping, title and meta description rewrites, heading and content structure, and internal linking plans.' },
       { title: 'Link building', text: 'Guest posts, niche edits, resource pages, broken link building, expert quotes, local citations and digital PR.' },
       { title: 'Cold email outreach', text: 'Campaigns and follow-up sequences in Instantly, contact sourcing with Hunter and Snov, and pipeline tracking.' },
-      { title: 'On-page SEO', text: 'Keyword research and mapping, title and meta description rewrites, heading and content structure, and internal linking plans, so pages are ready to rank before links go live.' },
-      { title: 'Technical SEO', text: 'Site audits in Ahrefs, crawl and indexing checks, broken links and redirects, page speed review and a prioritized list of what to fix first.' },
     ],
     toolsLabel: 'Tools',
-    promiseTitle: 'White-hat only. Every link accounted for.',
-    promiseText: 'No PBNs, link farms or spam. If a site would not pass my own Ahrefs check, it does not get pitched.',
+    promiseTitle: 'White-hat only. Every task and link accounted for.',
+    promiseText: 'No shortcuts, no PBNs, no link farms or spam. Changes to your site are agreed with you first, and a site that would not pass my own Ahrefs check does not get pitched.',
     promises: [
-      'Every prospect, pitch and live link in a shared Google Sheet',
+      'Every task, prospect and live link in a shared Google Sheet',
       'Weekly updates without being asked',
-      'Targets approved by you before outreach starts',
+      'Site changes and link targets approved by you first',
       'Outreach in English and German',
     ],
     faqTitle: 'Questions clients ask first.',
     faq: [
+      {
+        q: 'Do you only do link building?',
+        a: 'No. I handle SEO end to end: technical audits and fixes, on-page optimization and link building. You can book the full package or one part of it. Most projects start with an audit, so the work goes where it will move rankings most.',
+      },
+      {
+        q: 'What does an SEO audit cover?',
+        a: 'Crawling and indexing, broken links and redirects, page speed, titles and meta descriptions, heading and content structure, internal linking, and your backlink profile next to your competitors. You get a prioritized list of what to fix first, not a raw export.',
+      },
       {
         q: 'What kind of links do you build?',
         a: 'Guest posts, niche edits (link insertions in existing articles), resource page links, broken link building, expert quote placements, local citations and digital PR. Which mix fits depends on your niche and your target pages.',
@@ -406,7 +433,7 @@ export const ui = {
     orEmail: 'Or write to',
     book: 'Book a call',
     hire: 'Hire me on Upwork',
-    footer: 'Link building and outreach · New York, US Eastern Time',
+    footer: 'Technical SEO, on-page SEO and link building · New York, US Eastern Time',
     thanksTitle: 'Thank you. Your message is on its way.',
     thanksText: 'I will read it and reply by email.',
     back: 'Back to the homepage',
@@ -418,17 +445,17 @@ export const ui = {
     caseCta: 'Want results like this for your site?',
   },
   de: {
-    seoTitle: 'Enis Azemi | Linkaufbau, SEO und Cold-E-Mail-Outreach',
+    seoTitle: 'Enis Azemi | SEO-Spezialist: Technisches SEO, On-Page-SEO und Linkaufbau',
     seoDesc:
-      'White-Hat-Linkaufbau, On-Page- und technisches SEO sowie Cold-E-Mail-Outreach. Top Rated Plus auf Upwork mit 100 % Job Success Score.',
+      'SEO aus einer Hand: technische Audits und Korrekturen, On-Page-Optimierung und White-Hat-Linkaufbau. Top Rated Plus auf Upwork mit 100 % Job Success Score.',
     nav: { results: 'Ergebnisse', reviews: 'Bewertungen', how: 'Ablauf', services: 'Leistungen', faq: 'FAQ', tool: 'Kostenloser SEO-Check' },
     menu: 'Menü',
     cta: 'Website senden',
-    eyebrow: 'Linkaufbau · SEO · Cold-E-Mail-Outreach',
-    h1: ['Schluss mit gekauften Links.', 'Verdiente Links,', 'die Rankings bewegen.'],
-    lead: 'Redaktionelle White-Hat-Backlinks, gemessen in Ahrefs und Link für Link in einer Tabelle dokumentiert, die Sie jederzeit öffnen können.',
+    eyebrow: 'Technisches SEO · On-Page-SEO · Linkaufbau',
+    h1: ['Website reparieren.', 'Seiten schärfen.', 'Links verdienen.'],
+    lead: 'SEO aus einer Hand: technische Korrekturen, On-Page-Optimierung und White-Hat-Linkaufbau. Gemessen in Ahrefs, jede Aufgabe und jeder Link dokumentiert in einer Tabelle, die Sie jederzeit öffnen können.',
     seeResults: 'Ergebnisse ansehen',
-    tickerLabel: 'Websites, auf denen meine Links live sind',
+    tickerLabel: 'Websites, auf denen ich Links platziert habe',
     chartLabel: 'QR-Code-SaaS-Tool · Domain Rating (Ahrefs)',
     chartAlt: 'Liniendiagramm: Domain Rating steigt von 12 im September 2024 auf 59 im Oktober 2025',
     sheetLabel: 'Ihre Link-Tabelle',
@@ -449,29 +476,37 @@ export const ui = {
     allReviews: 'Alle Bewertungen auf Upwork lesen →',
     howTitle: 'Von Ihnen freigegeben. Von Hand aufgebaut.',
     steps: [
-      { tag: 'Schritt 01', title: 'Analyse und Plan', text: 'Backlink-Analyse der Wettbewerber, Zielseiten und Ankertexte werden abgestimmt, bevor etwas verschickt wird.' },
-      { tag: 'Schritt 02', title: 'Zielseiten, die Sie freigeben', text: 'Jede Website wird in Ahrefs auf echten Traffic, Relevanz und ein sauberes Linkprofil geprüft.' },
-      { tag: 'Schritt 03', title: 'Manuelles Outreach', text: 'Persönliche Anfragen an echte Redakteure und Website-Betreiber, auf Englisch und Deutsch.' },
-      { tag: 'Jede Woche', title: 'Live-Links, dokumentiert', text: 'Jede Platzierung landet mit Ankertext, Zielseite und DR in Ihrer Tabelle, dazu ein wöchentliches Update.' },
+      { tag: 'Schritt 01', title: 'Analyse und Plan', text: 'Technisches und On-Page-Audit, Keyword- und Wettbewerbsrecherche und ein priorisierter Plan, der vor Arbeitsbeginn mit Ihnen abgestimmt wird.' },
+      { tag: 'Schritt 02', title: 'Das Fundament in Ordnung bringen', text: 'Probleme bei Crawling, Indexierung und Ladezeit werden behoben, danach Titel, Überschriften, Inhaltsstruktur und interne Links, damit die Seiten rankingbereit sind.' },
+      { tag: 'Schritt 03', title: 'Autorität aufbauen', text: 'Link-Zielseiten werden in Ahrefs geprüft und von Ihnen freigegeben, dann folgen persönliche Anfragen an echte Redakteure, auf Englisch und Deutsch.' },
+      { tag: 'Jede Woche', title: 'Fortschritt, dokumentiert', text: 'Jede Korrektur, jede Seitenänderung und jeder Live-Link landet in Ihrer Tabelle, dazu ein wöchentliches Update.' },
     ],
     servicesTitle: 'Wobei ich helfen kann.',
     services: [
+      { title: 'Technisches SEO', text: 'Website-Audits in Ahrefs, Prüfung von Crawling und Indexierung, defekte Links und Weiterleitungen, Analyse der Ladezeit und eine priorisierte Liste der wichtigsten Korrekturen.' },
+      { title: 'On-Page-SEO', text: 'Keyword-Recherche und Keyword-Mapping, Überarbeitung von Titeln und Meta-Beschreibungen, Überschriften- und Inhaltsstruktur sowie Pläne für interne Verlinkung.' },
       { title: 'Linkaufbau', text: 'Gastbeiträge, Niche Edits, Ressourcenseiten, Broken-Link-Building, Expertenzitate, lokale Verzeichniseinträge und digitale PR.' },
       { title: 'Cold-E-Mail-Outreach', text: 'Kampagnen und Follow-up-Sequenzen in Instantly, Kontaktrecherche mit Hunter und Snov sowie Pipeline-Tracking.' },
-      { title: 'On-Page-SEO', text: 'Keyword-Recherche und Keyword-Mapping, Überarbeitung von Titeln und Meta-Beschreibungen, Überschriften- und Inhaltsstruktur sowie Pläne für interne Verlinkung, damit Seiten rankingbereit sind, bevor Links live gehen.' },
-      { title: 'Technisches SEO', text: 'Website-Audits in Ahrefs, Prüfung von Crawling und Indexierung, defekte Links und Weiterleitungen, Analyse der Ladezeit und eine priorisierte Liste der wichtigsten Korrekturen.' },
     ],
     toolsLabel: 'Tools',
-    promiseTitle: 'Nur White Hat. Jeder Link nachvollziehbar.',
-    promiseText: 'Keine PBNs, Linkfarmen oder Spam. Besteht eine Website meine eigene Ahrefs-Prüfung nicht, wird sie nicht angeschrieben.',
+    promiseTitle: 'Nur White Hat. Jede Aufgabe und jeder Link nachvollziehbar.',
+    promiseText: 'Keine Abkürzungen, keine PBNs, keine Linkfarmen, kein Spam. Änderungen an Ihrer Website werden vorher mit Ihnen abgestimmt, und eine Website, die meine eigene Ahrefs-Prüfung nicht besteht, wird nicht angeschrieben.',
     promises: [
-      'Jede Zielseite, jede Anfrage und jeder Live-Link in einer geteilten Google-Tabelle',
+      'Jede Aufgabe, jede Zielseite und jeder Live-Link in einer geteilten Google-Tabelle',
       'Wöchentliche Updates, ohne dass Sie nachfragen müssen',
-      'Zielseiten werden vor dem Outreach von Ihnen freigegeben',
+      'Änderungen an der Website und Link-Ziele werden vorher von Ihnen freigegeben',
       'Outreach auf Englisch und Deutsch',
     ],
     faqTitle: 'Fragen, die Kunden zuerst stellen.',
     faq: [
+      {
+        q: 'Machen Sie nur Linkaufbau?',
+        a: 'Nein. Ich betreue SEO vollständig: technische Audits und Korrekturen, On-Page-Optimierung und Linkaufbau. Sie können das Gesamtpaket oder einzelne Teile buchen. Die meisten Projekte beginnen mit einem Audit, damit die Arbeit dort ansetzt, wo sie die Rankings am stärksten bewegt.',
+      },
+      {
+        q: 'Was umfasst ein SEO-Audit?',
+        a: 'Crawling und Indexierung, defekte Links und Weiterleitungen, Ladezeit, Titel und Meta-Beschreibungen, Überschriften- und Inhaltsstruktur, interne Verlinkung sowie Ihr Backlink-Profil im Vergleich zu Ihren Wettbewerbern. Sie erhalten eine priorisierte Liste der wichtigsten Korrekturen, keinen Rohdaten-Export.',
+      },
       {
         q: 'Welche Arten von Links bauen Sie auf?',
         a: 'Gastbeiträge, Niche Edits (Link-Platzierungen in bestehenden Artikeln), Links von Ressourcenseiten, Broken-Link-Building, Expertenzitate, lokale Verzeichniseinträge und digitale PR. Welche Mischung passt, hängt von Ihrer Nische und Ihren Zielseiten ab.',
@@ -522,7 +557,7 @@ export const ui = {
     orEmail: 'Oder schreiben Sie an',
     book: 'Gespräch buchen',
     hire: 'Auf Upwork beauftragen',
-    footer: 'Linkaufbau und Outreach · New York, US Eastern Time',
+    footer: 'Technisches SEO, On-Page-SEO und Linkaufbau · New York, US Eastern Time',
     thanksTitle: 'Vielen Dank. Ihre Nachricht ist unterwegs.',
     thanksText: 'Ich lese sie und antworte per E-Mail.',
     back: 'Zurück zur Startseite',

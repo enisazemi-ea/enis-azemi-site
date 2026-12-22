@@ -13,7 +13,6 @@ const t = ui.en;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const title = `${c.name} case study | ${person.name}`;
 const clip = (text: string, max = 155) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max - 1))}…`);
-const showChart = c.slug === 'qr-code-saas';
 
 const others = campaigns.filter((o) => o.slug !== c.slug).slice(0, 3);
 ---
@@ -27,8 +26,8 @@ const others = campaigns.filter((o) => o.slug !== c.slug).slice(0, 3);
         {c.stats.map((s) => (<div><strong>{s.value}</strong><span>{s.label.en}</span></div>))}
       </div>
 
-      {showChart ? (
-        <DrChart class="case-chart" interactive values={chart.values} start={chart.start} label={t.chartLabel} gain={chart.gain} alt={t.chartAlt} note={chart.note.en} />
+      {c.series ? (
+        <DrChart class="case-chart" interactive values={c.series.values} start={c.series.start} label={c.series.label} gain={c.series.gain} alt={c.series.alt} note={c.series.note} />
       ) : (
         <div class="case-bars"><CampaignBars campaign={c} max={6} /></div>
       )}

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import DrChart from './DrChart.astro';
 import CampaignBars from './CampaignBars.astro';
+import { sheetPlacements } from '../data/placements';
 import { person, ui, chart, linkSheet, campaigns, reviews, tools, type Lang } from '../data/site';
 
 interface Props { lang: Lang }
@@ -12,8 +13,10 @@ const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
 
 // Unique placements with a known DR, highest first, for the scrolling strip.
 const placements = [...new Map(
-  campaigns.flatMap((c) => c.placements).filter((p) => p.dr).map((p) => [p.site, p])
-).values()].sort((a, b) => (b.dr ?? 0) - (a.dr ?? 0));
+  [...sheetPlacements, ...campaigns.flatMap((c) => c.placements).filter((p) => p.dr)]
+    .map((p) => [p.site.replace(/^blog\./, ''), { site: p.site.replace(/^blog\./, ''), dr: p.dr as number }] as const)
+    .sort((a, b) => a[1].dr - b[1].dr) // keep the highest DR seen for a site
+).values()].sort((a, b) => b.dr - a.dr);
 
 const jsonLd = [
   {
@@ -72,7 +75,7 @@ const jsonLd = [
   <section class="ticker-wrap" aria-label={t.tickerLabel}>
     <p class="ticker-label">{t.tickerLabel}</p>
     <div class="ticker">
-      <ul class="ticker-track">
+      <ul class="ticker-track" style={`animation-duration: ${placements.length * 4}s`}>
         {[0, 1].map((copy) => placements.map((p) => (
           <li aria-hidden={copy === 1 ? 'true' : undefined}><span class="dr">DR {p.dr}</span>{p.site}</li>
         )))}

@@ -15,9 +15,11 @@ interface Props {
 }
 const { values, start, label, gain, alt, note, lang = 'en', interactive = false, class: extra = '' } = Astro.props;
 
-// Geometry: x runs 20 to 500, y maps DR 0 to 60 onto 200 to 20.
+// Geometry: x runs 20 to 500. The y axis is scaled to the data, in steps of 10 DR.
+const lo = Math.max(0, Math.floor((Math.min(...values) - 3) / 10) * 10);
+const hi = Math.ceil((Math.max(...values) + 1) / 10) * 10;
 const xs = values.map((_, i) => 20 + (i * 480) / (values.length - 1));
-const ys = values.map((v) => 200 - v * 3);
+const ys = values.map((v) => +(200 - ((v - lo) / (hi - lo)) * 180).toFixed(1));
 const line = xs.map((x, i) => `${x.toFixed(1)},${ys[i]}`).join(' ');
 const last = values.length - 1;
 
@@ -27,6 +29,7 @@ const months = values.map((_, i) =>
     month: 'short', year: 'numeric', timeZone: 'UTC',
   })
 );
+const axis = lo > 0 ? `DR ${lo} to ${hi}` : '';
 const data = interactive ? JSON.stringify({ values, months, xs: xs.map((x) => +x.toFixed(1)), ys }) : undefined;
 ---
 <figure class:list={['card', 'card-chart', extra]} data-chart={data}>
@@ -52,7 +55,7 @@ const data = interactive ? JSON.stringify({ values, months, xs: xs.map((x) => +x
       </g>
     )}
   </svg>
-  <div class="chart-axis"><span>{months[0]}</span><span>{note}</span><span>{months[last]}</span></div>
+  <div class="chart-axis"><span>{months[0]}</span><span>{note}{axis && ` · scale ${axis}`}</span><span>{months[last]}</span></div>
 
   {interactive && (
     <div class="scrub">
