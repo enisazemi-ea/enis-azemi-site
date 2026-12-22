@@ -15,6 +15,11 @@ const line = xs.map((x, i) => `${x.toFixed(1)},${ys[i]}`).join(' ');
 const first = chart.values[0];
 const last = chart.values[chart.values.length - 1];
 
+// Unique placements with a known DR, highest first, for the scrolling strip.
+const placements = [...new Map(
+  campaigns.flatMap((c) => c.placements).filter((p) => p.dr).map((p) => [p.site, p])
+).values()].sort((a, b) => (b.dr ?? 0) - (a.dr ?? 0));
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -50,24 +55,24 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="section" style="padding-bottom: 96px">
+  <section class="section" style="padding-bottom: 56px">
     <div class="wrap stage">
       <figure class="card card-chart">
         <figcaption class="card-head">
           <span>{t.chartLabel}</span>
-          <span class="gain">{chart.gain}</span>
+          <span class="gain" data-count>{chart.gain}</span>
         </figcaption>
-        <svg class="chart" viewBox="0 0 520 220" role="img" aria-label={t.chartAlt}>
+        <svg class="chart" data-draw viewBox="0 0 520 220" role="img" aria-label={t.chartAlt}>
           <line x1="20" y1="200" x2="500" y2="200" stroke="#D5DCE6" />
           <line x1="20" y1="140" x2="500" y2="140" stroke="#EDF1F4" />
           <line x1="20" y1="80" x2="500" y2="80" stroke="#EDF1F4" />
           <line x1="20" y1="20" x2="500" y2="20" stroke="#EDF1F4" />
-          <polygon points={`${line} 500,200 20,200`} fill="#0F766E" fill-opacity="0.1" />
-          <polyline points={line} fill="none" stroke="#0F766E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+          <polygon class="chart-area" points={`${line} 500,200 20,200`} fill="#0F766E" fill-opacity="0.1" />
+          <polyline class="chart-line" pathLength="1" points={line} fill="none" stroke="#0F766E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
           <circle cx={xs[0]} cy={ys[0]} r="5" fill="#0F766E" />
-          <circle cx={xs[xs.length - 1]} cy={ys[ys.length - 1]} r="5" fill="#0F766E" />
+          <circle class="chart-end" cx={xs[xs.length - 1]} cy={ys[ys.length - 1]} r="5" fill="#0F766E" />
           <text x="28" y={ys[0] + 22} fill="#14213D" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DR {first}</text>
-          <text x="436" y={ys[ys.length - 1] + 29} fill="#14213D" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DR {last}</text>
+          <text class="chart-end" x="436" y={ys[ys.length - 1] + 29} fill="#14213D" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DR {last}</text>
         </svg>
         <div class="chart-axis"><span>{chart.from[lang]}</span><span>{chart.note[lang]}</span><span>{chart.to[lang]}</span></div>
       </figure>
@@ -80,10 +85,21 @@ const jsonLd = [
         <p class="sheet-title">{t.sheetTitle}</p>
         <ul class="sheet">
           {linkSheet.map((row) => (
-            <li><span>{row.site}</span><span class="meta">DR {row.dr} · <b>{t.live}</b></span></li>
+            <li><span>{row.site}</span><span class="meta">DR {row.dr} · <b class="live">{t.live}</b></span></li>
           ))}
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="ticker-wrap" aria-label={t.tickerLabel}>
+    <p class="ticker-label">{t.tickerLabel}</p>
+    <div class="ticker">
+      <ul class="ticker-track">
+        {[0, 1].map((copy) => placements.map((p) => (
+          <li aria-hidden={copy === 1 ? 'true' : undefined}><span class="dr">DR {p.dr}</span>{p.site}</li>
+        )))}
+      </ul>
     </div>
   </section>
 
@@ -92,7 +108,7 @@ const jsonLd = [
       <h2>{t.proofTitle}</h2>
       <div class="grid grid-3">
         {t.proof.map((item, i) => (
-          <div class:list={['tile', { dark: i === 2 }]}><strong>{item.value}</strong>{item.label}</div>
+          <div class:list={['tile', { dark: i === 2 }]}><strong data-count>{item.value}</strong>{item.label}</div>
         ))}
       </div>
     </div>
@@ -111,7 +127,7 @@ const jsonLd = [
             <h3><a href={`${base}/work/${c.slug}/`}>{c.name}</a></h3>
             <p>{c.summary[lang]}</p>
             <div class="stats">
-              {c.stats.map((s) => (<div><strong>{s.value}</strong><span>{s.label[lang]}</span></div>))}
+              {c.stats.map((s) => (<div><strong data-count>{s.value}</strong><span>{s.label[lang]}</span></div>))}
             </div>
             <p class="note">{c.note[lang]}</p>
             <a class="more case-link" href={`${base}/work/${c.slug}/`} aria-label={`${t.readCase} ${c.name}`}>{t.readCase}</a>

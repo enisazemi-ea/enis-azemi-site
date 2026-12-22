@@ -320,3 +320,49 @@ h2 {
 .results div span { font-size: 16px; color: var(--ink-soft); overflow-wrap: anywhere; }
 .tool-note { margin-top: 28px; font-size: 15px; color: var(--muted); max-width: 64ch; }
 @media (max-width: 720px) { .tool-form button { flex: 1 1 100%; } }
+
+/* ---------- Motion ---------- */
+.tile strong, .stats strong, .gain { font-variant-numeric: tabular-nums; }
+
+/* Scrolling strip of placements */
+.ticker-wrap { padding: 0 0 96px; }
+.ticker-label { text-align: center; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; padding: 0 var(--gutter); }
+.ticker { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ticker-track { display: flex; width: max-content; gap: 12px; padding-right: 12px; animation: ticker 60s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-track li { display: flex; align-items: center; gap: 10px; white-space: nowrap; border: 1px solid var(--line); border-radius: 99px; padding: 8px 18px 8px 8px; font-weight: 500; font-size: 16px; background: #fff; }
+.ticker-track .dr { font-family: var(--mono); font-weight: 700; font-size: 12px; background: var(--ink); color: #fff; padding: 5px 9px; border-radius: 99px; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* Live dot in the link sheet */
+.live { position: relative; padding-left: 13px; }
+.live::before { content: ''; position: absolute; left: 0; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.5); } 70%, 100% { box-shadow: 0 0 0 7px rgba(15, 118, 110, 0); } }
+
+/* Hero entrance (plays once on load) */
+.js .hero > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.js .hero > :nth-child(2) { animation-delay: 0.08s; }
+.js .hero > :nth-child(3) { animation-delay: 0.16s; }
+.js .hero > :nth-child(4) { animation-delay: 0.24s; }
+.js .stage .card { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both; }
+.js .stage .card + .card { animation-delay: 0.42s; }
+.js .sheet li { animation: rise 0.5s ease-out both; animation-delay: calc(0.8s + var(--n, 0) * 0.12s); }
+.sheet li:nth-child(2) { --n: 1; } .sheet li:nth-child(3) { --n: 2; } .sheet li:nth-child(4) { --n: 3; } .sheet li:nth-child(5) { --n: 4; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Scroll reveal */
+.js .rv { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+.js .rv.in { opacity: 1; transform: none; }
+
+/* Chart draws itself */
+.js [data-draw] .chart-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js [data-draw] .chart-area, .js [data-draw] .chart-end { opacity: 0; }
+.js [data-draw].in .chart-line { transition: stroke-dashoffset 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.5s; stroke-dashoffset: 0; }
+.js [data-draw].in .chart-area { transition: opacity 0.9s ease-out 1.5s; opacity: 1; }
+.js [data-draw].in .chart-end { transition: opacity 0.4s ease-out 2.1s; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track, .live::before, .hero > *, .stage .card, .sheet li { animation: none !important; }
+  .ticker { overflow-x: auto; }
+}
+@media (max-width: 720px) { .ticker-wrap { padding-bottom: 64px; } .ticker-track li { font-size: 15px; } }

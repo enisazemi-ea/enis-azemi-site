@@ -33,6 +33,7 @@ const other = lang === 'de' ? { href: `${base}/`, label: 'EN', name: 'English' }
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -136,6 +137,45 @@ const other = lang === 'de' ? { href: `${base}/`, label: 'EN', name: 'English' }
           }
         });
       }
+      // Motion: reveal blocks as they scroll into view, draw the chart, count the numbers up.
+      (() => {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || !('IntersectionObserver' in window)) { document.documentElement.classList.remove('js'); return; }
+        const groups = '.tile, .campaign, .review, .service, .steps li, .faq details, .promise, .form, .placements li, .section h2, .head-row, .ticker-wrap';
+        document.querySelectorAll(groups).forEach((el) => {
+          if (el.getBoundingClientRect().top < innerHeight * 0.9) return; // already on screen: leave it alone
+          el.classList.add('rv');
+          const sibs = [...el.parentElement.children].filter((c) => c.tagName === el.tagName);
+          el.style.setProperty('--i', Math.min(sibs.indexOf(el), 5));
+        });
+        const countUp = (el) => {
+          const text = el.textContent;
+          const arrow = text.includes('\u2192');
+          const nums = [...text.matchAll(/\d[\d.,]*/g)];
+          if (!nums.length) return;
+          const targets = nums.map((m) => parseInt(m[0].replace(/[.,]/g, ''), 10));
+          const sep = nums.map((m) => (m[0].match(/[.,]/) || [''])[0]);
+          const from = targets.map((t, i) => (arrow ? (i === 0 ? t : targets[0]) : 0));
+          const fmt = (n, i) => (sep[i] ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep[i]) : String(n));
+          const start = performance.now(), dur = 1300;
+          const tick = (now) => {
+            const k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3);
+            let i = 0;
+            el.textContent = text.replace(/\d[\d.,]*/g, () => { const v = Math.round(from[i] + (targets[i] - from[i]) * e); return fmt(v, i++); });
+            if (k < 1) requestAnimationFrame(tick); else el.textContent = text;
+          };
+          requestAnimationFrame(tick);
+        };
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            io.unobserve(e.target);
+            e.target.classList.add('in');
+            if (e.target.hasAttribute('data-count')) countUp(e.target);
+          });
+        }, { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
+        document.querySelectorAll('.rv, [data-count], [data-draw]').forEach((el) => io.observe(el));
+      })();
       // Hide the sticky button while the contact section is on screen.
       const contact = document.getElementById('contact');
       const sticky = document.querySelector('.sticky-cta');
