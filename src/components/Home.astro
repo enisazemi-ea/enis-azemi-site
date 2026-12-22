@@ -207,9 +207,12 @@ const jsonLd = [
           <a class="btn" href={person.upwork} rel="noopener">{t.hire}</a>
         </div>
       </div>
-      <form class="form" id="contact-form" action={`mailto:${person.email}`} method="POST" enctype="text/plain"
+      <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST"
         data-email={person.email} data-key={person.web3formsKey} data-subject={t.form.subject}
         data-sending={t.form.sending} data-sent={t.form.sent} data-mailto={t.form.mailto} data-failed={t.form.failed}>
+        <input type="hidden" name="access_key" value={person.web3formsKey} />
+        <input type="hidden" name="subject" value={t.form.subject} />
+        <input type="hidden" name="redirect" value={abs(lang === 'de' ? '/de/danke/' : '/thanks/')} />
         <input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <label>{t.form.name}<input type="text" name="name" autocomplete="name" required /></label>
         <label>{t.form.email}<input type="email" name="email" autocomplete="email" required /></label>
