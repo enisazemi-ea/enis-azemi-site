@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/enis-azemi-site", "destination": "/", "permanent": true },
+    { "source": "/enis-azemi-site/:path*", "destination": "/:path*", "permanent": true }
+  ]
+}
