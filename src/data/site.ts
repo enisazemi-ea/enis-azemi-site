@@ -353,6 +353,13 @@ export const ui = {
     reviewsTitle: 'What clients say on Upwork.',
     verified: 'Verified Upwork contract',
     allReviews: 'Read every review on Upwork →',
+    aboutLabel: 'About',
+    aboutTitle: 'You work with me, not an account manager.',
+    aboutText: [
+      'I am Enis Azemi, an SEO specialist based in New York. I have spent more than four years with SEO and marketing agencies, and I now work with clients directly as a Top Rated Plus freelancer on Upwork.',
+      'I do the audit, the fixes and the outreach myself, in English and German, and you can see every step in a shared sheet.',
+    ],
+    aboutAlt: 'Enis Azemi working at a laptop',
     howTitle: 'Approved by you. Built by hand.',
     steps: [
       { tag: 'Step 01', title: 'Audit and plan', text: 'A technical and on-page audit, keyword and competitor research, and a prioritized plan agreed before any work starts.' },
@@ -480,6 +487,13 @@ export const ui = {
     reviewsTitle: 'Was Kunden auf Upwork sagen.',
     verified: 'Verifizierter Upwork-Vertrag',
     allReviews: 'Alle Bewertungen auf Upwork lesen →',
+    aboutLabel: 'Über mich',
+    aboutTitle: 'Sie arbeiten mit mir, nicht mit einem Account-Manager.',
+    aboutText: [
+      'Ich bin Enis Azemi, SEO-Spezialist mit Sitz in New York. Ich habe mehr als vier Jahre für SEO- und Marketingagenturen gearbeitet und betreue Kunden heute direkt, als Top-Rated-Plus-Freelancer auf Upwork.',
+      'Audit, Korrekturen und Outreach übernehme ich selbst, auf Englisch und Deutsch, und Sie sehen jeden Schritt in einer geteilten Tabelle.',
+    ],
+    aboutAlt: 'Enis Azemi bei der Arbeit am Laptop',
     howTitle: 'Von Ihnen freigegeben. Von Hand aufgebaut.',
     steps: [
       { tag: 'Schritt 01', title: 'Analyse und Plan', text: 'Technisches und On-Page-Audit, Keyword- und Wettbewerbsrecherche und ein priorisierter Plan, der vor Arbeitsbeginn mit Ihnen abgestimmt wird.' },

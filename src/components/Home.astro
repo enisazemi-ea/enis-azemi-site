@@ -141,6 +141,18 @@ const jsonLd = [
     </div>
   </section>
 
+  <section class="section" id="about">
+    <div class="wrap about">
+      <img class="about-photo" src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/enis-azemi.jpg`} alt={t.aboutAlt} width="960" height="960" loading="lazy" decoding="async" />
+      <div class="about-copy">
+        <p class="eyebrow">{t.aboutLabel}</p>
+        <h2>{t.aboutTitle}</h2>
+        {t.aboutText.map((p) => <p>{p}</p>)}
+        <a class="btn btn-primary" href="#contact">{t.cta}</a>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="how">
     <div class="wrap">
       <h2>{t.howTitle}</h2>
