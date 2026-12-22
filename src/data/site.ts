@@ -23,6 +23,7 @@ export const chart = {
   from: { en: 'Sep 2024', de: 'Sep. 2024' },
   to: { en: 'Oct 2025', de: 'Okt. 2025' },
   note: { en: '23+ links', de: '23+ Links' },
+  start: '2024-09',
   values: [12, 14, 17, 21, 21, 27, 30, 33, 39, 44, 47, 55, 57, 59],
 };
 
@@ -45,6 +46,8 @@ export interface Campaign {
   summary: L;
   stats: { value: string; label: L }[];
   note: L;
+  // Domain Rating before and after, when the campaign moved it.
+  dr?: { before: number; after: number };
   // Case study page (English).
   brief: string;
   approach: string[];
@@ -56,6 +59,7 @@ export const campaigns: Campaign[] = [
   {
     slug: 'qr-code-saas',
     name: 'QR code SaaS tool',
+    dr: { before: 12, after: 59 },
     tag: { en: 'SaaS · Link insertions', de: 'SaaS · Link-Platzierungen' },
     summary: {
       en: 'Contextual link insertions on SaaS, marketing and e-commerce blogs.',
@@ -89,6 +93,7 @@ export const campaigns: Campaign[] = [
   {
     slug: 'kiss-me-in-paris',
     name: 'Kiss Me in Paris',
+    dr: { before: 43, after: 50 },
     tag: { en: 'Local business · Paris', de: 'Lokales Unternehmen · Paris' },
     summary: {
       en: 'Wedding, lifestyle and travel publications in English and French.',

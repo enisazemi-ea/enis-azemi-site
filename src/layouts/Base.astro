@@ -141,7 +141,7 @@ const other = lang === 'de' ? { href: `${base}/`, label: 'EN', name: 'English' }
       (() => {
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduce || !('IntersectionObserver' in window)) { document.documentElement.classList.remove('js'); return; }
-        const groups = '.tile, .campaign, .review, .service, .steps li, .faq details, .promise, .form, .placements li, .section h2, .head-row, .ticker-wrap';
+        const groups = '.tile, .campaign, .review, .service, .steps li, .faq details, .promise, .form, .placements li, .section h2, .head-row, .ticker-wrap, .bars';
         document.querySelectorAll(groups).forEach((el) => {
           if (el.getBoundingClientRect().top < innerHeight * 0.9) return; // already on screen: leave it alone
           el.classList.add('rv');

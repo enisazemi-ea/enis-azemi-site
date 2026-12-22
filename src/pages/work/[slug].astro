@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import DrChart from '../../components/DrChart.astro';
+import CampaignBars from '../../components/CampaignBars.astro';
 import { campaigns, chart, person, ui } from '../../data/site';
 
 export function getStaticPaths() {
@@ -13,9 +15,6 @@ const title = `${c.name} case study | ${person.name}`;
 const clip = (text: string, max = 155) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max - 1))}…`);
 const showChart = c.slug === 'qr-code-saas';
 
-const xs = chart.values.map((_, i) => 20 + (i * 480) / (chart.values.length - 1));
-const ys = chart.values.map((v) => 200 - v * 3);
-const line = xs.map((x, i) => `${x.toFixed(1)},${ys[i]}`).join(' ');
 const others = campaigns.filter((o) => o.slug !== c.slug).slice(0, 3);
 ---
 <Base title={title} description={clip(c.result.length < 90 ? `${c.result} ${c.summary.en}` : c.result)}>
@@ -28,19 +27,10 @@ const others = campaigns.filter((o) => o.slug !== c.slug).slice(0, 3);
         {c.stats.map((s) => (<div><strong>{s.value}</strong><span>{s.label.en}</span></div>))}
       </div>
 
-      {showChart && (
-        <figure class="card card-chart case-chart">
-          <figcaption class="card-head"><span>{t.chartLabel}</span><span class="gain">{chart.gain}</span></figcaption>
-          <svg class="chart" viewBox="0 0 520 220" role="img" aria-label={t.chartAlt}>
-            <line x1="20" y1="200" x2="500" y2="200" stroke="#D5DCE6" />
-            <line x1="20" y1="140" x2="500" y2="140" stroke="#EDF1F4" />
-            <line x1="20" y1="80" x2="500" y2="80" stroke="#EDF1F4" />
-            <line x1="20" y1="20" x2="500" y2="20" stroke="#EDF1F4" />
-            <polygon points={`${line} 500,200 20,200`} fill="#0F766E" fill-opacity="0.1" />
-            <polyline points={line} fill="none" stroke="#0F766E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
-          </svg>
-          <div class="chart-axis"><span>{chart.from.en}</span><span>{chart.note.en}</span><span>{chart.to.en}</span></div>
-        </figure>
+      {showChart ? (
+        <DrChart class="case-chart" interactive values={chart.values} start={chart.start} label={t.chartLabel} gain={chart.gain} alt={t.chartAlt} note={chart.note.en} />
+      ) : (
+        <div class="case-bars"><CampaignBars campaign={c} max={6} /></div>
       )}
 
       <h2>{t.caseBrief}</h2>

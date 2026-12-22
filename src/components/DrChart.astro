@@ -1,0 +1,95 @@
+---
+// Domain Rating line chart. With `interactive`, a slider lets the visitor follow the campaign month by month.
+import type { Lang } from '../data/site';
+
+interface Props {
+  values: number[];
+  start: string; // first month, as YYYY-MM
+  label: string;
+  gain: string;
+  alt: string;
+  note: string;
+  lang?: Lang;
+  interactive?: boolean;
+  class?: string;
+}
+const { values, start, label, gain, alt, note, lang = 'en', interactive = false, class: extra = '' } = Astro.props;
+
+// Geometry: x runs 20 to 500, y maps DR 0 to 60 onto 200 to 20.
+const xs = values.map((_, i) => 20 + (i * 480) / (values.length - 1));
+const ys = values.map((v) => 200 - v * 3);
+const line = xs.map((x, i) => `${x.toFixed(1)},${ys[i]}`).join(' ');
+const last = values.length - 1;
+
+const [year, month] = start.split('-').map(Number);
+const months = values.map((_, i) =>
+  new Date(Date.UTC(year, month - 1 + i, 1)).toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-US', {
+    month: 'short', year: 'numeric', timeZone: 'UTC',
+  })
+);
+const data = interactive ? JSON.stringify({ values, months, xs: xs.map((x) => +x.toFixed(1)), ys }) : undefined;
+---
+<figure class:list={['card', 'card-chart', extra]} data-chart={data}>
+  <figcaption class="card-head">
+    <span>{label}</span>
+    <span class="gain" data-count>{gain}</span>
+  </figcaption>
+  <svg class="chart" data-draw viewBox="0 0 520 220" role="img" aria-label={alt}>
+    <line x1="20" y1="200" x2="500" y2="200" stroke="#D5DCE6" />
+    <line x1="20" y1="140" x2="500" y2="140" stroke="#EDF1F4" />
+    <line x1="20" y1="80" x2="500" y2="80" stroke="#EDF1F4" />
+    <line x1="20" y1="20" x2="500" y2="20" stroke="#EDF1F4" />
+    <polygon class="chart-area" points={`${line} 500,200 20,200`} fill="#0F766E" fill-opacity="0.1" />
+    <polyline class="chart-line" pathLength="1" points={line} fill="none" stroke="#0F766E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx={xs[0]} cy={ys[0]} r="5" fill="#0F766E" />
+    <circle class="chart-end" cx={xs[last]} cy={ys[last]} r="5" fill="#0F766E" />
+    <text x="28" y={ys[0] + 22} fill="#14213D" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DR {values[0]}</text>
+    <text class="chart-end chart-end-label" x="436" y={ys[last] + 29} fill="#14213D" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DR {values[last]}</text>
+    {interactive && (
+      <g class="chart-marker" aria-hidden="true">
+        <line class="guide" x1={xs[last]} x2={xs[last]} y1="20" y2="200" stroke="#14213D" stroke-width="1" stroke-dasharray="3 4" />
+        <circle class="dot" cx={xs[last]} cy={ys[last]} r="8" fill="#14213D" stroke="#fff" stroke-width="3" />
+      </g>
+    )}
+  </svg>
+  <div class="chart-axis"><span>{months[0]}</span><span>{note}</span><span>{months[last]}</span></div>
+
+  {interactive && (
+    <div class="scrub">
+      <label for="dr-scrub">Drag to follow the campaign month by month</label>
+      <input id="dr-scrub" type="range" min="0" max={last} step="1" value={last} />
+      <output for="dr-scrub" aria-live="polite">
+        <strong>{months[last]}</strong>
+        <span class="mono">DR {values[last]}</span>
+        <span class="delta">+{values[last] - values[0]} since the start</span>
+      </output>
+    </div>
+  )}
+</figure>
+
+{interactive && (
+  <script is:inline>
+    document.querySelectorAll('[data-chart]').forEach((fig) => {
+      const d = JSON.parse(fig.dataset.chart);
+      const input = fig.querySelector('input[type=range]');
+      const out = fig.querySelector('output');
+      const guide = fig.querySelector('.guide');
+      const dot = fig.querySelector('.dot');
+      const update = () => {
+        const i = Number(input.value);
+        guide.setAttribute('x1', d.xs[i]);
+        guide.setAttribute('x2', d.xs[i]);
+        dot.setAttribute('cx', d.xs[i]);
+        dot.setAttribute('cy', d.ys[i]);
+        const delta = d.values[i] - d.values[0];
+        out.children[0].textContent = d.months[i];
+        out.children[1].textContent = 'DR ' + d.values[i];
+        out.children[2].textContent = i === 0 ? 'Start of the campaign' : (delta >= 0 ? '+' : '') + delta + ' since the start';
+        input.style.setProperty('--fill', (i / (d.values.length - 1)) * 100 + '%');
+        fig.classList.toggle('is-scrubbing', i !== d.values.length - 1);
+      };
+      input.addEventListener('input', update);
+      update();
+    });
+  </script>
+)}

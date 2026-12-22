@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import DrChart from './DrChart.astro';
+import CampaignBars from './CampaignBars.astro';
 import { person, ui, chart, linkSheet, campaigns, reviews, tools, type Lang } from '../data/site';
 
 interface Props { lang: Lang }
@@ -7,13 +9,6 @@ const { lang } = Astro.props;
 const t = ui[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
-
-// Chart geometry: x runs 20 to 500, y maps DR 0 to 60 onto 200 to 20.
-const xs = chart.values.map((_, i) => 20 + (i * 480) / (chart.values.length - 1));
-const ys = chart.values.map((v) => 200 - v * 3);
-const line = xs.map((x, i) => `${x.toFixed(1)},${ys[i]}`).join(' ');
-const first = chart.values[0];
-const last = chart.values[chart.values.length - 1];
 
 // Unique placements with a known DR, highest first, for the scrolling strip.
 const placements = [...new Map(
@@ -57,25 +52,7 @@ const jsonLd = [
 
   <section class="section" style="padding-bottom: 56px">
     <div class="wrap stage">
-      <figure class="card card-chart">
-        <figcaption class="card-head">
-          <span>{t.chartLabel}</span>
-          <span class="gain" data-count>{chart.gain}</span>
-        </figcaption>
-        <svg class="chart" data-draw viewBox="0 0 520 220" role="img" aria-label={t.chartAlt}>
-          <line x1="20" y1="200" x2="500" y2="200" stroke="#D5DCE6" />
-          <line x1="20" y1="140" x2="500" y2="140" stroke="#EDF1F4" />
-          <line x1="20" y1="80" x2="500" y2="80" stroke="#EDF1F4" />
-          <line x1="20" y1="20" x2="500" y2="20" stroke="#EDF1F4" />
-          <polygon class="chart-area" points={`${line} 500,200 20,200`} fill="#0F766E" fill-opacity="0.1" />
-          <polyline class="chart-line" pathLength="1" points={line} fill="none" stroke="#0F766E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
-          <circle cx={xs[0]} cy={ys[0]} r="5" fill="#0F766E" />
-          <circle class="chart-end" cx={xs[xs.length - 1]} cy={ys[ys.length - 1]} r="5" fill="#0F766E" />
-          <text x="28" y={ys[0] + 22} fill="#14213D" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DR {first}</text>
-          <text class="chart-end" x="436" y={ys[ys.length - 1] + 29} fill="#14213D" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DR {last}</text>
-        </svg>
-        <div class="chart-axis"><span>{chart.from[lang]}</span><span>{chart.note[lang]}</span><span>{chart.to[lang]}</span></div>
-      </figure>
+      <DrChart values={chart.values} start={chart.start} label={t.chartLabel} gain={chart.gain} alt={t.chartAlt} note={chart.note[lang]} lang={lang} />
 
       <div class="card card-sheet">
         <div class="card-head" style="align-items: center">
@@ -129,7 +106,8 @@ const jsonLd = [
             <div class="stats">
               {c.stats.map((s) => (<div><strong data-count>{s.value}</strong><span>{s.label[lang]}</span></div>))}
             </div>
-            <p class="note">{c.note[lang]}</p>
+            <CampaignBars campaign={c} lang={lang} />
+            {c.dr && <p class="note">{c.note[lang]}</p>}
             <a class="more case-link" href={`${base}/work/${c.slug}/`} aria-label={`${t.readCase} ${c.name}`}>{t.readCase}</a>
           </article>
         ))}
