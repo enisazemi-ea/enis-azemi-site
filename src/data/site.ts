@@ -120,10 +120,11 @@ export const campaigns: Campaign[] = [
       de: '30 Tage · über 200 Seiten · nach einem Theme-Wechsel von 28 Punkten erholt',
     },
     brief:
-      'A cash home buyer in Houston with more than 200 city and seller-situation pages and almost no visibility in Google. The 30-day project covered a technical audit, on-page fixes, conversion tracking and a plan for what to do next.',
+      'A cash home buyer in Houston with more than 200 city and seller-situation pages, Domain Rating 0 and no ranking keywords. The owner wanted one specialist for the full scope instead of a link builder: technical SEO, on-page SEO, local SEO, outreach and tracking. The 30-day project had 13 agreed deliverables.',
     approach: [
-      'Audited the site in Ahrefs Site Audit, checked the findings by hand on the live pages, and agreed a prioritized action plan with the owner before any change was made.',
-      'Rewrote titles, meta descriptions and H1s, added schema, and set up 301 redirects together with the site developer.',
+      'Audited the site in Ahrefs Site Audit and Search Console, checked the findings by hand on the live pages, and agreed a prioritized action plan with the owner before any change was made.',
+      'Reviewed a backlink profile of 1,863 referring domains, found that almost all were automated spam, and advised against a disavow after Search Console confirmed there was no manual action.',
+      'Fixed broken internal links, rewrote titles, meta descriptions and H1s after the owner approved the new wording, added schema, and set up 301 redirects together with the site developer.',
       'When a theme change in the middle of the project dropped the Health Score to 28, listed every regression for the developer and verified each fix with a new crawl. The score was back at 98 two days later.',
       'Set up GA4 conversion tracking for phone clicks and lead form submissions, and tested both events on the live site.',
       'Ran an indexing test in Search Console. Google crawled nine of ten submitted pages the same day and declined to index them, which pointed to near-duplicate city pages and ruled out a crawling problem.',
