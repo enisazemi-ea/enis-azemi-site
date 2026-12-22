@@ -48,6 +48,8 @@ export interface Campaign {
   note: L;
   // Domain Rating before and after, when the campaign moved it.
   dr?: { before: number; after: number };
+  // Ahrefs Site Audit Health Score before and after, for technical projects.
+  health?: { before: number; after: number };
   // Monthly Domain Rating from Ahrefs, for the chart on the case study page.
   series?: { start: string; values: number[]; gain: string; note: string; label: string; alt: string };
   // Case study page (English).
@@ -99,6 +101,37 @@ export const campaigns: Campaign[] = [
       { site: 'opencart.com' },
       { site: 'engagebay.com' },
     ],
+  },
+  {
+    slug: 'technical-seo-home-buyer',
+    name: 'Cash home buyer site',
+    health: { before: 86, after: 100 },
+    tag: { en: 'Technical SEO · Local services, Houston', de: 'Technisches SEO · Lokale Dienstleistung, Houston' },
+    summary: {
+      en: 'A 30-day technical project: audit, fixes verified on the live site, conversion tracking and an indexing diagnosis.',
+      de: 'Ein technisches 30-Tage-Projekt: Audit, auf der Live-Website geprüfte Korrekturen, Conversion-Tracking und eine Indexierungsdiagnose.',
+    },
+    stats: [
+      { value: '86 → 100', label: { en: 'Ahrefs Health Score', de: 'Ahrefs Health Score' } },
+      { value: '63 → 1', label: { en: 'pages with errors', de: 'Seiten mit Fehlern' } },
+    ],
+    note: {
+      en: '30 days · 200+ pages · recovered from a score of 28 after a theme change',
+      de: '30 Tage · über 200 Seiten · nach einem Theme-Wechsel von 28 Punkten erholt',
+    },
+    brief:
+      'A cash home buyer in Houston with more than 200 city and seller-situation pages and almost no visibility in Google. The 30-day project covered a technical audit, on-page fixes, conversion tracking and a plan for what to do next.',
+    approach: [
+      'Audited the site in Ahrefs Site Audit, checked the findings by hand on the live pages, and agreed a prioritized action plan with the owner before any change was made.',
+      'Rewrote titles, meta descriptions and H1s, added schema, and set up 301 redirects together with the site developer.',
+      'When a theme change in the middle of the project dropped the Health Score to 28, listed every regression for the developer and verified each fix with a new crawl. The score was back at 98 two days later.',
+      'Set up GA4 conversion tracking for phone clicks and lead form submissions, and tested both events on the live site.',
+      'Ran an indexing test in Search Console. Google crawled nine of ten submitted pages the same day and declined to index them, which pointed to near-duplicate city pages and ruled out a crawling problem.',
+      'Reviewed the Google Business Profile and delivered a 90-day roadmap with monthly priorities.',
+    ],
+    result:
+      'The Ahrefs Health Score went from 86 to 100, and pages with errors went from 63 to 1. Conversion tracking works, and the owner has a written diagnosis of why most pages are not indexed, with a plan to fix it. Rankings and traffic had not moved by the end of the 30 days; the indexing work in the roadmap is the step that addresses that.',
+    placements: [],
   },
   {
     slug: 'kiss-me-in-paris',
@@ -347,7 +380,7 @@ export const ui = {
       { value: '70', label: 'client websites in those campaigns' },
       { value: '243', label: 'of those links on sites rated DR 50 or higher' },
     ],
-    resultsTitle: 'Six campaigns, by the numbers.',
+    resultsTitle: 'Seven projects, by the numbers.',
     portfolio: 'See the full portfolio →',
     readCase: 'Read the case study →',
     reviewsTitle: 'What clients say on Upwork.',
@@ -419,7 +452,7 @@ export const ui = {
       },
       {
         q: 'How does pricing work?',
-        a: 'Projects run hourly or at a fixed scope, depending on what suits the campaign. Send me your website and goals and I will reply with a quote and the first link angles I would test.',
+        a: 'Projects run hourly or at a fixed scope, depending on what suits the work. Send me your website and goals and I will reply with a quote and the first things I would fix or test.',
       },
       {
         q: 'Which languages do you run outreach in?',
@@ -427,7 +460,7 @@ export const ui = {
       },
     ],
     contactTitle: 'Stop renting authority. Start earning it.',
-    contactText: 'Send me your website and your goals. I will reply with the first link angles I would test.',
+    contactText: 'Send me your website and your goals. I will reply with the first things I would fix or test.',
     form: {
       name: 'Your name',
       email: 'Your email',
@@ -451,7 +484,7 @@ export const ui = {
     caseApproach: 'What I did',
     caseResult: 'The result',
     casePlacements: 'Selected placements',
-    caseBack: '← All campaigns',
+    caseBack: '← All projects',
     caseCta: 'Want results like this for your site?',
   },
   de: {
@@ -481,7 +514,7 @@ export const ui = {
       { value: '70', label: 'Kunden-Websites in diesen Kampagnen' },
       { value: '243', label: 'dieser Links auf Websites mit DR 50 oder höher' },
     ],
-    resultsTitle: 'Sechs Kampagnen in Zahlen.',
+    resultsTitle: 'Sieben Projekte in Zahlen.',
     portfolio: 'Zum gesamten Portfolio →',
     readCase: 'Fallstudie lesen (Englisch) →',
     reviewsTitle: 'Was Kunden auf Upwork sagen.',
@@ -553,7 +586,7 @@ export const ui = {
       },
       {
         q: 'Wie funktioniert die Preisgestaltung?',
-        a: 'Projekte laufen auf Stundenbasis oder mit festem Umfang, je nachdem, was zur Kampagne passt. Senden Sie mir Ihre Website und Ihre Ziele, und ich antworte mit einem Angebot und den ersten Link-Ansätzen, die ich testen würde.',
+        a: 'Projekte laufen auf Stundenbasis oder mit festem Umfang, je nachdem, was zum Projekt passt. Senden Sie mir Ihre Website und Ihre Ziele, und ich antworte mit einem Angebot und den ersten Punkten, die ich korrigieren oder testen würde.',
       },
       {
         q: 'In welchen Sprachen führen Sie Outreach durch?',
@@ -561,7 +594,7 @@ export const ui = {
       },
     ],
     contactTitle: 'Autorität nicht mieten. Verdienen.',
-    contactText: 'Senden Sie mir Ihre Website und Ihre Ziele. Ich antworte mit den ersten Link-Ansätzen, die ich testen würde.',
+    contactText: 'Senden Sie mir Ihre Website und Ihre Ziele. Ich antworte mit den ersten Punkten, die ich korrigieren oder testen würde.',
     form: {
       name: 'Ihr Name',
       email: 'Ihre E-Mail-Adresse',
@@ -585,7 +618,7 @@ export const ui = {
     caseApproach: 'What I did',
     caseResult: 'The result',
     casePlacements: 'Selected placements',
-    caseBack: '← All campaigns',
+    caseBack: '← All projects',
     caseCta: 'Want results like this for your site?',
   },
 } as const;

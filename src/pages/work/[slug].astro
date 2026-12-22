@@ -43,6 +43,8 @@ const others = campaigns.filter((o) => o.slug !== c.slug).slice(0, 3);
       <h2>{t.caseResult}</h2>
       <p class="prose">{c.result}</p>
 
+      {c.placements.length > 0 && (
+        <>
       <h2>{t.casePlacements}</h2>
       <ul class="placements">
         {c.placements.map((p) => (
@@ -52,6 +54,8 @@ const others = campaigns.filter((o) => o.slug !== c.slug).slice(0, 3);
           </li>
         ))}
       </ul>
+        </>
+      )}
     </div>
   </article>
 
@@ -68,7 +72,7 @@ const others = campaigns.filter((o) => o.slug !== c.slug).slice(0, 3);
 
   <section class="section">
     <div class="wrap">
-      <h2>More campaigns</h2>
+      <h2>More projects</h2>
       <div class="grid grid-3">
         {others.map((o) => (
           <a class="campaign link-card" href={`${base}/work/${o.slug}/`}>

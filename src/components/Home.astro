@@ -110,7 +110,7 @@ const jsonLd = [
               {c.stats.map((s) => (<div><strong data-count>{s.value}</strong><span>{s.label[lang]}</span></div>))}
             </div>
             <CampaignBars campaign={c} lang={lang} />
-            {c.dr && <p class="note">{c.note[lang]}</p>}
+            {(c.dr || c.health) && <p class="note">{c.note[lang]}</p>}
             <a class="more case-link" href={`${base}/work/${c.slug}/`} aria-label={`${t.readCase} ${c.name}`}>{t.readCase}</a>
           </article>
         ))}

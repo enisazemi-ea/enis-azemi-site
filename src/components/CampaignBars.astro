@@ -6,20 +6,22 @@ interface Props { campaign: Campaign; lang?: Lang; max?: number }
 const { campaign: c, lang = 'en', max = 4 } = Astro.props;
 
 const words = { en: { before: 'Before', after: 'After' }, de: { before: 'Vorher', after: 'Nachher' } }[lang];
-const rows = c.dr
+const pair = c.dr ?? c.health;
+const unit = c.health && !c.dr ? '' : 'DR ';
+const rows = pair
   ? [
-      { label: words.before, dr: c.dr.before, muted: true },
-      { label: words.after, dr: c.dr.after, muted: false },
+      { label: words.before, dr: pair.before, muted: true },
+      { label: words.after, dr: pair.after, muted: false },
     ]
   : c.placements.filter((p) => p.dr).slice(0, max).map((p) => ({ label: p.site, dr: p.dr as number, muted: false }));
 ---
 {rows.length > 0 && (
-  <ul class:list={['bars', { 'bars-dr': Boolean(c.dr) }]}>
+  <ul class:list={['bars', { 'bars-dr': Boolean(pair) }]}>
     {rows.map((r, i) => (
       <li>
         <span class="bar-label">{r.label}</span>
         <span class="bar-track"><span class:list={['bar-fill', { muted: r.muted }]} style={`--w: ${r.dr}%; --d: ${i * 110}ms`}></span></span>
-        <span class="bar-value">DR {r.dr}</span>
+        <span class="bar-value">{unit}{r.dr}</span>
       </li>
     ))}
   </ul>
