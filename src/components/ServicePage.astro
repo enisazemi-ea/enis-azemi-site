@@ -1,0 +1,172 @@
+---
+// One service page (technical SEO, on-page SEO, link building, German link building), in English or German.
+// The copy comes from src/data/services.ts.
+import Base from '../layouts/Base.astro';
+import { person, ui, campaigns, reviews, linkSheet, type Lang } from '../data/site';
+import { services, servicePath, servicesBase, serviceByKey, type Service } from '../data/services';
+
+interface Props { service: Service; lang: Lang }
+const { service: s, lang } = Astro.props;
+const t = ui[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
+const home = lang === 'de' ? `${base}/de/` : `${base}/`;
+const alt = { en: servicePath(s, 'en'), de: servicePath(s, 'de') };
+const cases = s.cases.map((slug) => campaigns.find((c) => c.slug === slug)).filter((c) => c !== undefined);
+const review = s.review !== undefined ? reviews[s.review] : undefined;
+const others = services.filter((o) => o.key !== s.key);
+const auditHref = `${base}${servicePath(serviceByKey('audit'), lang)}`;
+const words = {
+  en: { step: 'Step', faq: 'Questions about this service', caseStudy: 'Case study' },
+  de: { step: 'Schritt', faq: 'Fragen zu dieser Leistung', caseStudy: 'Fallstudie (Englisch)' },
+}[lang];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: s.name[lang],
+    serviceType: s.name.en,
+    description: s.seoDesc[lang],
+    url: abs(alt[lang]),
+    areaServed: s.key === 'german' ? ['DE', 'AT', 'CH'] : 'Worldwide',
+    provider: { '@type': 'Person', name: person.name, url: abs('/'), sameAs: [person.linkedin, person.upwork] },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: person.name, item: abs(lang === 'de' ? '/de/' : '/') },
+      { '@type': 'ListItem', position: 2, name: t.servicesLabel, item: abs(servicesBase[lang]) },
+      { '@type': 'ListItem', position: 3, name: s.name[lang], item: abs(alt[lang]) },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q[lang], acceptedAnswer: { '@type': 'Answer', text: f.a[lang] } })),
+  },
+];
+---
+<Base lang={lang} title={s.seoTitle[lang]} description={s.seoDesc[lang]} alt={alt} jsonLd={jsonLd}>
+  <article class="case">
+    <div class="wrap narrow">
+      <a class="more" href={`${base}${servicesBase[lang]}`}>{t.allServices}</a>
+      <h1 class="page-h1"><span class="kicker">{s.kicker[lang]}<span class="sr-only">: </span></span>{s.h1[lang]}</h1>
+      <p class="prose">{s.lead[lang]}</p>
+
+      {s.stats && (
+        <div class="stats big page-stats">
+          {s.stats.map((st) => (<div><strong>{st.value}</strong><span>{st.label[lang]}</span></div>))}
+        </div>
+      )}
+
+      <div class="btn-row start page-actions">
+        <a class="btn btn-primary" href={`${home}#contact`}>{t.cta}</a>
+        <a class="btn" href={auditHref}>{t.heroAudit}</a>
+      </div>
+
+      {s.key === 'links' && (
+        <div class="card card-sheet inline-card">
+          <div class="card-head" style="align-items: center">
+            <span class="accent" style="font-weight: 600">{t.linkSheetLabel}</span>
+            <span class="pill">{t.shared}</span>
+          </div>
+          <p class="sheet-title">{t.linkSheetTitle}</p>
+          <ul class="sheet">
+            {linkSheet.map((row) => (
+              <li><span>{row.site}</span><span class="meta">DR {row.dr} · <b class="live">{t.live}</b></span></li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <h2>{s.getTitle[lang]}</h2>
+      <ul class="checks one">
+        {s.get.map((g) => <li>{g[lang]}</li>)}
+      </ul>
+
+      <h2>{s.stepsTitle[lang]}</h2>
+      <ol class="steps">
+        {s.steps.map((st, i) => (
+          <li>
+            <span class="tag">{words.step} 0{i + 1}</span>
+            <div class="body"><strong>{st.title[lang]}</strong>{st.text[lang]}</div>
+          </li>
+        ))}
+      </ol>
+
+      <h2>{s.proofTitle[lang]}</h2>
+      <p class="prose">{s.proof[lang]}</p>
+      {cases.length > 0 && (
+        <ul class="case-links">
+          {cases.map((c) => (
+            <li>
+              <a class="campaign link-card" href={`${base}/work/${c.slug}/`} hreflang={lang === 'de' ? 'en' : undefined}>
+                <p class="tag">{words.caseStudy}</p>
+                <h3>{c.name}</h3>
+                <div class="stats">
+                  <div><strong>{c.stats[0].value}</strong><span>{c.stats[0].label[lang]}</span></div>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {review && (
+        <figure class="review quote">
+          <span class="score" aria-label="5.0 / 5">★★★★★ <span>5.0</span></span>
+          <blockquote lang="en">{review.quote}</blockquote>
+          <figcaption>
+            <span>{review.job[lang]}</span>
+            <span class="verified">{t.verified} · {review.period[lang]}</span>
+          </figcaption>
+        </figure>
+      )}
+
+      {s.extra && (
+        <>
+          <h2>{s.extra.title[lang]}</h2>
+          {s.extra.text.map((p) => <p class="prose">{p[lang]}</p>)}
+        </>
+      )}
+
+      <h2>{words.faq}</h2>
+      <div class="faq">
+        {s.faq.map((f) => (
+          <details>
+            <summary>{f.q[lang]}</summary>
+            <p>{f.a[lang]}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </article>
+
+  <section class="section" id="contact">
+    <div class="wrap promise case-cta">
+      <h2>{s.ctaTitle[lang]}</h2>
+      <p>{s.ctaText[lang]}</p>
+      <div class="btn-row start">
+        <a class="btn btn-primary" href={`${home}#contact`}>{t.cta}</a>
+        <a class="btn" href={auditHref}>{t.heroAudit}</a>
+        {person.bookingUrl && <a class="btn" href={person.bookingUrl} rel="noopener">{t.book}</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{t.otherServices}</h2>
+      <div class="grid grid-2">
+        {others.map((o) => (
+          <a class="service link-card" href={`${base}${servicePath(o, lang)}`}>
+            <h3>{o.name[lang]}</h3>
+            <p>{o.card[lang]}</p>
+            <span class="more">{t.serviceMore}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

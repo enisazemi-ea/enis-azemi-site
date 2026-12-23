@@ -3,31 +3,52 @@ import '@fontsource-variable/instrument-sans';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
-import { person, ui, type Lang } from '../data/site';
+import { person, ui, campaigns, type Lang } from '../data/site';
+import { services, servicePath, servicesBase, serviceByKey } from '../data/services';
+import { legalPaths } from '../data/legal';
 
 interface Props {
   lang?: Lang;
   title: string;
   description: string;
-  alternates?: boolean; // true when the page exists in both languages
+  // Paths of this page in each language. With both set, the page gets hreflang tags
+  // and the language switch points to its counterpart instead of the other homepage.
+  alt?: Partial<Record<Lang, string>>;
   noindex?: boolean;
   jsonLd?: object[];
+  // Button in the header and the sticky button on phones. Defaults to the contact form on the homepage.
+  cta?: { href: string; label: string };
+  ogType?: string;
 }
-const { lang = 'en', title, description, alternates = false, noindex = false, jsonLd = [] } = Astro.props;
+const { lang = 'en', title, description, alt, noindex = false, jsonLd = [], cta, ogType = 'website' } = Astro.props;
 const t = ui[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const home = lang === 'de' ? `${base}/de/` : `${base}/`;
+const toolOn = Boolean(import.meta.env.PUBLIC_TOOL);
+// Articles and the free check exist in English only.
+const enOnly = lang === 'de' ? 'en' : undefined;
 const links = [
+  { href: `${base}${servicesBase[lang]}`, label: t.nav.services },
+  { href: `${base}${servicePath(serviceByKey('audit'), lang)}`, label: t.nav.audit },
   { href: `${home}#results`, label: t.nav.results },
   { href: `${home}#reviews`, label: t.nav.reviews },
-  { href: `${home}#how`, label: t.nav.how },
-  { href: `${home}#services`, label: t.nav.services },
-  { href: `${home}#faq`, label: t.nav.faq },
-  ...(import.meta.env.PUBLIC_TOOL ? [{ href: `${base}/tools/website-check/`, label: t.nav.tool }] : []),
+  { href: `${base}/articles/`, label: t.nav.articles, hreflang: enOnly },
+  ...(toolOn ? [{ href: `${base}/tools/website-check/`, label: t.nav.tool, hreflang: enOnly }] : []),
 ];
-const other = lang === 'de' ? { href: `${base}/`, label: 'EN', name: 'English' } : { href: `${base}/de/`, label: 'DE', name: 'Deutsch' };
+const otherLang: Lang = lang === 'de' ? 'en' : 'de';
+const otherPath = alt?.[otherLang];
+const other = {
+  href: otherPath ? `${base}${otherPath}` : otherLang === 'de' ? `${base}/de/` : `${base}/`,
+  label: otherLang.toUpperCase(),
+  name: otherLang === 'de' ? 'Deutsch' : 'English',
+};
+const headerCta = cta ?? { href: `${home}#contact`, label: t.cta };
+const featured = ['qr-code-saas', 'technical-seo-home-buyer', 'enterprise-software']
+  .map((slug) => campaigns.find((c) => c.slug === slug))
+  .filter((c) => c !== undefined);
+const year = new Date().getFullYear();
 ---
 <!doctype html>
 <html lang={lang}>
@@ -39,14 +60,14 @@ const other = lang === 'de' ? { href: `${base}/`, label: 'EN', name: 'English' }
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    {alternates && (
+    {alt?.en && alt?.de && (
       <>
-        <link rel="alternate" hreflang="en" href={abs('/')} />
-        <link rel="alternate" hreflang="de" href={abs('/de/')} />
-        <link rel="alternate" hreflang="x-default" href={abs('/')} />
+        <link rel="alternate" hreflang="en" href={abs(alt.en)} />
+        <link rel="alternate" hreflang="de" href={abs(alt.de)} />
+        <link rel="alternate" hreflang="x-default" href={abs(alt.en)} />
       </>
     )}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={person.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -64,20 +85,24 @@ const other = lang === 'de' ? { href: `${base}/`, label: 'EN', name: 'English' }
   </head>
   <body>
     <header class="header">
-      <a class="brand" href={home}>{person.name}</a>
-      <nav class="nav" aria-label="Sections">
-        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a class="brand" href={home}>
+        <img src={`${base}/enis-azemi-avatar.jpg`} alt="" width="32" height="32" decoding="async" />
+        {person.name}
+      </a>
+      <nav class="nav" aria-label={t.menu}>
+        {links.map((l) => <a href={l.href} hreflang={l.hreflang}>{l.label}</a>)}
       </nav>
       <div class="header-end">
-        <a class="lang" href={other.href} hreflang={other.label.toLowerCase()} aria-label={other.name}>{other.label}</a>
-        <a class="btn btn-primary header-cta" href={`${home}#contact`}>{t.cta}</a>
+        <a class="lang" href={other.href} hreflang={otherLang} aria-label={other.name}>{other.label}</a>
+        <a class="btn btn-primary header-cta" href={headerCta.href}>{headerCta.label}</a>
         <details class="menu">
           <summary aria-label={t.menu}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           </summary>
           <nav aria-label={t.menu}>
-            {links.map((l) => <a href={l.href}>{l.label}</a>)}
-            <a href={other.href}>{other.name}</a>
+            {links.map((l) => <a href={l.href} hreflang={l.hreflang}>{l.label}</a>)}
+            <a href={`${home}#faq`}>FAQ</a>
+            <a href={other.href} hreflang={otherLang}>{other.name}</a>
           </nav>
         </details>
       </div>
@@ -86,43 +111,79 @@ const other = lang === 'de' ? { href: `${base}/`, label: 'EN', name: 'English' }
     <main id="top"><slot /></main>
 
     <footer class="footer">
-      <span><strong>{person.name}</strong> · {t.footer}</span>
-      <nav aria-label="Profiles">
-        <a href={person.upwork} rel="noopener">Upwork</a>
-        <a href={person.linkedin} rel="noopener">LinkedIn</a>
-        <a href={other.href}>{other.name}</a>
-      </nav>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>{person.name}</strong>
+          <p>{t.footer}</p>
+          <p>{t.footerPlace}</p>
+          <a href={`mailto:${person.email}`}>{person.email}</a>
+        </div>
+        <nav aria-label={t.footerCols.services}>
+          <p class="footer-h">{t.footerCols.services}</p>
+          {services.map((s) => <a href={`${base}${servicePath(s, lang)}`}>{s.name[lang]}</a>)}
+        </nav>
+        <nav aria-label={t.footerCols.results}>
+          <p class="footer-h">{t.footerCols.results}</p>
+          <a href={`${home}#results`}>{t.allProjects}</a>
+          {featured.map((c) => <a href={`${base}/work/${c.slug}/`} hreflang={enOnly}>{c.name}</a>)}
+        </nav>
+        <nav aria-label={t.footerCols.resources}>
+          <p class="footer-h">{t.footerCols.resources}</p>
+          <a href={`${base}/articles/`} hreflang={enOnly}>{t.articlesLabel}</a>
+          {toolOn && <a href={`${base}/tools/website-check/`} hreflang={enOnly}>{t.nav.tool}</a>}
+          <a href={`${home}#faq`}>FAQ</a>
+        </nav>
+        <nav aria-label={t.footerCols.contact}>
+          <p class="footer-h">{t.footerCols.contact}</p>
+          <a href={`${home}#contact`}>{t.cta}</a>
+          {person.bookingUrl && <a href={person.bookingUrl} rel="noopener">{t.book}</a>}
+          <a href={person.upwork} rel="noopener">Upwork</a>
+          <a href={person.linkedin} rel="noopener">LinkedIn</a>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <span>© {year} {person.name}</span>
+        <nav aria-label={t.legal}>
+          <a href={`${base}${legalPaths.privacy[lang]}`}>{t.privacy}</a>
+          <a href={`${base}${legalPaths.notice[lang]}`}>{t.legal}</a>
+          <a href={other.href} hreflang={otherLang}>{other.name}</a>
+        </nav>
+      </div>
     </footer>
 
-    <a class="sticky-cta btn btn-primary" href={`${home}#contact`}>{t.cta}</a>
+    <a class="sticky-cta btn btn-primary" href={headerCta.href}>{headerCta.label}</a>
 
     <script is:inline>
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       // Close the phone menu after a link is tapped.
       document.querySelectorAll('.menu nav a').forEach((a) =>
         a.addEventListener('click', () => a.closest('details').removeAttribute('open'))
       );
-      // Contact form: send through Web3Forms when a key is set, otherwise hand the message to the visitor's email app.
-      const form = document.getElementById('contact-form');
-      if (form) {
-        const status = document.getElementById('form-status');
+      // Forms: send through Web3Forms when a key is set, otherwise hand the message to the visitor's email app.
+      document.querySelectorAll('form.js-form').forEach((form) => {
+        const status = form.querySelector('.form-status');
         const d = form.dataset;
         const openMail = (f) => {
-          const body = 'Name: ' + f.name + '\nEmail: ' + f.email + '\nWebsite: ' + f.website + '\n\n' + f.message;
+          const lines = ['Name: ' + f.name, 'Email: ' + f.email, 'Website: ' + f.website];
+          if (f.option) lines.push('Option: ' + f.option);
+          const body = lines.join('\n') + '\n\n' + (f.message || '');
           window.location.href = 'mailto:' + d.email + '?subject=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(body);
         };
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
           const f = Object.fromEntries(new FormData(form));
           if (f.botcheck) return;
-          const button = form.querySelector('button');
+          const button = form.querySelector('button[type=submit]');
           if (!d.key) { openMail(f); status.textContent = d.mailto; return; }
           button.disabled = true;
           status.textContent = d.sending;
           try {
+            const payload = { access_key: d.key, subject: d.subject, from_name: f.name, name: f.name, email: f.email, website: f.website, message: f.message || '' };
+            if (f.option) payload.option = f.option;
             const res = await fetch('https://api.web3forms.com/submit', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-              body: JSON.stringify({ access_key: d.key, subject: d.subject, from_name: f.name, name: f.name, email: f.email, website: f.website, message: f.message }),
+              body: JSON.stringify(payload),
               signal: AbortSignal.timeout(12000),
             });
             const json = await res.json();
@@ -136,12 +197,54 @@ const other = lang === 'de' ? { href: `${base}/`, label: 'EN', name: 'English' }
             button.disabled = false;
           }
         });
-      }
+      });
+      // Audit page: the short website field carries its value into the order form.
+      const order = document.getElementById('order');
+      document.querySelectorAll('form.js-url').forEach((f) =>
+        f.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!order) return;
+          const site = order.querySelector('input[name=website]');
+          const value = f.elements.url.value.trim();
+          if (site && value) site.value = value;
+          order.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+          const first = order.querySelector('input[name=name]');
+          if (first) setTimeout(() => first.focus({ preventScroll: true }), 600);
+        })
+      );
+      // Audit page: a price card button selects its option in the order form.
+      document.querySelectorAll('[data-option]').forEach((a) =>
+        a.addEventListener('click', () => {
+          const radio = order && order.querySelector('input[name=option][value="' + a.dataset.option + '"]');
+          if (radio) radio.checked = true;
+        })
+      );
+      // Audit page: the numbered buttons move the sample slides.
+      document.querySelectorAll('.deck').forEach((deck) => {
+        const strip = deck.querySelector('.deck-strip');
+        const tabs = [...deck.querySelectorAll('.deck-tabs button')];
+        if (!strip || !tabs.length) return;
+        const mark = (i) => tabs.forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+        tabs.forEach((b, i) =>
+          b.addEventListener('click', () => {
+            strip.scrollTo({ left: i * strip.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+            mark(i);
+          })
+        );
+        let ticking = false;
+        strip.addEventListener('scroll', () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            ticking = false;
+            mark(Math.max(0, Math.min(tabs.length - 1, Math.round(strip.scrollLeft / strip.clientWidth))));
+          });
+        }, { passive: true });
+      });
       // Motion: reveal blocks as they scroll into view, draw the chart, count the numbers up.
       (() => {
-        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduce || !('IntersectionObserver' in window)) { document.documentElement.classList.remove('js'); return; }
-        const groups = '.tile, .campaign, .review, .service, .steps li, .faq details, .promise, .form, .placements li, .section h2, .head-row, .ticker-wrap, .bars';
+        if (reduceMotion || !('IntersectionObserver' in window)) { document.documentElement.classList.remove('js'); return; }
+        const groups = '.tile, .campaign, .review, .service, .way, .article-card, .deliver, .price-card, .steps li, .faq details, .promise, .form, .placements li, .section h2, .head-row, .ticker-wrap, .bars';
         document.querySelectorAll(groups).forEach((el) => {
           if (el.getBoundingClientRect().top < innerHeight * 0.9) return; // already on screen: leave it alone
           el.classList.add('rv');
@@ -176,11 +279,11 @@ const other = lang === 'de' ? { href: `${base}/`, label: 'EN', name: 'English' }
         }, { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
         document.querySelectorAll('.rv, [data-count], [data-draw]').forEach((el) => io.observe(el));
       })();
-      // Hide the sticky button while the contact section is on screen.
-      const contact = document.getElementById('contact');
+      // Hide the sticky button while the section it points to is on screen.
       const sticky = document.querySelector('.sticky-cta');
-      if (contact && sticky && 'IntersectionObserver' in window) {
-        new IntersectionObserver(([e]) => sticky.classList.toggle('is-hidden', e.isIntersecting)).observe(contact);
+      const stickyTarget = sticky && document.getElementById(sticky.getAttribute('href').split('#')[1] || 'contact');
+      if (stickyTarget && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => sticky.classList.toggle('is-hidden', e.isIntersecting)).observe(stickyTarget);
       }
     </script>
   </body>

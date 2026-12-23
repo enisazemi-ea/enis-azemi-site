@@ -1,0 +1,26 @@
+---
+// Shown for any address that does not exist. Vercel serves this file as /404.html.
+import Base from '../layouts/Base.astro';
+import { ui } from '../data/site';
+import { servicesBase } from '../data/services';
+
+const t = ui.en;
+const d = ui.de;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const toolOn = Boolean(import.meta.env.PUBLIC_TOOL);
+---
+<Base title={`Page not found | Enis Azemi`} description={t.notFoundText} noindex>
+  <section class="hero thanks not-found">
+    <p class="eyebrow">404</p>
+    <h1>{t.notFoundTitle}</h1>
+    <p class="lead">{t.notFoundText}</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={`${base}/`}>{t.back}</a>
+      <a class="btn" href={`${base}${servicesBase.en}`}>{t.nav.services}</a>
+      <a class="btn" href={`${base}/#results`}>{t.nav.results}</a>
+      <a class="btn" href={`${base}/articles/`}>{t.nav.articles}</a>
+      {toolOn && <a class="btn" href={`${base}/tools/website-check/`}>{t.nav.tool}</a>}
+    </div>
+    <p class="not-found-de" lang="de">{d.notFoundTitle} <a class="more" href={`${base}/de/`} hreflang="de">{d.back} →</a></p>
+  </section>
+</Base>

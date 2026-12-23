@@ -3,13 +3,17 @@ import Base from '../layouts/Base.astro';
 import DrChart from './DrChart.astro';
 import CampaignBars from './CampaignBars.astro';
 import { sheetPlacements } from '../data/placements';
-import { person, ui, chart, linkSheet, campaigns, reviews, tools, type Lang } from '../data/site';
+import { person, ui, chart, taskSheet, campaigns, reviews, tools, type Lang } from '../data/site';
+import { services, servicePath, serviceByKey } from '../data/services';
+import { articlesByDate } from '../data/articles';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
+const auditHref = `${base}${servicePath(serviceByKey('audit'), lang)}`;
+const wayHrefs = [auditHref, '#contact', person.bookingUrl || '#contact'];
 
 // Unique placements with a known DR, highest first, for the scrolling strip.
 const placements = [...new Map(
@@ -22,7 +26,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    name: `${person.name} · ${t.eyebrow}`,
+    name: `${person.name}: ${t.kicker}`,
     description: t.seoDesc,
     url: abs(lang === 'de' ? '/de/' : '/'),
     email: person.email,
@@ -30,6 +34,14 @@ const jsonLd = [
     founder: { '@type': 'Person', name: person.name, sameAs: [person.linkedin, person.upwork] },
     areaServed: 'Worldwide',
     knowsLanguage: ['en', 'de', 'sq'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: t.servicesLabel,
+      itemListElement: services.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.name[lang], url: abs(servicePath(s, lang)) },
+      })),
+    },
   },
   {
     '@context': 'https://schema.org',
@@ -42,14 +54,17 @@ const jsonLd = [
   },
 ];
 ---
-<Base lang={lang} title={t.seoTitle} description={t.seoDesc} alternates jsonLd={jsonLd}>
+<Base lang={lang} title={t.seoTitle} description={t.seoDesc} alt={{ en: '/', de: '/de/' }} jsonLd={jsonLd}>
   <section class="hero">
-    <p class="eyebrow">{t.eyebrow}</p>
-    <h1>{t.h1[0]} <span class="accent">{t.h1[1]}</span> {t.h1[2]}</h1>
+    <img class="hero-avatar" src={`${base}/enis-azemi-avatar.jpg`} alt={person.name} width="84" height="84" decoding="async" />
+    <h1>
+      <span class="kicker">{t.kicker}<span class="sr-only">: </span></span>
+      {t.h1[0]} <span class="accent">{t.h1[1]}</span> {t.h1[2]}
+    </h1>
     <p class="lead">{t.lead}</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="#contact">{t.cta}</a>
-      <a class="btn" href="#results">{t.seeResults}</a>
+      <a class="btn" href={auditHref}>{t.heroAudit}</a>
     </div>
   </section>
 
@@ -63,9 +78,10 @@ const jsonLd = [
           <span class="pill">{t.shared}</span>
         </div>
         <p class="sheet-title">{t.sheetTitle}</p>
+        <p class="sheet-score"><strong>{taskSheet.score}</strong><span>{t.sheetScore}</span></p>
         <ul class="sheet">
-          {linkSheet.map((row) => (
-            <li><span>{row.site}</span><span class="meta">DR {row.dr} · <b class="live">{t.live}</b></span></li>
+          {taskSheet.rows.map((row) => (
+            <li><span>{row.task[lang]}</span><span class="meta"><b class="done">{row.status[lang]}</b></span></li>
           ))}
         </ul>
       </div>
@@ -100,7 +116,7 @@ const jsonLd = [
         <h2>{t.resultsTitle}</h2>
         <a class="more" href={person.upwork} rel="noopener">{t.portfolio}</a>
       </div>
-      <div class="grid grid-2">
+      <div class="grid grid-2 swipe">
         {campaigns.map((c) => (
           <article class="campaign">
             <p class="tag">{c.tag[lang]}</p>
@@ -114,14 +130,21 @@ const jsonLd = [
             <a class="more case-link" href={`${base}/work/${c.slug}/`} aria-label={`${t.readCase} ${c.name}`}>{t.readCase}</a>
           </article>
         ))}
+        <a class="campaign next-card" href={auditHref}>
+          <p class="tag">{t.nextTag}</p>
+          <h3>{t.nextTitle}</h3>
+          <p>{t.nextText}</p>
+          <span class="more case-link">{t.nextCta}</span>
+        </a>
       </div>
+      <p class="swipe-hint" aria-hidden="true">{t.swipe} →</p>
     </div>
   </section>
 
   <section class="section" id="reviews">
     <div class="wrap">
       <h2>{t.reviewsTitle}</h2>
-      <div class="grid grid-3">
+      <div class="grid grid-3 swipe">
         {reviews.map((r) => (
           <figure class="review">
             <span class="score" aria-label="5.0 / 5">★★★★★ <span>5.0</span></span>
@@ -137,13 +160,14 @@ const jsonLd = [
           </figure>
         ))}
       </div>
+      <p class="swipe-hint" aria-hidden="true">{t.swipe} →</p>
       <p class="after"><a class="more" href={person.upwork} rel="noopener">{t.allReviews}</a></p>
     </div>
   </section>
 
   <section class="section" id="about">
     <div class="wrap about">
-      <img class="about-photo" src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/enis-azemi.jpg`} alt={t.aboutAlt} width="960" height="960" loading="lazy" decoding="async" />
+      <img class="about-photo" src={`${base}/enis-azemi.jpg`} alt={t.aboutAlt} width="960" height="960" loading="lazy" decoding="async" />
       <div class="about-copy">
         <p class="eyebrow">{t.aboutLabel}</p>
         <h2>{t.aboutTitle}</h2>
@@ -170,11 +194,21 @@ const jsonLd = [
   <section class="section" id="services">
     <div class="wrap">
       <h2>{t.servicesTitle}</h2>
-      <div class="grid grid-2">
-        {t.services.map((s) => (
-          <div class="service"><h3>{s.title}</h3><p>{s.text}</p></div>
+      <div class="grid grid-2 swipe">
+        {services.map((s) => (
+          <a class="service link-card" href={`${base}${servicePath(s, lang)}`}>
+            <h3>{s.name[lang]}</h3>
+            <p>{s.card[lang]}</p>
+            <span class="more">{t.serviceMore}</span>
+          </a>
         ))}
+        <a class="service link-card" href="#contact">
+          <h3>{t.coldEmail.title}</h3>
+          <p>{t.coldEmail.text}</p>
+          <span class="more">{t.coldEmail.cta}</span>
+        </a>
       </div>
+      <p class="swipe-hint" aria-hidden="true">{t.swipe} →</p>
       <p class="tools">{t.toolsLabel}: {tools.join(' · ')}</p>
     </div>
   </section>
@@ -186,6 +220,46 @@ const jsonLd = [
       <ul class="checks">
         {t.promises.map((p) => (<li>{p}</li>))}
       </ul>
+    </div>
+  </section>
+
+  <section class="section" id="start">
+    <div class="wrap">
+      <h2>{t.waysTitle}</h2>
+      <div class="ways swipe">
+        {t.ways.map((w, i) => (
+          <div class:list={['way', { featured: i === 0 }]}>
+            <span class="num">0{i + 1}</span>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+            <a class:list={['btn', { 'btn-primary': i !== 0 }]} href={wayHrefs[i]} rel={i === 2 ? 'noopener' : undefined}>{w.cta}</a>
+          </div>
+        ))}
+      </div>
+      <p class="swipe-hint" aria-hidden="true">{t.swipe} →</p>
+    </div>
+  </section>
+
+  <section class="section" id="articles">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <h2>{t.articlesTitle}</h2>
+          <p class="sub">{t.articlesText} {t.articlesNote}</p>
+        </div>
+        <a class="more" href={`${base}/articles/`} hreflang={lang === 'de' ? 'en' : undefined}>{t.allArticles}</a>
+      </div>
+      <div class="grid grid-3 swipe">
+        {articlesByDate.slice(0, 3).map((a, i) => (
+          <a class="article-card link-card" href={`${base}/articles/${a.slug}/`} lang="en" hreflang={lang === 'de' ? 'en' : undefined}>
+            <p class="tag"><span class="num">0{i + 1}</span>{a.tag}</p>
+            <h3>{a.title}</h3>
+            <p>{a.description}</p>
+            <span class="more" lang={lang}>{t.readArticle}</span>
+          </a>
+        ))}
+      </div>
+      <p class="swipe-hint" aria-hidden="true">{t.swipe} →</p>
     </div>
   </section>
 
@@ -216,7 +290,7 @@ const jsonLd = [
           <a class="btn" href={person.upwork} rel="noopener">{t.hire}</a>
         </div>
       </div>
-      <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST"
+      <form class="form js-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST"
         data-email={person.email} data-key={person.web3formsKey} data-subject={t.form.subject}
         data-sending={t.form.sending} data-sent={t.form.sent} data-mailto={t.form.mailto} data-failed={t.form.failed}>
         <input type="hidden" name="access_key" value={person.web3formsKey} />

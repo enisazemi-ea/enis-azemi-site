@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import DrChart from '../../components/DrChart.astro';
 import CampaignBars from '../../components/CampaignBars.astro';
-import { campaigns, chart, person, ui } from '../../data/site';
+import { campaigns, person, ui } from '../../data/site';
+import { articles } from '../../data/articles';
 
 export function getStaticPaths() {
   return campaigns.map((c) => ({ params: { slug: c.slug }, props: { c } }));
@@ -15,6 +16,7 @@ const title = `${c.name} case study | ${person.name}`;
 const clip = (text: string, max = 155) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max - 1))}…`);
 
 const others = campaigns.filter((o) => o.slug !== c.slug).slice(0, 3);
+const related = articles.filter((a) => a.caseSlug === c.slug);
 ---
 <Base title={title} description={clip(c.result.length < 90 ? `${c.result} ${c.summary.en}` : c.result)}>
   <article class="case">
@@ -56,6 +58,15 @@ const others = campaigns.filter((o) => o.slug !== c.slug).slice(0, 3);
       </ul>
         </>
       )}
+
+      {related.length > 0 && (
+        <>
+          <h2>Articles about this project</h2>
+          <ul class="sources">
+            {related.map((a) => <li><a class="more" href={`${base}/articles/${a.slug}/`}>{a.title} →</a></li>)}
+          </ul>
+        </>
+      )}
     </div>
   </article>
 
@@ -65,6 +76,7 @@ const others = campaigns.filter((o) => o.slug !== c.slug).slice(0, 3);
       <p>{t.contactText}</p>
       <div class="btn-row start">
         <a class="btn btn-primary" href={`${base}/#contact`}>{t.cta}</a>
+        <a class="btn" href={`${base}/services/seo-audit/`}>{t.heroAudit}</a>
         <a class="btn" href={person.upwork} rel="noopener">{t.hire}</a>
       </div>
     </div>

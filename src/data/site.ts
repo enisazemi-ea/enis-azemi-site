@@ -1,10 +1,15 @@
-// All site copy and numbers live here. Edit this file to update the pages.
+// Homepage copy and numbers live here. Edit this file to update the pages.
+// Service pages: src/data/services.ts. Articles: src/data/articles.ts. Privacy and legal notice: src/data/legal.ts.
+import { audit } from './services';
 
 export type Lang = 'en' | 'de';
 
 export const person = {
   name: 'Enis Azemi',
   email: 'azemienis@gmail.com',
+  // Shown on the legal notice (Impressum) only.
+  phone: '+1 786 840 0477',
+  location: 'New York, USA',
   upwork: 'https://www.upwork.com/freelancers/~01da220b9fb2a543fb',
   linkedin: 'https://www.linkedin.com/in/enis-azemi/',
   // Paste a scheduling link here (Calendly, Cal.com, Google Calendar) to show a "Book a call" button.
@@ -38,6 +43,18 @@ export const linkSheet = [
 export const tools = ['Ahrefs', 'Semrush', 'Moz', 'Instantly', 'Hunter', 'Snov', 'Google Analytics', 'Google Search Console'];
 
 type L = Record<Lang, string>;
+
+// Second card on the first screen: the technical SEO project (case study "technical-seo-home-buyer").
+export const taskSheet: { score: string; rows: { task: L; status: L }[] } = {
+  score: '86 → 100',
+  rows: [
+    { task: { en: 'Pages with errors', de: 'Seiten mit Fehlern' }, status: { en: '63 → 1', de: '63 → 1' } },
+    { task: { en: 'Broken internal links', de: 'Defekte interne Links' }, status: { en: 'Fixed', de: 'Behoben' } },
+    { task: { en: 'Titles, descriptions and H1s', de: 'Titel, Beschreibungen, H1' }, status: { en: 'Rewritten', de: 'Überarbeitet' } },
+    { task: { en: 'Schema and 301 redirects', de: 'Schema und 301-Weiterleitungen' }, status: { en: 'In place', de: 'Eingerichtet' } },
+    { task: { en: 'GA4 conversion tracking', de: 'GA4-Conversion-Tracking' }, status: { en: 'Tested', de: 'Getestet' } },
+  ],
+};
 
 export interface Campaign {
   slug: string;
@@ -355,22 +372,27 @@ export const reviews: Review[] = [
 
 export const ui = {
   en: {
-    seoTitle: 'Enis Azemi | SEO Specialist: Technical SEO, On-page SEO and Link Building',
-    seoDesc:
-      'Full SEO from one specialist: technical audits and fixes, on-page optimization and white-hat link building. Top Rated Plus on Upwork with a 100% Job Success Score.',
-    nav: { results: 'Results', reviews: 'Reviews', how: 'How it works', services: 'Services', faq: 'FAQ', tool: 'Free SEO check' },
+    seoTitle: 'Freelance SEO Consultant for SaaS and B2B | Enis Azemi',
+    seoDesc: `Freelance SEO consultant for SaaS and B2B: technical SEO, on-page SEO and white-hat link building. Top Rated Plus on Upwork. Fixed-price audits from $${audit.publicPrice}.`,
+    nav: { services: 'Services', audit: 'SEO audit', results: 'Results', reviews: 'Reviews', articles: 'Articles', tool: 'Free SEO check' },
     menu: 'Menu',
     cta: 'Send your website',
+    // First line of the main heading. It carries the search term the homepage targets.
+    kicker: 'Freelance SEO consultant for SaaS and B2B companies',
     eyebrow: 'Technical SEO · On-page SEO · Link building',
     h1: ['Fix the site.', 'Sharpen the pages.', 'Earn the links.'],
-    lead: 'Full SEO from one specialist: technical fixes, on-page optimization and white-hat link building. Measured in Ahrefs, with every task and every link logged in a sheet you can open at any time.',
+    lead: 'Full SEO for SaaS and B2B companies from one specialist: technical fixes, on-page optimization and white-hat link building. Measured in Ahrefs, with every task and every link logged in a sheet you can open at any time.',
+    heroAudit: 'Fixed-price SEO audit',
     seeResults: 'See the results',
     tickerLabel: 'Sites where I have placed links',
     chartLabel: 'QR code SaaS tool · Domain Rating (Ahrefs)',
     chartAlt: 'Line chart of Domain Rating rising from 12 in September 2024 to 59 in October 2025',
-    sheetLabel: 'Your link sheet',
+    sheetLabel: 'Your task sheet',
     shared: 'Shared with you',
-    sheetTitle: 'Enterprise software campaign',
+    sheetTitle: 'Technical SEO project · 30 days',
+    sheetScore: 'Ahrefs Health Score',
+    linkSheetLabel: 'Your link sheet',
+    linkSheetTitle: 'Enterprise software campaign',
     live: 'Live',
     proofTitle: 'Top Rated Plus on Upwork, with a 100% Job Success Score.',
     proof: [
@@ -384,6 +406,11 @@ export const ui = {
     resultsTitle: 'Seven projects, by the numbers.',
     portfolio: 'See the full portfolio →',
     readCase: 'Read the case study →',
+    swipe: 'Swipe for more',
+    nextTag: 'Your project',
+    nextTitle: 'Start with an audit.',
+    nextText: `Five slides on where your site stands and what to fix first. From $${audit.publicPrice}, delivered in ${audit.hours} hours.`,
+    nextCta: 'Order an audit →',
     reviewsTitle: 'What clients say on Upwork.',
     verified: 'Verified Upwork contract',
     allReviews: 'Read every review on Upwork →',
@@ -402,13 +429,29 @@ export const ui = {
       { tag: 'Every week', title: 'Progress, logged', text: 'Each fix, page change and live link lands in your sheet, plus a weekly update.' },
     ],
     servicesTitle: 'What I can help with.',
-    services: [
-      { title: 'Technical SEO', text: 'Site audits in Ahrefs, crawl and indexing checks, broken links and redirects, page speed review and a prioritized list of what to fix first.' },
-      { title: 'On-page SEO', text: 'Keyword research and mapping, title and meta description rewrites, heading and content structure, and internal linking plans.' },
-      { title: 'Link building', text: 'Guest posts, niche edits, resource pages, broken link building, expert quotes, local citations and digital PR.' },
-      { title: 'Cold email outreach', text: 'Campaigns and follow-up sequences in Instantly, contact sourcing with Hunter and Snov, and pipeline tracking.' },
-    ],
+    servicesLabel: 'Services',
+    servicesIndexTitle: 'SEO Services for SaaS and B2B Companies | Enis Azemi',
+    servicesIndexDesc: 'SEO services from one freelance consultant: a fixed-price audit, technical SEO, on-page SEO, link building and German link building.',
+    servicesIndexH1: 'SEO services from one specialist.',
+    servicesIndexLead: 'Book one part or the full package. Most projects start with the audit, so the work goes where it will move rankings most.',
+    serviceMore: 'See the details →',
+    allServices: '← All services',
+    otherServices: 'Other services',
+    // The one service without its own page.
+    coldEmail: { title: 'Cold email outreach', text: 'Campaigns and follow-up sequences in Instantly, contact sourcing with Hunter and Snov, and pipeline tracking.', cta: 'Ask about outreach →' },
     toolsLabel: 'Tools',
+    waysTitle: 'Three ways to start.',
+    ways: [
+      { title: 'SEO audit', text: `Five slides on where your site stands and what to fix first. From $${audit.publicPrice}, delivered in ${audit.hours} hours.`, cta: 'Order an audit' },
+      { title: 'Ongoing SEO', text: 'Technical fixes, on-page work and link building, logged in your sheet every week.', cta: 'Send your website' },
+      { title: 'A call first', text: 'Talk through your site and your goals before you decide anything.', cta: 'Book a call' },
+    ],
+    articlesLabel: 'Articles',
+    articlesTitle: 'Notes from client work.',
+    articlesText: 'What I found, what I advised and what the numbers did.',
+    allArticles: 'All articles →',
+    readArticle: 'Read the article →',
+    articlesNote: '',
     promiseTitle: 'White-hat only. Every task and link accounted for.',
     promiseText: 'No shortcuts, no PBNs, no link farms or spam. Changes to your site are agreed with you first, and a site that would not pass my own Ahrefs check does not get pitched.',
     promises: [
@@ -425,7 +468,7 @@ export const ui = {
       },
       {
         q: 'What does an SEO audit cover?',
-        a: 'Crawling and indexing, broken links and redirects, page speed, titles and meta descriptions, heading and content structure, internal linking, and your backlink profile next to your competitors. You get a prioritized list of what to fix first, not a raw export.',
+        a: 'Crawling and indexing, broken links and redirects, page speed, titles and meta descriptions, heading and content structure, internal linking, and your backlink profile next to your competitors. You get a prioritized list of what to fix first, not a raw export. The fixed-price audit delivers this as five slides.',
       },
       {
         q: 'What kind of links do you build?',
@@ -445,7 +488,7 @@ export const ui = {
       },
       {
         q: 'Which niches have you worked in?',
-        a: 'E-commerce, SaaS, job portals and HR, higher education, travel and photography, and local services.',
+        a: 'My strongest results are with SaaS and B2B companies. I have also worked in e-commerce, job portals and HR, higher education, travel and photography, and local services.',
       },
       {
         q: 'Do you work with agencies?',
@@ -453,7 +496,7 @@ export const ui = {
       },
       {
         q: 'How does pricing work?',
-        a: 'Projects run hourly or at a fixed scope, depending on what suits the work. Send me your website and goals and I will reply with a quote and the first things I would fix or test.',
+        a: `The SEO audit has a fixed price: $${audit.publicPrice} for the public option and $${audit.privatePrice} for the private one, delivered within ${audit.hours} hours. Ongoing projects run hourly or at a fixed scope, depending on what suits the work. Send me your website and goals and I will reply with a quote and the first things I would fix or test.`,
       },
       {
         q: 'Which languages do you run outreach in?',
@@ -477,10 +520,17 @@ export const ui = {
     orEmail: 'Or write to',
     book: 'Book a call',
     hire: 'Hire me on Upwork',
-    footer: 'Technical SEO, on-page SEO and link building · New York, US Eastern Time',
+    footer: 'Freelance SEO consultant for SaaS and B2B companies. Technical SEO, on-page SEO and link building.',
+    footerPlace: 'New York, US Eastern Time',
+    footerCols: { services: 'Services', results: 'Results', resources: 'Resources', contact: 'Contact' },
+    allProjects: 'All projects',
+    privacy: 'Privacy',
+    legal: 'Legal notice',
     thanksTitle: 'Thank you. Your message is on its way.',
     thanksText: 'I will read it and reply by email.',
     back: 'Back to the homepage',
+    notFoundTitle: 'This page does not exist.',
+    notFoundText: 'The address may be wrong, or the page may have moved. These pages do exist:',
     caseBrief: 'The brief',
     caseApproach: 'What I did',
     caseResult: 'The result',
@@ -489,28 +539,32 @@ export const ui = {
     caseCta: 'Want results like this for your site?',
   },
   de: {
-    seoTitle: 'Enis Azemi | SEO-Spezialist: Technisches SEO, On-Page-SEO und Linkaufbau',
-    seoDesc:
-      'SEO aus einer Hand: technische Audits und Korrekturen, On-Page-Optimierung und White-Hat-Linkaufbau. Top Rated Plus auf Upwork mit 100 % Job Success Score.',
-    nav: { results: 'Ergebnisse', reviews: 'Bewertungen', how: 'Ablauf', services: 'Leistungen', faq: 'FAQ', tool: 'Kostenloser SEO-Check' },
+    seoTitle: 'SEO-Freelancer für SaaS und B2B | Enis Azemi',
+    seoDesc: `SEO-Freelancer für SaaS und B2B: technisches SEO, On-Page-SEO und White-Hat-Linkaufbau. Top Rated Plus auf Upwork. SEO-Audit zum Festpreis ab ${audit.publicPrice} $.`,
+    nav: { services: 'Leistungen', audit: 'SEO-Audit', results: 'Ergebnisse', reviews: 'Bewertungen', articles: 'Artikel', tool: 'Kostenloser SEO-Check' },
     menu: 'Menü',
     cta: 'Website senden',
+    kicker: 'SEO-Freelancer für SaaS- und B2B-Unternehmen',
     eyebrow: 'Technisches SEO · On-Page-SEO · Linkaufbau',
     h1: ['Website reparieren.', 'Seiten schärfen.', 'Links verdienen.'],
-    lead: 'SEO aus einer Hand: technische Korrekturen, On-Page-Optimierung und White-Hat-Linkaufbau. Gemessen in Ahrefs, jede Aufgabe und jeder Link dokumentiert in einer Tabelle, die Sie jederzeit öffnen können.',
+    lead: 'SEO für SaaS- und B2B-Unternehmen aus einer Hand: technische Korrekturen, On-Page-Optimierung und White-Hat-Linkaufbau. Gemessen in Ahrefs, jede Aufgabe und jeder Link dokumentiert in einer Tabelle, die Sie jederzeit öffnen können.',
+    heroAudit: 'SEO-Audit zum Festpreis',
     seeResults: 'Ergebnisse ansehen',
     tickerLabel: 'Websites, auf denen ich Links platziert habe',
     chartLabel: 'QR-Code-SaaS-Tool · Domain Rating (Ahrefs)',
     chartAlt: 'Liniendiagramm: Domain Rating steigt von 12 im September 2024 auf 59 im Oktober 2025',
-    sheetLabel: 'Ihre Link-Tabelle',
+    sheetLabel: 'Ihre Aufgaben-Tabelle',
     shared: 'Für Sie freigegeben',
-    sheetTitle: 'Kampagne für Unternehmenssoftware',
+    sheetTitle: 'Technisches SEO-Projekt · 30 Tage',
+    sheetScore: 'Ahrefs Health Score',
+    linkSheetLabel: 'Ihre Link-Tabelle',
+    linkSheetTitle: 'Kampagne für Unternehmenssoftware',
     live: 'Live',
     proofTitle: 'Top Rated Plus auf Upwork, mit 100 % Job Success Score.',
     proof: [
       { value: '19', label: 'abgeschlossene Aufträge auf Upwork' },
       { value: '4+ J.', label: 'Erfahrung mit SEO- und Marketingagenturen' },
-      { value: '1.650 Std.', label: 'für eine US-Agentur, beide Verträge mit 5,0 bewertet' },
+      { value: '1.650 h', label: 'für eine US-Agentur, beide Verträge mit 5,0 bewertet' },
       { value: '526', label: 'platzierte Links von 2022 bis 2024, jeder einzeln dokumentiert' },
       { value: '70', label: 'Kunden-Websites in diesen Kampagnen' },
       { value: '243', label: 'dieser Links auf Websites mit DR 50 oder höher' },
@@ -518,6 +572,11 @@ export const ui = {
     resultsTitle: 'Sieben Projekte in Zahlen.',
     portfolio: 'Zum gesamten Portfolio →',
     readCase: 'Fallstudie lesen (Englisch) →',
+    swipe: 'Wischen für mehr',
+    nextTag: 'Ihr Projekt',
+    nextTitle: 'Beginnen Sie mit einem Audit.',
+    nextText: `Fünf Folien dazu, wo Ihre Website steht und was zuerst zu tun ist. Ab ${audit.publicPrice} $, Lieferung in ${audit.hours} Stunden.`,
+    nextCta: 'Audit bestellen →',
     reviewsTitle: 'Was Kunden auf Upwork sagen.',
     verified: 'Verifizierter Upwork-Vertrag',
     allReviews: 'Alle Bewertungen auf Upwork lesen →',
@@ -536,13 +595,28 @@ export const ui = {
       { tag: 'Jede Woche', title: 'Fortschritt, dokumentiert', text: 'Jede Korrektur, jede Seitenänderung und jeder Live-Link landet in Ihrer Tabelle, dazu ein wöchentliches Update.' },
     ],
     servicesTitle: 'Wobei ich helfen kann.',
-    services: [
-      { title: 'Technisches SEO', text: 'Website-Audits in Ahrefs, Prüfung von Crawling und Indexierung, defekte Links und Weiterleitungen, Analyse der Ladezeit und eine priorisierte Liste der wichtigsten Korrekturen.' },
-      { title: 'On-Page-SEO', text: 'Keyword-Recherche und Keyword-Mapping, Überarbeitung von Titeln und Meta-Beschreibungen, Überschriften- und Inhaltsstruktur sowie Pläne für interne Verlinkung.' },
-      { title: 'Linkaufbau', text: 'Gastbeiträge, Niche Edits, Ressourcenseiten, Broken-Link-Building, Expertenzitate, lokale Verzeichniseinträge und digitale PR.' },
-      { title: 'Cold-E-Mail-Outreach', text: 'Kampagnen und Follow-up-Sequenzen in Instantly, Kontaktrecherche mit Hunter und Snov sowie Pipeline-Tracking.' },
-    ],
+    servicesLabel: 'Leistungen',
+    servicesIndexTitle: 'SEO-Leistungen für SaaS- und B2B-Unternehmen | Enis Azemi',
+    servicesIndexDesc: 'SEO-Leistungen vom Freelancer: Audit zum Festpreis, technisches SEO, On-Page-SEO, Linkaufbau und Linkaufbau im DACH-Raum.',
+    servicesIndexH1: 'SEO-Leistungen aus einer Hand.',
+    servicesIndexLead: 'Buchen Sie einzelne Teile oder das Gesamtpaket. Die meisten Projekte beginnen mit dem Audit, damit die Arbeit dort ansetzt, wo sie die Rankings am stärksten bewegt.',
+    serviceMore: 'Details ansehen →',
+    allServices: '← Alle Leistungen',
+    otherServices: 'Weitere Leistungen',
+    coldEmail: { title: 'Cold-E-Mail-Outreach', text: 'Kampagnen und Follow-up-Sequenzen in Instantly, Kontaktrecherche mit Hunter und Snov sowie Pipeline-Tracking.', cta: 'Outreach anfragen →' },
     toolsLabel: 'Tools',
+    waysTitle: 'Drei Wege zum Start.',
+    ways: [
+      { title: 'SEO-Audit', text: `Fünf Folien dazu, wo Ihre Website steht und was zuerst zu tun ist. Ab ${audit.publicPrice} $, Lieferung in ${audit.hours} Stunden.`, cta: 'Audit bestellen' },
+      { title: 'Laufendes SEO', text: 'Technische Korrekturen, On-Page-Arbeit und Linkaufbau, jede Woche in Ihrer Tabelle dokumentiert.', cta: 'Website senden' },
+      { title: 'Erst ein Gespräch', text: 'Sprechen Sie mit mir über Ihre Website und Ihre Ziele, bevor Sie etwas entscheiden.', cta: 'Gespräch buchen' },
+    ],
+    articlesLabel: 'Artikel',
+    articlesTitle: 'Notizen aus Kundenprojekten.',
+    articlesText: 'Was ich gefunden habe, was ich empfohlen habe und was die Zahlen gezeigt haben.',
+    allArticles: 'Alle Artikel →',
+    readArticle: 'Artikel lesen (Englisch) →',
+    articlesNote: 'Die Artikel sind auf Englisch.',
     promiseTitle: 'Nur White Hat. Jede Aufgabe und jeder Link nachvollziehbar.',
     promiseText: 'Keine Abkürzungen, keine PBNs, keine Linkfarmen, kein Spam. Änderungen an Ihrer Website werden vorher mit Ihnen abgestimmt, und eine Website, die meine eigene Ahrefs-Prüfung nicht besteht, wird nicht angeschrieben.',
     promises: [
@@ -559,7 +633,7 @@ export const ui = {
       },
       {
         q: 'Was umfasst ein SEO-Audit?',
-        a: 'Crawling und Indexierung, defekte Links und Weiterleitungen, Ladezeit, Titel und Meta-Beschreibungen, Überschriften- und Inhaltsstruktur, interne Verlinkung sowie Ihr Backlink-Profil im Vergleich zu Ihren Wettbewerbern. Sie erhalten eine priorisierte Liste der wichtigsten Korrekturen, keinen Rohdaten-Export.',
+        a: 'Crawling und Indexierung, defekte Links und Weiterleitungen, Ladezeit, Titel und Meta-Beschreibungen, Überschriften- und Inhaltsstruktur, interne Verlinkung sowie Ihr Backlink-Profil im Vergleich zu Ihren Wettbewerbern. Sie erhalten eine priorisierte Liste der wichtigsten Korrekturen, keinen Rohdaten-Export. Das Audit zum Festpreis liefert das auf fünf Folien.',
       },
       {
         q: 'Welche Arten von Links bauen Sie auf?',
@@ -579,7 +653,7 @@ export const ui = {
       },
       {
         q: 'In welchen Branchen haben Sie gearbeitet?',
-        a: 'E-Commerce, SaaS, Jobportale und HR, Hochschulbildung, Reise und Fotografie sowie lokale Dienstleistungen.',
+        a: 'Meine stärksten Ergebnisse habe ich mit SaaS- und B2B-Unternehmen erzielt. Außerdem habe ich in den Bereichen E-Commerce, Jobportale und HR, Hochschulbildung, Reise und Fotografie sowie lokale Dienstleistungen gearbeitet.',
       },
       {
         q: 'Arbeiten Sie mit Agenturen zusammen?',
@@ -587,7 +661,7 @@ export const ui = {
       },
       {
         q: 'Wie funktioniert die Preisgestaltung?',
-        a: 'Projekte laufen auf Stundenbasis oder mit festem Umfang, je nachdem, was zum Projekt passt. Senden Sie mir Ihre Website und Ihre Ziele, und ich antworte mit einem Angebot und den ersten Punkten, die ich korrigieren oder testen würde.',
+        a: `Das SEO-Audit hat einen Festpreis: ${audit.publicPrice} $ für die öffentliche und ${audit.privatePrice} $ für die private Variante, geliefert innerhalb von ${audit.hours} Stunden. Laufende Projekte werden auf Stundenbasis oder mit festem Umfang abgerechnet, je nachdem, was zum Projekt passt. Senden Sie mir Ihre Website und Ihre Ziele, und ich antworte mit einem Angebot und den ersten Punkten, die ich korrigieren oder testen würde.`,
       },
       {
         q: 'In welchen Sprachen führen Sie Outreach durch?',
@@ -611,10 +685,17 @@ export const ui = {
     orEmail: 'Oder schreiben Sie an',
     book: 'Gespräch buchen',
     hire: 'Auf Upwork beauftragen',
-    footer: 'Technisches SEO, On-Page-SEO und Linkaufbau · New York, US Eastern Time',
+    footer: 'SEO-Freelancer für SaaS- und B2B-Unternehmen. Technisches SEO, On-Page-SEO und Linkaufbau.',
+    footerPlace: 'New York, US Eastern Time',
+    footerCols: { services: 'Leistungen', results: 'Ergebnisse', resources: 'Ressourcen', contact: 'Kontakt' },
+    allProjects: 'Alle Projekte',
+    privacy: 'Datenschutz',
+    legal: 'Impressum',
     thanksTitle: 'Vielen Dank. Ihre Nachricht ist unterwegs.',
     thanksText: 'Ich lese sie und antworte per E-Mail.',
     back: 'Zurück zur Startseite',
+    notFoundTitle: 'Diese Seite gibt es nicht.',
+    notFoundText: 'Die Adresse ist möglicherweise falsch, oder die Seite wurde verschoben. Diese Seiten gibt es:',
     caseBrief: 'The brief',
     caseApproach: 'What I did',
     caseResult: 'The result',

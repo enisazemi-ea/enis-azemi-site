@@ -1,0 +1,38 @@
+---
+// Legal notice (Impressum), in English or German. The text lives in src/data/legal.ts.
+import Base from '../layouts/Base.astro';
+import { person, ui, type Lang } from '../data/site';
+import { notice, legalPaths } from '../data/legal';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const page = notice[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const tel = person.phone.replace(/[^+\d]/g, '');
+---
+<Base lang={lang} title={page.seoTitle} description={page.description} alt={legalPaths.notice} noindex>
+  <article class="case legal">
+    <div class="wrap narrow">
+      <a class="more" href={lang === 'de' ? `${base}/de/` : `${base}/`}>← {t.back}</a>
+      <h1 style="margin-top: 32px">{page.title}</h1>
+
+      <h2>{page.providerLabel}</h2>
+      <address class="prose">
+        {person.name}<br />
+        {page.role}<br />
+        {person.location}
+      </address>
+      <p class="prose">
+        {page.phoneLabel}: <a class="more" href={`tel:${tel}`}>{person.phone}</a><br />
+        {page.emailLabel}: <a class="more" href={`mailto:${person.email}`}>{person.email}</a>
+      </p>
+
+      <h2>{page.contentLabel}</h2>
+      <p class="prose">{person.name}</p>
+
+      <h2>{page.linksTitle}</h2>
+      <p class="prose">{page.linksText}</p>
+    </div>
+  </article>
+</Base>

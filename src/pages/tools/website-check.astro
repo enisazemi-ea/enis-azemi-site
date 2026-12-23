@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { person, ui } from '../../data/site';
+import { audit } from '../../data/services';
 
 const t = ui.en;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -56,9 +57,10 @@ const enabled = Boolean(import.meta.env.PUBLIC_TOOL);
   <section class="section">
     <div class="wrap promise case-cta">
       <h2>Want the full picture?</h2>
-      <p>Send me your website and I will review its backlinks, on-page and technical SEO, then tell you what to fix first.</p>
+      <p>This check reads one page. The fixed-price audit covers the whole site: backlinks, technical findings and a prioritized action plan on five slides, from ${audit.publicPrice}.</p>
       <div class="btn-row start">
-        <a class="btn btn-primary" href={`${base}/#contact`}>{t.cta}</a>
+        <a class="btn btn-primary" href={`${base}/services/seo-audit/`}>{t.heroAudit}</a>
+        <a class="btn" href={`${base}/#contact`}>{t.cta}</a>
         {person.bookingUrl && <a class="btn" href={person.bookingUrl} rel="noopener">{t.book}</a>}
       </div>
     </div>

@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import { person, ui } from '../../data/site';
+import { articlesByDate, formatDate } from '../../data/articles';
+
+const t = ui.en;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
+const title = `SEO Articles from Client Work | ${person.name}`;
+const description = 'Short articles on technical SEO, indexing and link building, each one drawn from a real project with its numbers.';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: title,
+    url: abs('/articles/'),
+    author: { '@type': 'Person', name: person.name, url: abs('/') },
+    blogPost: articlesByDate.map((a) => ({ '@type': 'BlogPosting', headline: a.title, url: abs(`/articles/${a.slug}/`), datePublished: a.date })),
+  },
+];
+---
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <section class="hero page-hero">
+    <h1><span class="kicker">{t.articlesLabel}<span class="sr-only">: </span></span>{t.articlesTitle}</h1>
+    <p class="lead">Each article comes from a real project. The numbers are the same ones you find in the case studies.</p>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <ul class="article-list">
+        {articlesByDate.map((a, i) => (
+          <li>
+            <a class="article-row" href={`${base}/articles/${a.slug}/`}>
+              <p class="tag"><span class="num">0{i + 1}</span>{a.tag} · {formatDate(a.date)} · {a.minutes} min read</p>
+              <h2 class="h3">{a.title}</h2>
+              <p>{a.description}</p>
+              <span class="more">{t.readArticle}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap promise case-cta">
+      <h2>Want this kind of look at your own site?</h2>
+      <p>Send me your website and your goals. I will reply with the first things I would fix or test.</p>
+      <div class="btn-row start">
+        <a class="btn btn-primary" href={`${base}/#contact`}>{t.cta}</a>
+        <a class="btn" href={`${base}/services/seo-audit/`}>{t.heroAudit}</a>
+      </div>
+    </div>
+  </section>
+</Base>

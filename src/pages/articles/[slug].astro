@@ -1,0 +1,125 @@
+---
+import Base from '../../layouts/Base.astro';
+import DrChart from '../../components/DrChart.astro';
+import { campaigns, person, ui } from '../../data/site';
+import { articles, formatDate } from '../../data/articles';
+import { serviceByKey, servicePath } from '../../data/services';
+
+export function getStaticPaths() {
+  return articles.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+
+const { a } = Astro.props;
+const t = ui.en;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
+const study = campaigns.find((c) => c.slug === a.caseSlug);
+const service = serviceByKey(a.service);
+const others = articles.filter((o) => o.slug !== a.slug);
+// Long headlines stand alone in the browser title so search results do not cut them off.
+const pageTitle = a.title.length > 50 ? a.title : `${a.title} | ${person.name}`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: a.title,
+    description: a.description,
+    datePublished: a.date,
+    dateModified: a.date,
+    inLanguage: 'en',
+    url: abs(`/articles/${a.slug}/`),
+    mainEntityOfPage: abs(`/articles/${a.slug}/`),
+    image: abs('/share-seo.png'),
+    author: { '@type': 'Person', name: person.name, url: abs('/'), sameAs: [person.linkedin, person.upwork] },
+    publisher: { '@type': 'Person', name: person.name, url: abs('/') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: person.name, item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: t.articlesLabel, item: abs('/articles/') },
+      { '@type': 'ListItem', position: 3, name: a.title, item: abs(`/articles/${a.slug}/`) },
+    ],
+  },
+];
+---
+<Base title={pageTitle} description={a.description} jsonLd={jsonLd} ogType="article">
+  <article class="case article">
+    <div class="wrap narrow">
+      <a class="more" href={`${base}/articles/`}>← All articles</a>
+      <p class="eyebrow" style="margin-top: 32px">{a.tag}</p>
+      <h1>{a.title}</h1>
+      <p class="byline">
+        <img src={`${base}/enis-azemi-avatar.jpg`} alt="" width="36" height="36" decoding="async" />
+        <span>{person.name} · <time datetime={a.date}>{formatDate(a.date)}</time> · {a.minutes} min read</span>
+      </p>
+
+      {a.intro.map((p) => <p class="prose">{p}</p>)}
+
+      {a.chart && study?.series && (
+        <DrChart class="case-chart" interactive values={study.series.values} start={study.series.start} label={study.series.label} gain={study.series.gain} alt={study.series.alt} note={study.series.note} />
+      )}
+
+      {a.blocks.map((b) => (
+        <>
+          {b.h && <h2>{b.h}</h2>}
+          {b.table && (
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr>{b.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                <tbody>{b.table.rows.map((r) => <tr>{r.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+          )}
+          {b.list && b.ordered && <ol class="numbered">{b.list.map((l) => <li>{l}</li>)}</ol>}
+          {b.list && !b.ordered && <ul class="checks one">{b.list.map((l) => <li>{l}</li>)}</ul>}
+          {b.p?.map((p) => <p class="prose">{p}</p>)}
+        </>
+      ))}
+
+      {study && (
+        <a class="campaign link-card from-case" href={`${base}/work/${study.slug}/`}>
+          <p class="tag">The project behind this article</p>
+          <h3>{study.name}</h3>
+          <div class="stats">
+            {study.stats.map((s) => (<div><strong>{s.value}</strong><span>{s.label.en}</span></div>))}
+          </div>
+          <span class="more">{t.readCase}</span>
+        </a>
+      )}
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        {a.sources.map((s) => <li><a class="more" href={s.url} rel="noopener">{s.label}</a></li>)}
+      </ul>
+    </div>
+  </article>
+
+  <section class="section" id="contact">
+    <div class="wrap promise case-cta">
+      <h2>Want this kind of look at your own site?</h2>
+      <p>Send me your website and your goals. I will reply with the first things I would fix or test.</p>
+      <div class="btn-row start">
+        <a class="btn btn-primary" href={`${base}/#contact`}>{t.cta}</a>
+        <a class="btn" href={`${base}${servicePath(service, 'en')}`}>{service.name.en}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>More articles</h2>
+      <div class="grid grid-2">
+        {others.map((o) => (
+          <a class="article-card link-card" href={`${base}/articles/${o.slug}/`}>
+            <p class="tag">{o.tag}</p>
+            <h3>{o.title}</h3>
+            <p>{o.description}</p>
+            <span class="more">{t.readArticle}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

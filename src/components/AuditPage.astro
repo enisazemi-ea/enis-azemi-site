@@ -1,0 +1,358 @@
+---
+// The fixed-price SEO audit page, in English and German. Prices and delivery time come from `audit` in src/data/services.ts.
+import Base from '../layouts/Base.astro';
+import { person, ui, reviews, type Lang } from '../data/site';
+import { audit, services, servicePath, servicesBase, serviceByKey } from '../data/services';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const s = serviceByKey('audit');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
+const alt = { en: servicePath(s, 'en'), de: servicePath(s, 'de') };
+const caseHref = `${base}/work/technical-seo-home-buyer/`;
+const review = reviews[0];
+const others = services.filter((o) => o.key !== 'audit');
+const money = (n: number) => (lang === 'de' ? `${n} $` : `$${n}`);
+
+const c = {
+  en: {
+    trust: 'Top Rated Plus on Upwork · 100% Job Success Score',
+    urlLabel: 'Your website',
+    placeholder: 'yourwebsite.com',
+    button: 'Audit my site',
+    publicWord: 'public',
+    privateWord: 'private',
+    delivery: `${audit.hours}-hour delivery`,
+    sampleLabel: 'Example slides',
+    samplePill: '5 slides',
+    sampleNote: 'Example with numbers from the cash home buyer project.',
+    caseLink: 'Read the case study →',
+    slides: [
+      { tab: 'Cover', name: 'Cover', tag: 'SEO audit', title: 'Cash home buyer site, Houston', lines: ['Prepared by Enis Azemi', 'Built from Ahrefs data and live page checks'] },
+      { tab: 'Summary', name: 'Executive summary', tag: 'Executive summary', title: 'Where the site stands', figs: [['86', 'Health Score'], ['63', 'pages with errors'], ['0', 'Domain Rating']], lines: ['200+ pages. No ranking keywords. Most pages not indexed.'] },
+      { tab: 'Backlinks', name: 'Backlinks', tag: 'Backlinks', title: '1,863 referring domains', lines: ['Almost all automated spam', 'Manual action in Search Console: none', 'Recommendation: no disavow'] },
+      { tab: 'Technical', name: 'Technical findings', tag: 'Technical findings', title: 'What the crawl and the live pages showed', cols: ['Broken internal links', 'Titles, descriptions, H1s', 'Schema markup', '301 redirects', 'Conversion tracking', 'Indexing of city pages'] },
+      { tab: 'Action plan', name: 'Action plan', tag: 'Action plan', title: 'What to fix first', steps: ['Fix broken internal links', 'Rewrite titles, descriptions and H1s', 'Add schema', 'Set up 301 redirects', 'Track calls and form leads in GA4'] },
+    ],
+    receiveTitle: 'What you receive',
+    receive: [
+      { title: 'Five slides, not a raw export', text: 'One short deck you can read in a few minutes and forward to your team.' },
+      { title: 'Your backlinks, read by a link builder', text: 'Referring domains, link quality and what to do about weak links, with the data from Ahrefs.' },
+      { title: 'An action plan in priority order', text: 'What to fix first, and why.' },
+    ],
+    backlinkRows: [['Referring domains', '1,863'], ['Domain Rating', '0'], ['Quality', 'Mostly spam'], ['Manual action', 'None'], ['Disavow', 'Not advised']],
+    receiveNote: 'Example content from the cash home buyer project.',
+    optionsTitle: 'Public or private.',
+    optionsText: 'Both options include the same five slides and the action plan. One website per audit. You pay once.',
+    public: { name: 'Public', text: 'I may publish your audit on this website as an example, with a link to your website.', cta: 'Order the public audit' },
+    private: { name: 'Private', text: 'Your audit stays between us. It is not published or shared.', cta: 'Order the private audit' },
+    proofLabel: 'Client feedback on Upwork',
+    meTitle: 'I do every audit myself.',
+    meText: [
+      'I am Enis Azemi, a freelance SEO consultant based in New York, with more than four years in SEO and marketing agencies. The data comes from Ahrefs. The reading of it is mine: I open your pages and check each finding by hand.',
+      'Tell me in the order form what worries you most, and I will look at it first.',
+    ],
+    orderTitle: 'Order your audit.',
+    orderText: 'No payment is taken on this page. I confirm your order by email first.',
+    orderPoints: [
+      `Fixed price: ${money(audit.publicPrice)} public, ${money(audit.privatePrice)} private`,
+      `Delivered within ${audit.hours} hours of my confirmation email`,
+      'Five slides with a prioritized action plan',
+    ],
+    option: 'Which option?',
+    notes: 'Anything I should look at first? (optional)',
+    send: 'Send my order',
+    subject: 'SEO audit order from the website',
+    faqTitle: 'Common questions',
+    ask: 'Ask me a question →',
+  },
+  de: {
+    trust: 'Top Rated Plus auf Upwork · 100 % Job Success Score',
+    urlLabel: 'Ihre Website',
+    placeholder: 'ihre-website.de',
+    button: 'Website prüfen lassen',
+    publicWord: 'öffentlich',
+    privateWord: 'privat',
+    delivery: `Lieferung in ${audit.hours} Stunden`,
+    sampleLabel: 'Beispielfolien',
+    samplePill: '5 Folien',
+    sampleNote: 'Beispiel mit Zahlen aus dem Projekt für einen Immobilienankäufer.',
+    caseLink: 'Fallstudie lesen (Englisch) →',
+    slides: [
+      { tab: 'Deckblatt', name: 'Deckblatt', tag: 'SEO-Audit', title: 'Website eines Immobilienankäufers, Houston', lines: ['Erstellt von Enis Azemi', 'Aus Ahrefs-Daten und Prüfungen der Live-Seiten'] },
+      { tab: 'Überblick', name: 'Zusammenfassung', tag: 'Zusammenfassung', title: 'Wo die Website steht', figs: [['86', 'Health Score'], ['63', 'Seiten mit Fehlern'], ['0', 'Domain Rating']], lines: ['Über 200 Seiten. Keine rankenden Keywords. Die meisten Seiten nicht indexiert.'] },
+      { tab: 'Backlinks', name: 'Backlinks', tag: 'Backlinks', title: '1.863 verweisende Domains', lines: ['Fast ausschließlich automatisierter Spam', 'Manuelle Maßnahme in der Search Console: keine', 'Empfehlung: kein Disavow'] },
+      { tab: 'Technik', name: 'Technische Befunde', tag: 'Technische Befunde', title: 'Was der Crawl und die Live-Seiten gezeigt haben', cols: ['Defekte interne Links', 'Titel, Beschreibungen, H1', 'Schema-Markup', '301-Weiterleitungen', 'Conversion-Tracking', 'Indexierung der Städteseiten'] },
+      { tab: 'Maßnahmen', name: 'Maßnahmenplan', tag: 'Maßnahmenplan', title: 'Was zuerst zu tun ist', steps: ['Defekte interne Links beheben', 'Titel, Beschreibungen und H1 überarbeiten', 'Schema ergänzen', '301-Weiterleitungen einrichten', 'Anrufe und Formular-Leads in GA4 erfassen'] },
+    ],
+    receiveTitle: 'Was Sie erhalten',
+    receive: [
+      { title: 'Fünf Folien, kein Rohdaten-Export', text: 'Ein kurzes Dokument, das Sie in wenigen Minuten lesen und an Ihr Team weitergeben können.' },
+      { title: 'Ihre Backlinks, gelesen von einem Linkbuilder', text: 'Verweisende Domains, Linkqualität und der Umgang mit schwachen Links, mit den Daten aus Ahrefs.' },
+      { title: 'Ein Maßnahmenplan nach Priorität', text: 'Was zuerst zu tun ist, und warum.' },
+    ],
+    backlinkRows: [['Verweisende Domains', '1.863'], ['Domain Rating', '0'], ['Qualität', 'Überwiegend Spam'], ['Manuelle Maßnahme', 'Keine'], ['Disavow', 'Nicht empfohlen']],
+    receiveNote: 'Beispielinhalte aus dem Projekt für einen Immobilienankäufer.',
+    optionsTitle: 'Öffentlich oder privat.',
+    optionsText: 'Beide Varianten enthalten dieselben fünf Folien und den Maßnahmenplan. Eine Website pro Audit. Sie zahlen einmal.',
+    public: { name: 'Öffentlich', text: 'Ich darf Ihr Audit als Beispiel auf dieser Website veröffentlichen, mit einem Link zu Ihrer Website.', cta: 'Öffentliches Audit bestellen' },
+    private: { name: 'Privat', text: 'Ihr Audit bleibt zwischen uns. Es wird nicht veröffentlicht oder weitergegeben.', cta: 'Privates Audit bestellen' },
+    proofLabel: 'Kundenfeedback auf Upwork',
+    meTitle: 'Ich erstelle jedes Audit selbst.',
+    meText: [
+      'Ich bin Enis Azemi, SEO-Freelancer mit Sitz in New York, mit mehr als vier Jahren Erfahrung in SEO- und Marketingagenturen. Die Daten stammen aus Ahrefs. Die Einschätzung stammt von mir: Ich öffne Ihre Seiten und prüfe jeden Befund von Hand.',
+      'Schreiben Sie mir im Bestellformular, was Sie am meisten beschäftigt, und ich sehe es mir zuerst an.',
+    ],
+    orderTitle: 'Audit bestellen.',
+    orderText: 'Auf dieser Seite wird nichts bezahlt. Ich bestätige Ihre Bestellung zuerst per E-Mail.',
+    orderPoints: [
+      `Festpreis: ${money(audit.publicPrice)} öffentlich, ${money(audit.privatePrice)} privat`,
+      `Lieferung innerhalb von ${audit.hours} Stunden nach meiner Bestätigungs-E-Mail`,
+      'Fünf Folien mit priorisiertem Maßnahmenplan',
+    ],
+    option: 'Welche Variante?',
+    notes: 'Was soll ich mir zuerst ansehen? (optional)',
+    send: 'Bestellung senden',
+    subject: 'SEO-Audit-Bestellung über die Website',
+    faqTitle: 'Häufige Fragen',
+    ask: 'Frage stellen →',
+  },
+}[lang];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: s.name[lang],
+    serviceType: 'SEO audit',
+    description: s.seoDesc[lang],
+    url: abs(alt[lang]),
+    areaServed: 'Worldwide',
+    provider: { '@type': 'Person', name: person.name, url: abs('/'), sameAs: [person.linkedin, person.upwork] },
+    offers: [
+      { '@type': 'Offer', name: c.public.name, price: String(audit.publicPrice), priceCurrency: 'USD', url: abs(alt[lang]) },
+      { '@type': 'Offer', name: c.private.name, price: String(audit.privatePrice), priceCurrency: 'USD', url: abs(alt[lang]) },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: person.name, item: abs(lang === 'de' ? '/de/' : '/') },
+      { '@type': 'ListItem', position: 2, name: t.servicesLabel, item: abs(servicesBase[lang]) },
+      { '@type': 'ListItem', position: 3, name: s.name[lang], item: abs(alt[lang]) },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q[lang], acceptedAnswer: { '@type': 'Answer', text: f.a[lang] } })),
+  },
+];
+---
+<Base lang={lang} title={s.seoTitle[lang]} description={s.seoDesc[lang]} alt={alt} jsonLd={jsonLd} cta={{ href: '#order', label: c.button }}>
+  <section class="audit-hero">
+    <div class="wrap audit-grid">
+      <div>
+        <p class="trust">
+          <img src={`${base}/enis-azemi-avatar.jpg`} alt="" width="36" height="36" decoding="async" />
+          {c.trust}
+        </p>
+        <h1><span class="kicker">{s.kicker[lang]}<span class="sr-only">: </span></span>{s.h1[lang]}</h1>
+        <p class="lead">{s.lead[lang]}</p>
+        <form class="url-form js-url" novalidate>
+          <label class="sr-only" for="audit-url-top">{c.urlLabel}</label>
+          <input id="audit-url-top" name="url" type="text" inputmode="url" autocomplete="url" placeholder={c.placeholder} />
+          <button class="btn btn-primary" type="submit">{c.button}</button>
+        </form>
+        <p class="price-line">
+          <b>{money(audit.publicPrice)}</b> {c.publicWord} · <b>{money(audit.privatePrice)}</b> {c.privateWord} · {c.delivery}
+        </p>
+      </div>
+
+      <div class="card deck">
+        <div class="card-head" style="align-items: center">
+          <span class="accent" style="font-weight: 600">{c.sampleLabel}</span>
+          <span class="pill">{c.samplePill}</span>
+        </div>
+        <div class="deck-strip" tabindex="0" role="group" aria-label={c.sampleLabel}>
+          {c.slides.map((sl, i) => (
+            <div class:list={['slide', { 'slide-cover': i === 0 }]}>
+              <span class="s-tag">0{i + 1} · {sl.tag}</span>
+              <p class="s-title">{sl.title}</p>
+              {sl.figs && (
+                <div class="s-figs">
+                  {sl.figs.map((f) => <div><strong>{f[0]}</strong><span>{f[1]}</span></div>)}
+                </div>
+              )}
+              {sl.lines && <ul class="s-lines">{sl.lines.map((l) => <li>{l}</li>)}</ul>}
+              {sl.cols && <ul class="s-cols">{sl.cols.map((l) => <li>{l}</li>)}</ul>}
+              {sl.steps && <ol class="s-steps">{sl.steps.map((l) => <li>{l}</li>)}</ol>}
+            </div>
+          ))}
+        </div>
+        <div class="deck-tabs">
+          {c.slides.map((sl, i) => (
+            <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{sl.tab}</button>
+          ))}
+        </div>
+        <p class="deck-note">{c.sampleNote} <a class="more" href={caseHref} hreflang={lang === 'de' ? 'en' : undefined}>{c.caseLink}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{c.receiveTitle}</h2>
+      <div class="delivers">
+        <div class="deliver">
+          <ol class="preview p-steps">
+            {c.slides.map((sl) => <li>{sl.name}</li>)}
+          </ol>
+          <h3>{c.receive[0].title}</h3>
+          <p>{c.receive[0].text}</p>
+        </div>
+        <div class="deliver">
+          <dl class="preview p-rows">
+            {c.backlinkRows.map((r) => <div><dt>{r[0]}</dt><dd>{r[1]}</dd></div>)}
+          </dl>
+          <h3>{c.receive[1].title}</h3>
+          <p>{c.receive[1].text}</p>
+        </div>
+        <div class="deliver">
+          <ol class="preview p-steps">
+            {c.slides[4].steps?.map((l) => <li>{l}</li>)}
+          </ol>
+          <h3>{c.receive[2].title}</h3>
+          <p>{c.receive[2].text}</p>
+        </div>
+      </div>
+      <p class="tools">{c.receiveNote}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{s.getTitle[lang]}</h2>
+      <ul class="checks">
+        {s.get.map((g) => <li>{g[lang]}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <h2 style="margin-bottom: 12px">{c.optionsTitle}</h2>
+      <p class="sub" style="margin-bottom: 32px">{c.optionsText}</p>
+      <div class="prices">
+        <div class="price-card featured">
+          <div class="price-head"><h3>{c.public.name}</h3><strong>{money(audit.publicPrice)}</strong></div>
+          <p>{c.public.text}</p>
+          <a class="btn btn-primary" href="#order" data-option="public">{c.public.cta}</a>
+        </div>
+        <div class="price-card">
+          <div class="price-head"><h3>{c.private.name}</h3><strong>{money(audit.privatePrice)}</strong></div>
+          <p>{c.private.text}</p>
+          <a class="btn" href="#order" data-option="private">{c.private.cta}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap me">
+      <img src={`${base}/enis-azemi-avatar.jpg`} alt={person.name} width="96" height="96" loading="lazy" decoding="async" />
+      <div>
+        <h2>{c.meTitle}</h2>
+        {c.meText.map((p) => <p>{p}</p>)}
+        <figure class="review quote">
+          <span class="score" aria-label="5.0 / 5">★★★★★ <span>5.0</span></span>
+          <blockquote lang="en">{review.quote}</blockquote>
+          <figcaption>
+            <span>{review.job[lang]}</span>
+            <span class="verified">{t.verified} · {review.period[lang]}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="order">
+    <div class="wrap contact-grid">
+      <div class="contact-copy">
+        <h2>{c.orderTitle}</h2>
+        <p>{c.orderText}</p>
+        <ul class="checks one compact">
+          {c.orderPoints.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+      <form class="form js-form" action="https://api.web3forms.com/submit" method="POST"
+        data-email={person.email} data-key={person.web3formsKey} data-subject={c.subject}
+        data-sending={t.form.sending} data-sent={t.form.sent} data-mailto={t.form.mailto} data-failed={t.form.failed}>
+        <input type="hidden" name="access_key" value={person.web3formsKey} />
+        <input type="hidden" name="subject" value={c.subject} />
+        <input type="hidden" name="redirect" value={abs(lang === 'de' ? '/de/danke/' : '/thanks/')} />
+        <input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label>{t.form.name}<input type="text" name="name" autocomplete="name" required /></label>
+        <label>{t.form.email}<input type="email" name="email" autocomplete="email" required /></label>
+        <label>{t.form.website}<input type="text" name="website" inputmode="url" placeholder={c.placeholder} required /></label>
+        <fieldset>
+          <legend>{c.option}</legend>
+          <label class="radio"><input type="radio" name="option" value="public" checked />{c.public.name}<b>{money(audit.publicPrice)}</b></label>
+          <label class="radio"><input type="radio" name="option" value="private" />{c.private.name}<b>{money(audit.privatePrice)}</b></label>
+        </fieldset>
+        <label>{c.notes}<textarea name="message" rows="3"></textarea></label>
+        <button class="btn btn-primary" type="submit">{c.send}</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap faq-split">
+      <div>
+        <h2>{c.faqTitle}</h2>
+        <a class="more" href={`mailto:${person.email}`}>{c.ask}</a>
+      </div>
+      <div class="faq">
+        {s.faq.map((f) => (
+          <details>
+            <summary>{f.q[lang]}</summary>
+            <p>{f.a[lang]}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap band">
+      <div>
+        <h2>{s.ctaTitle[lang]}</h2>
+        <p>{s.ctaText[lang]}</p>
+      </div>
+      <form class="url-form js-url" novalidate>
+        <label class="sr-only" for="audit-url-end">{c.urlLabel}</label>
+        <input id="audit-url-end" name="url" type="text" inputmode="url" autocomplete="url" placeholder={c.placeholder} />
+        <button class="btn" type="submit">{c.button}</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{t.otherServices}</h2>
+      <div class="grid grid-2">
+        {others.map((o) => (
+          <a class="service link-card" href={`${base}${servicePath(o, lang)}`}>
+            <h3>{o.name[lang]}</h3>
+            <p>{o.card[lang]}</p>
+            <span class="more">{t.serviceMore}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

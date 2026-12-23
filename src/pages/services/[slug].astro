@@ -1,0 +1,11 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import AuditPage from '../../components/AuditPage.astro';
+import { services } from '../../data/services';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug.en }, props: { service } }));
+}
+const { service } = Astro.props;
+---
+{service.key === 'audit' ? <AuditPage lang="en" /> : <ServicePage service={service} lang="en" />}

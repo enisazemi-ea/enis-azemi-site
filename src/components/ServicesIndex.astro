@@ -1,0 +1,58 @@
+---
+// Overview of all services, in English or German.
+import Base from '../layouts/Base.astro';
+import { person, ui, tools, type Lang } from '../data/site';
+import { services, servicePath, servicesBase } from '../data/services';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
+const home = lang === 'de' ? `${base}/de/` : `${base}/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: t.servicesIndexH1,
+    itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name[lang], url: abs(servicePath(s, lang)) })),
+  },
+];
+---
+<Base lang={lang} title={t.servicesIndexTitle} description={t.servicesIndexDesc} alt={servicesBase} jsonLd={jsonLd}>
+  <section class="hero page-hero">
+    <h1><span class="kicker">{t.kicker}<span class="sr-only">: </span></span>{t.servicesIndexH1}</h1>
+    <p class="lead">{t.servicesIndexLead}</p>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-2">
+        {services.map((s) => (
+          <a class="service link-card" href={`${base}${servicePath(s, lang)}`}>
+            <h2 class="h3">{s.name[lang]}</h2>
+            <p>{s.card[lang]}</p>
+            <span class="more">{t.serviceMore}</span>
+          </a>
+        ))}
+        <a class="service link-card" href={`${home}#contact`}>
+          <h2 class="h3">{t.coldEmail.title}</h2>
+          <p>{t.coldEmail.text}</p>
+          <span class="more">{t.coldEmail.cta}</span>
+        </a>
+      </div>
+      <p class="tools">{t.toolsLabel}: {tools.join(' · ')}</p>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap promise case-cta">
+      <h2>{t.contactTitle}</h2>
+      <p>{t.contactText}</p>
+      <div class="btn-row start">
+        <a class="btn btn-primary" href={`${home}#contact`}>{t.cta}</a>
+        {person.bookingUrl && <a class="btn" href={person.bookingUrl} rel="noopener">{t.book}</a>}
+      </div>
+    </div>
+  </section>
+</Base>

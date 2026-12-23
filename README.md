@@ -1,10 +1,26 @@
 # Enis Azemi: personal site
 
-One-page site for link building and cold email outreach services. Built with [Astro](https://astro.build), deployed to GitHub Pages.
+Website for Enis Azemi, freelance SEO consultant: technical SEO, on-page SEO and link building. Built with [Astro](https://astro.build) and hosted on Vercel at https://enisazemi.me.
 
-## Edit the content
+## Where the content lives
 
-All copy, numbers, reviews and links live in `src/data/site.ts`. Styles are in `src/styles/global.css`. The page layout is `src/pages/index.astro`.
+| What | File |
+| --- | --- |
+| Homepage copy, numbers, reviews, case studies | `src/data/site.ts` |
+| Service pages and the audit price | `src/data/services.ts` |
+| Articles | `src/data/articles.ts` |
+| Privacy page and legal notice (Impressum) | `src/data/legal.ts` |
+| Styles | `src/styles/global.css` |
+
+English pages sit at the root, German pages under `/de/`. Articles, case studies and the free check exist in English only.
+
+### Change the audit price
+
+Edit `audit` at the top of `src/data/services.ts` (`publicPrice`, `privatePrice`, `hours`). Every page that mentions the price reads it from there.
+
+### Add an article
+
+Add an object to `articles` in `src/data/articles.ts`. The newest date shows first on `/articles/` and on the homepage.
 
 ## Run it locally
 
@@ -17,7 +33,7 @@ Then open the address the terminal prints (usually http://localhost:4321).
 
 ## Deploy
 
-The main site is https://enisazemi.me, hosted on Vercel. It redeploys on every push to `main`.
+The site redeploys on every push to `main`.
 
 The old GitHub Pages address (`enisazemi-ea.github.io/enis-azemi-site`) only forwards to the main site. `.github/workflows/deploy.yml` builds those forwarding pages.
 
@@ -27,9 +43,9 @@ The tool at `/tools/website-check/` calls a small server function in `api/check.
 
 For Domain Rating in the results: in Ahrefs, create an API key (Account settings → API keys), then add it in Vercel under Settings → Environment Variables as `AHREFS_API_KEY` and redeploy. The key stays on the server and is never sent to visitors.
 
-## Contact form
+## Forms
 
-Set `web3formsKey` in `src/data/site.ts` to a free access key from web3forms.com. Without a key, the form opens the visitor's email app with the message filled in.
+The contact form and the audit order form send through Web3Forms. Set `web3formsKey` in `src/data/site.ts` to a free access key from web3forms.com. Without a key, the forms open the visitor's email app with the message filled in.
 
 ## Domain
 

@@ -12,7 +12,8 @@ export default defineConfig({
   base: process.env.BASE_PATH || '/',
   integrations: [
     sitemap({
-      filter: (page) => !/\/(thanks|danke)\/$/.test(page) && (toolOn || !/\/tools\//.test(page)),
+      // Pages marked noindex stay out of the sitemap: thank-you pages, privacy and legal notice.
+      filter: (page) => !/\/(thanks|danke|privacy|legal-notice|datenschutz|impressum)\/$/.test(page) && (toolOn || !/\/tools\//.test(page)),
     }),
   ],
   vite: {
