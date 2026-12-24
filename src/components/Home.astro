@@ -31,6 +31,12 @@ const jsonLd = [
     description: t.seoDesc,
     url: abs(lang === 'de' ? '/de/' : '/'),
     email: person.email,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: person.address.locality,
+      addressRegion: person.address.region,
+      addressCountry: person.address.country,
+    },
     image: abs('/share-card-2.png'),
     founder: { '@type': 'Person', name: person.name, sameAs: [person.linkedin, person.upwork] },
     areaServed: 'Worldwide',

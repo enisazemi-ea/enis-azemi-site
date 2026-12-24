@@ -388,7 +388,7 @@ export const services: Service[] = [
     },
     seoDesc: {
       en: 'Manual link building by one specialist: guest posts, link insertions, resource pages and digital PR. You approve every site, and every link is logged.',
-      de: 'Manueller Linkaufbau aus einer Hand: Gastbeiträge, Link-Platzierungen, Ressourcenseiten und digitale PR. Sie geben jede Website frei, jeder Link wird dokumentiert.',
+      de: 'Manueller Linkaufbau aus einer Hand: Gastbeiträge, Link-Platzierungen und digitale PR. Sie geben jede Website frei, jeder Link wird dokumentiert.',
     },
     kicker: { en: 'Link building services', de: 'Linkaufbau (Linkbuilding)' },
     h1: { en: 'Links from real sites, approved by you first.', de: 'Links von echten Websites, vorher von Ihnen freigegeben.' },

@@ -14,7 +14,9 @@ const { c } = Astro.props;
 const t = ui.en;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const title = `${c.name} case study | ${person.name}`;
+const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
 const clip = (text: string, max = 155) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max - 1))}…`);
+const description = c.seoDesc ?? clip(c.result.length < 90 ? `${c.result} ${c.summary.en}` : c.result);
 
 // The next three case studies in order, so every case study is linked from three others.
 const index = campaigns.findIndex((o) => o.slug === c.slug);
@@ -22,8 +24,25 @@ const others = [1, 2, 3].map((step) => campaigns[(index + step) % campaigns.leng
 // The service page (or pages) this project belongs to.
 const serviceList = (c.services ?? ['links']).map(serviceByKey);
 const related = articles.filter((a) => a.caseSlug === c.slug);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `${c.name} case study`,
+    description,
+    datePublished: c.published,
+    dateModified: c.updated,
+    inLanguage: 'en',
+    url: abs(`/work/${c.slug}/`),
+    mainEntityOfPage: abs(`/work/${c.slug}/`),
+    image: abs('/share-card-2.png'),
+    author: { '@type': 'Person', name: person.name, url: abs('/'), sameAs: [person.linkedin, person.upwork] },
+    publisher: { '@type': 'Person', name: person.name, url: abs('/') },
+  },
+];
 ---
-<Base title={title} description={clip(c.result.length < 90 ? `${c.result} ${c.summary.en}` : c.result)}>
+<Base title={title} description={description} jsonLd={jsonLd}>
   <article class="case">
     <div class="wrap narrow">
       <a class="more" href={`${base}/#results`}>{t.caseBack}</a>

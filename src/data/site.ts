@@ -10,6 +10,8 @@ export const person = {
   // Shown on the legal notice (Impressum) only.
   phone: '+1 786 840 0477',
   location: 'New York, USA',
+  // City, state and country for the business markup on the homepage. No street address is published.
+  address: { locality: 'New York', region: 'NY', country: 'US' },
   upwork: 'https://www.upwork.com/freelancers/~01da220b9fb2a543fb',
   linkedin: 'https://www.linkedin.com/in/enis-azemi/',
   // Paste a scheduling link here (Calendly, Cal.com, Google Calendar) to show a "Book a call" button.
@@ -71,6 +73,11 @@ export interface Campaign {
   health?: { before: number; after: number };
   // Monthly Domain Rating from Ahrefs, for the chart on the case study page.
   series?: { start: string; values: number[]; gain: string; note: string; label: string; alt: string };
+  // First published and last changed, as YYYY-MM-DD. Update `updated` when the case study text changes.
+  published: string;
+  updated: string;
+  // Meta description. When left out, the page builds one from the result and the summary.
+  seoDesc?: string;
   // Service pages this project belongs to (keys from services.ts). Link building when left out.
   services?: ('audit' | 'technical' | 'onpage' | 'links' | 'german')[];
   // Case study page (English).
@@ -84,6 +91,8 @@ export const campaigns: Campaign[] = [
   {
     slug: 'qr-code-saas',
     name: 'QR code SaaS tool',
+    published: '2026-12-16',
+    updated: '2026-12-23',
     dr: { before: 12, after: 59 },
     series: {
       start: '2024-09',
@@ -126,6 +135,8 @@ export const campaigns: Campaign[] = [
   {
     slug: 'technical-seo-home-buyer',
     name: 'Cash home buyer site',
+    published: '2026-12-22',
+    updated: '2026-12-23',
     services: ['technical', 'onpage'],
     health: { before: 86, after: 100 },
     tag: { en: 'Technical SEO · Local services, Houston', de: 'Technisches SEO · Lokale Dienstleistung, Houston' },
@@ -159,6 +170,8 @@ export const campaigns: Campaign[] = [
   {
     slug: 'kiss-me-in-paris',
     name: 'Kiss Me in Paris',
+    published: '2026-12-16',
+    updated: '2026-12-23',
     dr: { before: 43, after: 50 },
     // kissinparis.com, monthly, from Ahrefs.
     series: {
@@ -200,6 +213,8 @@ export const campaigns: Campaign[] = [
   {
     slug: 'enterprise-software',
     name: 'Enterprise software company',
+    published: '2026-12-16',
+    updated: '2026-12-23',
     tag: { en: 'Enterprise software · Guest posts', de: 'Unternehmenssoftware · Gastbeiträge' },
     summary: {
       en: 'Dofollow links to finance and manufacturing pages.',
@@ -232,6 +247,10 @@ export const campaigns: Campaign[] = [
   {
     slug: 'wow-remote-teams',
     name: 'WOW Remote Teams',
+    published: '2026-12-16',
+    updated: '2026-12-23',
+    seoDesc:
+      '11 live links since July 2026 for WOW Remote Teams, a US nearshore staffing agency: editorial placements on HR and recruitment sites up to DR 76.',
     tag: { en: 'Staffing · Editorial links', de: 'Personalvermittlung · Redaktionelle Links' },
     summary: {
       en: 'Editorial links on HR and recruitment publications.',
@@ -264,6 +283,10 @@ export const campaigns: Campaign[] = [
   {
     slug: 'flying-cat-marketing',
     name: 'Flying Cat Marketing',
+    published: '2026-12-16',
+    updated: '2026-12-23',
+    seoDesc:
+      '14 live links in two months for Flying Cat Marketing, a B2B SaaS SEO agency: a monthly link quota, with every target approved before outreach.',
     tag: { en: 'B2B SaaS SEO agency', de: 'B2B-SaaS-SEO-Agentur' },
     summary: {
       en: 'A monthly link quota for a B2B SaaS SEO agency.',
@@ -295,6 +318,8 @@ export const campaigns: Campaign[] = [
   {
     slug: 'western-pavers-amaalah',
     name: 'Western Pavers and Amaalah',
+    published: '2026-12-16',
+    updated: '2026-12-23',
     tag: { en: 'Local SEO · Citations', de: 'Lokale SEO · Verzeichniseinträge' },
     summary: {
       en: 'Consistent citations and profiles for two brands.',
