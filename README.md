@@ -22,6 +22,10 @@ Edit `audit` at the top of `src/data/services.ts` (`publicPrice`, `privatePrice`
 
 Add an object to `articles` in `src/data/articles.ts`. The newest date shows first on `/articles/` and on the homepage.
 
+### Change a case study
+
+Edit the entry in `campaigns` in `src/data/site.ts`. Set `updated` to the day of the change (`YYYY-MM-DD`): search engines read it from the page markup. `published` stays as it is. `seoDesc` is optional and overrides the meta description.
+
 ### Add a link inside text
 
 Write `[link text](/services/link-building/)` or `[link text](https://example.com/)` inside the text. This works in articles, in the lists, steps, proof text and FAQ answers of the service pages, and in the homepage FAQ. On German pages, links to English-only pages get an "(EN)" marker automatically.
