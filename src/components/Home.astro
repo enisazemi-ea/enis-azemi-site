@@ -38,6 +38,10 @@ const jsonLd = [
       addressCountry: person.address.country,
     },
     image: abs('/share-card-2.png'),
+    // The site icon as a 512 pixel PNG. Google asks for a logo of at least 112 by 112 pixels.
+    logo: abs('/enis-azemi-logo.png'),
+    // Profiles that represent the business. Only list profiles Enis controls.
+    sameAs: [person.linkedin, person.upwork],
     founder: { '@type': 'Person', name: person.name, sameAs: [person.linkedin, person.upwork] },
     areaServed: 'Worldwide',
     knowsLanguage: ['en', 'de', 'sq'],
