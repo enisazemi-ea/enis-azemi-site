@@ -4,6 +4,7 @@ import DrChart from '../../components/DrChart.astro';
 import { campaigns, person, ui } from '../../data/site';
 import { articles, formatDate } from '../../data/articles';
 import { serviceByKey, servicePath } from '../../data/services';
+import { rich } from '../../lib/inline';
 
 export function getStaticPaths() {
   return articles.map((a) => ({ params: { slug: a.slug }, props: { a } }));
@@ -55,7 +56,7 @@ const jsonLd = [
         <span>{person.name} · <time datetime={a.date}>{formatDate(a.date)}</time> · {a.minutes} min read</span>
       </p>
 
-      {a.intro.map((p) => <p class="prose">{p}</p>)}
+      {a.intro.map((p) => <p class="prose" set:html={rich(p, { base })} />)}
 
       {a.chart && study?.series && (
         <DrChart class="case-chart" interactive values={study.series.values} start={study.series.start} label={study.series.label} gain={study.series.gain} alt={study.series.alt} note={study.series.note} />
@@ -72,9 +73,9 @@ const jsonLd = [
               </table>
             </div>
           )}
-          {b.list && b.ordered && <ol class="numbered">{b.list.map((l) => <li>{l}</li>)}</ol>}
-          {b.list && !b.ordered && <ul class="checks one">{b.list.map((l) => <li>{l}</li>)}</ul>}
-          {b.p?.map((p) => <p class="prose">{p}</p>)}
+          {b.list && b.ordered && <ol class="numbered">{b.list.map((l) => <li><span set:html={rich(l, { base })} /></li>)}</ol>}
+          {b.list && !b.ordered && <ul class="checks one">{b.list.map((l) => <li><span set:html={rich(l, { base })} /></li>)}</ul>}
+          {b.p?.map((p) => <p class="prose" set:html={rich(p, { base })} />)}
         </>
       ))}
 

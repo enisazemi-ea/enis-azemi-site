@@ -4,6 +4,7 @@ import DrChart from '../../components/DrChart.astro';
 import CampaignBars from '../../components/CampaignBars.astro';
 import { campaigns, person, ui } from '../../data/site';
 import { articles } from '../../data/articles';
+import { serviceByKey, servicePath } from '../../data/services';
 
 export function getStaticPaths() {
   return campaigns.map((c) => ({ params: { slug: c.slug }, props: { c } }));
@@ -15,7 +16,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const title = `${c.name} case study | ${person.name}`;
 const clip = (text: string, max = 155) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max - 1))}…`);
 
-const others = campaigns.filter((o) => o.slug !== c.slug).slice(0, 3);
+// The next three case studies in order, so every case study is linked from three others.
+const index = campaigns.findIndex((o) => o.slug === c.slug);
+const others = [1, 2, 3].map((step) => campaigns[(index + step) % campaigns.length]);
+// The service page (or pages) this project belongs to.
+const serviceList = (c.services ?? ['links']).map(serviceByKey);
 const related = articles.filter((a) => a.caseSlug === c.slug);
 ---
 <Base title={title} description={clip(c.result.length < 90 ? `${c.result} ${c.summary.en}` : c.result)}>
@@ -44,6 +49,11 @@ const related = articles.filter((a) => a.caseSlug === c.slug);
 
       <h2>{t.caseResult}</h2>
       <p class="prose">{c.result}</p>
+      <p class="prose service-line">
+        {serviceList.length > 1 ? 'Services' : 'Service'}: {serviceList.map((sv, i) => (
+          <>{i > 0 && ' and '}<a class="tl" href={`${base}${servicePath(sv, 'en')}`}>{sv.name.en}</a></>
+        ))}
+      </p>
 
       {c.placements.length > 0 && (
         <>

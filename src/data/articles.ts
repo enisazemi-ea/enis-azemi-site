@@ -1,5 +1,6 @@
 // Articles. Each one is drawn from a case study on this site, so every number here also appears there.
 // Add a new article by adding an object to the list. The newest date shows first.
+// Links inside the text are written as [link text](/path/) or [link text](https://...). See src/lib/inline.ts.
 import type { Service } from './services';
 
 export interface Block {
@@ -38,21 +39,21 @@ export const articles: Article[] = [
     tag: 'Backlink audit',
     minutes: 3,
     intro: [
-      'A cash home buyer site in Houston had Domain Rating 0 and no ranking keywords when I started. Ahrefs showed 1,863 referring domains pointing at it. Almost all of them were automated spam.',
+      '[A cash home buyer site in Houston](/work/technical-seo-home-buyer/) had [Domain Rating 0](/articles/dr-12-to-59-saas-link-building/) and no ranking keywords when I started. Ahrefs showed 1,863 referring domains pointing at it. Almost all of them were automated spam.',
       'The obvious move would have been a disavow file. I advised against it. This article covers the one check that decided it, what Google says about the tool, and when I would give the opposite advice.',
     ],
     blocks: [
       {
         h: 'The Check That Decided It',
         p: [
-          'A disavow file answers one risk: a manual action from Google for unnatural links. So the first place to look is not Ahrefs. It is Google Search Console, under Manual actions.',
+          'A disavow file answers one risk: a manual action from Google for [unnatural links](https://developers.google.com/search/docs/essentials/spam-policies#link-spam). So the first place to look is not Ahrefs. It is Google Search Console, under [Manual actions](https://support.google.com/webmasters/answer/9044175).',
           'This site had none. Search Console confirmed that there was no manual action.',
         ],
       },
       {
         h: 'What Google Says About the Tool',
         p: [
-          'Google is direct about this. Its documentation says to disavow only when two things are true at once: the site has a considerable number of spammy, artificial or low-quality links, and those links have caused a manual action or are likely to cause one.',
+          'Google is direct about this. [Its documentation](https://support.google.com/webmasters/answer/2648487) says to disavow only when two things are true at once: the site has a considerable number of spammy, artificial or low-quality links, and those links have caused a manual action or are likely to cause one.',
           'The same page says that most sites do not need the tool, because Google can usually tell which links to trust without help. It also warns that the tool can harm a site in search when it is used incorrectly.',
         ],
       },
@@ -67,7 +68,7 @@ export const articles: Article[] = [
         h: 'What This Decision Does Not Prove',
         p: [
           'It does not prove that the links are good. They are worthless. It proves only that they are not the problem.',
-          'The site had Domain Rating 0 with 1,863 referring domains. Spam links had not lifted it. What it lacked was real links from real sites, and the reason it had no rankings was somewhere else: most of its pages were not indexed.',
+          'The site had Domain Rating 0 with 1,863 referring domains. Spam links had not lifted it. What it lacked was [real links from real sites](/services/link-building/), and the reason it had no rankings was somewhere else: [most of its pages were not indexed](/articles/crawled-not-indexed-ten-page-test/).',
         ],
       },
       {
@@ -85,7 +86,7 @@ export const articles: Article[] = [
       {
         h: 'What I Did Instead',
         p: [
-          'The time went into what was holding the site back: broken internal links, titles and H1s, redirects, conversion tracking and an indexing diagnosis. The Ahrefs Health Score went from 86 to 100 in 30 days, and pages with errors went from 63 to 1.',
+          'The time went into what was holding the site back: [broken internal links, titles and H1s, redirects](/services/technical-seo/), conversion tracking and an indexing diagnosis. The [Ahrefs Health Score](https://help.ahrefs.com/en/articles/1424673-what-is-health-score-and-how-is-it-calculated-in-ahrefs-site-audit) went from 86 to 100 in 30 days, and pages with errors went from 63 to 1.',
         ],
       },
     ],
@@ -102,7 +103,7 @@ export const articles: Article[] = [
     tag: 'Indexing',
     minutes: 4,
     intro: [
-      'A cash home buyer site in Houston had more than 200 city and seller-situation pages. Most of them were not in the Google index.',
+      '[A cash home buyer site in Houston](/work/technical-seo-home-buyer/) had more than 200 city and seller-situation pages. Most of them were not in the Google index.',
       'Before changing anything, I needed to know which problem I was looking at. Could Google not reach the pages, or did it reach them and decide against them? This article covers the test I ran, what the result proves and what it does not.',
     ],
     blocks: [
@@ -110,7 +111,7 @@ export const articles: Article[] = [
         h: 'Two Problems That Look the Same',
         p: [
           'A page can be missing from the index for two very different reasons. Google has not crawled it yet, which is a technical question: links, sitemap, server. Or Google has crawled it and chosen not to index it, which is a question about the page itself.',
-          'Search Console has a status for each. "Discovered - currently not indexed" means Google found the address but has not crawled it. "Crawled - currently not indexed" means Google crawled the page and did not index it. The fix for one does nothing for the other.',
+          'Search Console has a status for each. "Discovered - currently not indexed" means Google found the address but has not crawled it. "[Crawled - currently not indexed](https://support.google.com/webmasters/answer/7440203)" means Google crawled the page and did not index it. The fix for one does nothing for the other.',
         ],
       },
       {
@@ -123,7 +124,7 @@ export const articles: Article[] = [
       {
         h: 'What the Result Proves',
         p: [
-          'Crawling works. Google can reach the pages, and it came within a day when asked. So the sitemap, the internal links and the server were not the cause.',
+          'Crawling works. Google can reach the pages, and it came within a day when asked. So [the sitemap, the internal links and the server](/services/technical-seo/) were not the cause.',
           'That left the pages themselves. The city pages were near-duplicates of each other. Google read them and chose not to index them.',
         ],
       },
@@ -137,8 +138,8 @@ export const articles: Article[] = [
       {
         h: 'What Comes Next',
         p: [
-          'Near-duplicate pages are a content problem. The way out is fewer pages, or pages that each say something the others do not. That work sits in the 90-day roadmap I delivered at the end of the project.',
-          'It is also why I reported the result the way I did: the Health Score reached 100, and rankings and traffic had not moved after 30 days. A clean crawl does not get a page indexed. A page worth indexing does.',
+          'Near-duplicate pages are a content problem. The way out is fewer pages, or [pages that each say something the others do not](/services/on-page-seo/). That work sits in the 90-day roadmap I delivered at the end of the project.',
+          'It is also why I reported the result the way I did: the Health Score reached 100, and rankings and traffic had not moved after 30 days. A clean crawl does not get a page indexed. [A page worth indexing](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) does.',
         ],
       },
       {
@@ -146,7 +147,7 @@ export const articles: Article[] = [
         ordered: true,
         list: [
           'Open the Page indexing report in Search Console and pick ten important pages that are not indexed.',
-          'Inspect each address with URL Inspection and request indexing.',
+          'Inspect each address with [URL Inspection](https://support.google.com/webmasters/answer/9012289) and request indexing.',
           'Check again after a day or two. Note for each page whether it was crawled and whether it was indexed.',
           'Read the result. Not crawled points to a technical cause. Crawled and not indexed points to the page.',
         ],
@@ -165,7 +166,7 @@ export const articles: Article[] = [
     tag: 'Link building',
     minutes: 3,
     intro: [
-      'A QR code generator SaaS stood at Domain Rating 12 in September 2024. Thirteen months later it stood at 59, with 23+ live links from the campaign.',
+      '[A QR code generator SaaS](/work/qr-code-saas/) stood at Domain Rating 12 in September 2024. Thirteen months later it stood at 59, with 23+ live links from the campaign.',
       'This article shows the curve month by month, the three rules behind every link, and what a rising Domain Rating does and does not prove.',
     ],
     chart: true,
@@ -199,7 +200,7 @@ export const articles: Article[] = [
       {
         h: 'Three Rules Behind Every Link',
         list: [
-          'Every prospect was checked in Ahrefs for real traffic, relevance and a clean link profile. A site that failed one of the three was not pitched.',
+          'Every prospect was checked in Ahrefs for real traffic, relevance and [a clean link profile](/articles/why-i-did-not-disavow-1863-spam-domains/). A site that failed one of the three was not pitched.',
           'Every insertion sentence was written to fit the article it went into.',
           'Every anchor was matched to the most relevant page: the homepage or one of the use-case guides.',
         ],
@@ -210,20 +211,20 @@ export const articles: Article[] = [
       {
         h: 'What a Rising DR Proves',
         p: [
-          'Domain Rating is a proprietary Ahrefs metric. It scores the strength of the backlink profile of a site on a scale from 0 to 100. A move from 12 to 59 proves one thing: stronger sites link to the tool now than 13 months earlier.',
+          'Domain Rating is [a proprietary Ahrefs metric](https://ahrefs.com/seo/glossary/domain-rating). It scores the strength of the backlink profile of a site on a scale from 0 to 100. A move from 12 to 59 proves one thing: stronger sites link to the tool now than 13 months earlier. You can look up the Domain Rating of any site with my [free SEO check](/tools/website-check/).',
         ],
       },
       {
         h: 'What It Does Not Prove',
         p: [
           'Domain Rating is not a Google metric. It does not measure traffic, and it does not promise rankings.',
-          'It also depends on the sites that link to you: their own rating, and how many other sites they link to. So the number can fall when a linking page is removed or a linking site changes, without any change on your side. That is why I report DR next to the links themselves, each one with its page, anchor and target.',
+          'It also depends on the sites that link to you: their own rating, and [how many other sites they link to](https://ahrefs.com/blog/domain-rating/). So the number can fall when a linking page is removed or a linking site changes, without any change on your side. That is why I report DR next to the links themselves, each one with its page, anchor and target.',
         ],
       },
       {
         h: 'What I Would Repeat',
         p: [
-          'Slow and checked. Two links a month, each from a site that passed the check, was enough to move this profile by 47 points.',
+          'Slow and checked. Two links a month, each from [a site that passed the check](/services/link-building/), was enough to move this profile by 47 points.',
         ],
       },
     ],

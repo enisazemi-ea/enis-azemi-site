@@ -13,7 +13,9 @@ export const person = {
   upwork: 'https://www.upwork.com/freelancers/~01da220b9fb2a543fb',
   linkedin: 'https://www.linkedin.com/in/enis-azemi/',
   // Paste a scheduling link here (Calendly, Cal.com, Google Calendar) to show a "Book a call" button.
-  bookingUrl: 'https://calendar.app.google/qEChxy3e1UtHcZAN9',
+  // This is the full address behind the short link https://calendar.app.google/qEChxy3e1UtHcZAN9.
+  // Linking to it directly avoids a redirect on every page.
+  bookingUrl: 'https://calendar.google.com/appointments/schedules/AcZssZ3YvFiFUAkHwX1kkzYwriv09QtB5prOShrq_lUaq42wS-VB6dtNOopoMvuGp035JwgrnrINmOFc',
   // Free access key from web3forms.com (enter your email there, the key arrives by mail).
   // It is not a secret: it only lets the form deliver messages to your inbox.
   // If it is ever empty, the contact form opens the visitor's email app with the message filled in.
@@ -69,6 +71,8 @@ export interface Campaign {
   health?: { before: number; after: number };
   // Monthly Domain Rating from Ahrefs, for the chart on the case study page.
   series?: { start: string; values: number[]; gain: string; note: string; label: string; alt: string };
+  // Service pages this project belongs to (keys from services.ts). Link building when left out.
+  services?: ('audit' | 'technical' | 'onpage' | 'links' | 'german')[];
   // Case study page (English).
   brief: string;
   approach: string[];
@@ -122,6 +126,7 @@ export const campaigns: Campaign[] = [
   {
     slug: 'technical-seo-home-buyer',
     name: 'Cash home buyer site',
+    services: ['technical', 'onpage'],
     health: { before: 86, after: 100 },
     tag: { en: 'Technical SEO · Local services, Houston', de: 'Technisches SEO · Lokale Dienstleistung, Houston' },
     summary: {
@@ -464,11 +469,11 @@ export const ui = {
     faq: [
       {
         q: 'Do you only do link building?',
-        a: 'No. I handle SEO end to end: technical audits and fixes, on-page optimization and link building. You can book the full package or one part of it. Most projects start with an audit, so the work goes where it will move rankings most.',
+        a: 'No. I handle SEO end to end: [technical audits and fixes](/services/technical-seo/), [on-page optimization](/services/on-page-seo/) and [link building](/services/link-building/). You can book the full package or one part of it. Most projects start with an audit, so the work goes where it will move rankings most.',
       },
       {
         q: 'What does an SEO audit cover?',
-        a: 'Crawling and indexing, broken links and redirects, page speed, titles and meta descriptions, heading and content structure, internal linking, and your backlink profile next to your competitors. You get a prioritized list of what to fix first, not a raw export. The fixed-price audit delivers this as five slides.',
+        a: 'Crawling and indexing, broken links and redirects, page speed, titles and meta descriptions, heading and content structure, internal linking, and your backlink profile next to your competitors. You get a prioritized list of what to fix first, not a raw export. The [fixed-price audit](/services/seo-audit/) delivers this as five slides.',
       },
       {
         q: 'What kind of links do you build?',
@@ -476,7 +481,7 @@ export const ui = {
       },
       {
         q: 'Do you use PBNs or link farms?',
-        a: 'No. Every link comes from manual outreach to a real site with real traffic. If a site would not pass my own Ahrefs check for traffic, relevance and a clean link profile, it does not get pitched.',
+        a: 'No. Every link comes from manual outreach to a real site with real traffic. If a site would not pass my own Ahrefs check for traffic, relevance and a clean link profile, it does not get pitched. Links built only to manipulate rankings are what Google calls [link spam](https://developers.google.com/search/docs/essentials/spam-policies#link-spam).',
       },
       {
         q: 'How do I know what I am paying for?',
@@ -500,7 +505,7 @@ export const ui = {
       },
       {
         q: 'Which languages do you run outreach in?',
-        a: 'English and German, including campaigns for the DACH market.',
+        a: 'English and German, including [campaigns for the DACH market](/services/german-link-building/).',
       },
     ],
     contactTitle: 'Stop renting authority. Start earning it.',
@@ -629,11 +634,11 @@ export const ui = {
     faq: [
       {
         q: 'Machen Sie nur Linkaufbau?',
-        a: 'Nein. Ich betreue SEO vollständig: technische Audits und Korrekturen, On-Page-Optimierung und Linkaufbau. Sie können das Gesamtpaket oder einzelne Teile buchen. Die meisten Projekte beginnen mit einem Audit, damit die Arbeit dort ansetzt, wo sie die Rankings am stärksten bewegt.',
+        a: 'Nein. Ich betreue SEO vollständig: [technische Audits und Korrekturen](/de/leistungen/technisches-seo/), [On-Page-Optimierung](/de/leistungen/onpage-seo/) und [Linkaufbau](/de/leistungen/linkaufbau/). Sie können das Gesamtpaket oder einzelne Teile buchen. Die meisten Projekte beginnen mit einem Audit, damit die Arbeit dort ansetzt, wo sie die Rankings am stärksten bewegt.',
       },
       {
         q: 'Was umfasst ein SEO-Audit?',
-        a: 'Crawling und Indexierung, defekte Links und Weiterleitungen, Ladezeit, Titel und Meta-Beschreibungen, Überschriften- und Inhaltsstruktur, interne Verlinkung sowie Ihr Backlink-Profil im Vergleich zu Ihren Wettbewerbern. Sie erhalten eine priorisierte Liste der wichtigsten Korrekturen, keinen Rohdaten-Export. Das Audit zum Festpreis liefert das auf fünf Folien.',
+        a: 'Crawling und Indexierung, defekte Links und Weiterleitungen, Ladezeit, Titel und Meta-Beschreibungen, Überschriften- und Inhaltsstruktur, interne Verlinkung sowie Ihr Backlink-Profil im Vergleich zu Ihren Wettbewerbern. Sie erhalten eine priorisierte Liste der wichtigsten Korrekturen, keinen Rohdaten-Export. Das [Audit zum Festpreis](/de/leistungen/seo-audit/) liefert das auf fünf Folien.',
       },
       {
         q: 'Welche Arten von Links bauen Sie auf?',
@@ -665,7 +670,7 @@ export const ui = {
       },
       {
         q: 'In welchen Sprachen führen Sie Outreach durch?',
-        a: 'Auf Englisch und Deutsch, einschließlich Kampagnen für den DACH-Markt.',
+        a: 'Auf Englisch und Deutsch, einschließlich [Kampagnen für den DACH-Markt](/de/leistungen/linkaufbau-dach/).',
       },
     ],
     contactTitle: 'Autorität nicht mieten. Verdienen.',

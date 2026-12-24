@@ -6,6 +6,7 @@ import { sheetPlacements } from '../data/placements';
 import { person, ui, chart, taskSheet, campaigns, reviews, tools, type Lang } from '../data/site';
 import { services, servicePath, serviceByKey } from '../data/services';
 import { articlesByDate } from '../data/articles';
+import { rich, plain } from '../lib/inline';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -49,7 +50,7 @@ const jsonLd = [
     mainEntity: t.faq.map((f) => ({
       '@type': 'Question',
       name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
+      acceptedAnswer: { '@type': 'Answer', text: plain(f.a) },
     })),
   },
 ];
@@ -270,7 +271,7 @@ const jsonLd = [
         {t.faq.map((f) => (
           <details>
             <summary>{f.q}</summary>
-            <p>{f.a}</p>
+            <p set:html={rich(f.a, { base, lang })} />
           </details>
         ))}
       </div>

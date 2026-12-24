@@ -22,6 +22,10 @@ Edit `audit` at the top of `src/data/services.ts` (`publicPrice`, `privatePrice`
 
 Add an object to `articles` in `src/data/articles.ts`. The newest date shows first on `/articles/` and on the homepage.
 
+### Add a link inside text
+
+Write `[link text](/services/link-building/)` or `[link text](https://example.com/)` inside the text. This works in articles, in the lists, steps, proof text and FAQ answers of the service pages, and in the homepage FAQ. On German pages, links to English-only pages get an "(EN)" marker automatically.
+
 ## Run it locally
 
 ```bash

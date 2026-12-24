@@ -1,4 +1,5 @@
 // Service pages. Each service has an English and a German page built from this file.
+// Links inside list items, steps, proof, extra text and FAQ answers are written as [link text](/path/). See src/lib/inline.ts.
 // The fixed-price audit has its own layout (src/components/AuditPage.astro) and reads `audit` below.
 import type { Lang } from './site';
 
@@ -74,7 +75,10 @@ export const services: Service[] = [
       { en: 'Titles and meta descriptions', de: 'Titel und Meta-Beschreibungen' },
       { en: 'Heading and content structure', de: 'Überschriften- und Inhaltsstruktur' },
       { en: 'Internal linking', de: 'Interne Verlinkung' },
-      { en: 'Your backlink profile next to your competitors', de: 'Ihr Backlink-Profil im Vergleich zu Ihren Wettbewerbern' },
+      {
+        en: '[Your backlink profile next to your competitors](/articles/why-i-did-not-disavow-1863-spam-domains/)',
+        de: '[Ihr Backlink-Profil im Vergleich zu Ihren Wettbewerbern](/articles/why-i-did-not-disavow-1863-spam-domains/)',
+      },
     ],
     stepsTitle: { en: 'How it works', de: 'So läuft es ab' },
     steps: [],
@@ -170,7 +174,10 @@ export const services: Service[] = [
         de: 'Crawling und Indexierung: was Google erreicht, was es indexiert und was es auslässt',
       },
       { en: 'Broken links, redirects and 301 setup', de: 'Defekte Links, Weiterleitungen und 301-Redirects' },
-      { en: 'Titles, meta descriptions, H1s and schema markup', de: 'Titel, Meta-Beschreibungen, H1 und Schema-Markup' },
+      {
+        en: 'Titles, meta descriptions, H1s and [schema markup](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data)',
+        de: 'Titel, Meta-Beschreibungen, H1 und Schema-Markup',
+      },
       { en: 'A page speed review', de: 'Eine Analyse der Ladezeit' },
       { en: 'GA4 conversion tracking, tested on the live site', de: 'GA4-Conversion-Tracking, auf der Live-Website getestet' },
       {
@@ -224,8 +231,8 @@ export const services: Service[] = [
           de: 'Technische Korrekturen beseitigen, was eine Website bremst. Inhalte und Links ersetzen sie nicht.',
         },
         {
-          en: 'On the project above the Health Score reached 100, and rankings had not moved after 30 days, because most pages were near-duplicates that Google chose not to index. The audit found that too, and the roadmap I delivered starts there.',
-          de: 'Im Projekt oben erreichte der Health Score 100, und die Rankings hatten sich nach 30 Tagen nicht bewegt, weil die meisten Seiten Beinahe-Duplikate waren, die Google nicht indexiert hat. Auch das hat das Audit gezeigt, und die Roadmap, die ich übergeben habe, setzt dort an.',
+          en: 'On the project above the Health Score reached 100, and rankings had not moved after 30 days, because most pages were [near-duplicates that Google chose not to index](/articles/crawled-not-indexed-ten-page-test/). The audit found that too, and the roadmap I delivered starts there.',
+          de: 'Im Projekt oben erreichte der Health Score 100, und die Rankings hatten sich nach 30 Tagen nicht bewegt, weil die meisten Seiten [Beinahe-Duplikate waren, die Google nicht indexiert hat](/articles/crawled-not-indexed-ten-page-test/). Auch das hat das Audit gezeigt, und die Roadmap, die ich übergeben habe, setzt dort an.',
         },
       ],
     },
@@ -240,7 +247,7 @@ export const services: Service[] = [
       {
         q: { en: 'What is the Ahrefs Health Score?', de: 'Was ist der Ahrefs Health Score?' },
         a: {
-          en: 'It is the share of crawled internal pages that have no errors. A score of 100 means Ahrefs found no errors on any internal page. It does not measure rankings or traffic.',
+          en: 'It is [the share of crawled internal pages that have no errors](https://help.ahrefs.com/en/articles/1424673-what-is-health-score-and-how-is-it-calculated-in-ahrefs-site-audit). A score of 100 means Ahrefs found no errors on any internal page. It does not measure rankings or traffic.',
           de: 'Der Anteil der gecrawlten internen Seiten ohne Fehler. Ein Wert von 100 bedeutet, dass Ahrefs auf keiner internen Seite einen Fehler gefunden hat. Rankings oder Traffic misst der Wert nicht.',
         },
       },
@@ -290,7 +297,10 @@ export const services: Service[] = [
     getTitle: { en: 'What you get', de: 'Was Sie erhalten' },
     get: [
       { en: 'Keyword research and a keyword map: one main topic per page', de: 'Keyword-Recherche und ein Keyword-Mapping: ein Hauptthema pro Seite' },
-      { en: 'Title and meta description rewrites', de: 'Neue Titel und Meta-Beschreibungen' },
+      {
+        en: 'Title and meta description rewrites ([Google on title links](https://developers.google.com/search/docs/appearance/title-link))',
+        de: 'Neue Titel und Meta-Beschreibungen',
+      },
       { en: 'H1 and heading structure for each page', de: 'H1 und Überschriftenstruktur für jede Seite' },
       { en: 'Content structure recommendations for each page', de: 'Empfehlungen zur Inhaltsstruktur jeder Seite' },
       { en: 'An internal linking plan', de: 'Ein Plan für die interne Verlinkung' },
@@ -309,8 +319,8 @@ export const services: Service[] = [
       {
         title: { en: 'Map', de: 'Mapping' },
         text: {
-          en: 'Each keyword gets one page. Pages that compete with each other for the same search are sorted out here.',
-          de: 'Jedes Keyword erhält eine Seite. Seiten, die sich bei derselben Suche gegenseitig Konkurrenz machen, werden hier geordnet.',
+          en: 'Each keyword gets one page. [Pages that compete with each other](/articles/crawled-not-indexed-ten-page-test/) for the same search are sorted out here.',
+          de: 'Jedes Keyword erhält eine Seite. [Seiten, die sich bei derselben Suche gegenseitig Konkurrenz machen](/articles/crawled-not-indexed-ten-page-test/), werden hier geordnet.',
         },
       },
       {
@@ -397,7 +407,10 @@ export const services: Service[] = [
       { en: 'Link insertions in existing articles (niche edits)', de: 'Link-Platzierungen in bestehenden Artikeln (Niche Edits)' },
       { en: 'Resource page links and broken link building', de: 'Links von Ressourcenseiten und Broken-Link-Building' },
       { en: 'Expert quote placements and digital PR', de: 'Expertenzitate und digitale PR' },
-      { en: 'Local citations and business profiles', de: 'Lokale Verzeichniseinträge und Unternehmensprofile' },
+      {
+        en: '[Local citations and business profiles](/work/western-pavers-amaalah/)',
+        de: '[Lokale Verzeichniseinträge und Unternehmensprofile](/work/western-pavers-amaalah/)',
+      },
       {
         en: 'A shared Google Sheet with every prospect, pitch, anchor, target page and DR',
         de: 'Eine geteilte Google-Tabelle mit jeder Zielseite, jeder Anfrage, Ankertext, Zielseite und DR',
@@ -436,8 +449,8 @@ export const services: Service[] = [
     ],
     proofTitle: { en: 'Results from past campaigns', de: 'Ergebnisse aus früheren Kampagnen' },
     proof: {
-      en: 'A QR code SaaS tool went from Domain Rating 12 to 59 in 13 months with 23+ links. An enterprise software company got 13 dofollow links, 11 of them on DR 68+ sites.',
-      de: 'Ein QR-Code-SaaS-Tool stieg mit 23+ Links in 13 Monaten von Domain Rating 12 auf 59. Ein Unternehmen aus dem Bereich Unternehmenssoftware erhielt 13 Dofollow-Links, 11 davon auf Websites mit DR 68+.',
+      en: 'A QR code SaaS tool went [from Domain Rating 12 to 59 in 13 months](/articles/dr-12-to-59-saas-link-building/) with 23+ links. An enterprise software company got 13 dofollow links, 11 of them on DR 68+ sites.',
+      de: 'Ein QR-Code-SaaS-Tool stieg mit 23+ Links [in 13 Monaten von Domain Rating 12 auf 59](/articles/dr-12-to-59-saas-link-building/). Ein Unternehmen aus dem Bereich Unternehmenssoftware erhielt 13 Dofollow-Links, 11 davon auf Websites mit DR 68+.',
     },
     cases: ['qr-code-saas', 'enterprise-software', 'wow-remote-teams'],
     review: 1,
@@ -449,8 +462,8 @@ export const services: Service[] = [
           de: 'Ich arbeite mit Agenturen, die Kundenkonten betreuen, von wenigen Links im Monat bis zu Kampagnen über mehrere Websites. Wenn Sie White-Label-Linkaufbau brauchen, arbeite ich im Hintergrund: Die Kundenbeziehung bleibt bei Ihnen, ich liefere die Links und die Dokumentation.',
         },
         {
-          en: 'Flying Cat Marketing, a B2B SaaS SEO agency, set a monthly link quota for one of its own pages. I delivered 14 live links in two months, with every target approved before outreach.',
-          de: 'Flying Cat Marketing, eine B2B-SaaS-SEO-Agentur, hat ein monatliches Link-Kontingent für eine ihrer eigenen Seiten vorgegeben. Ich habe in zwei Monaten 14 Live-Links geliefert, jede Zielseite wurde vor dem Outreach freigegeben.',
+          en: '[Flying Cat Marketing, a B2B SaaS SEO agency](/work/flying-cat-marketing/), set a monthly link quota for one of its own pages. I delivered 14 live links in two months, with every target approved before outreach.',
+          de: '[Flying Cat Marketing, eine B2B-SaaS-SEO-Agentur](/work/flying-cat-marketing/), hat ein monatliches Link-Kontingent für eine ihrer eigenen Seiten vorgegeben. Ich habe in zwei Monaten 14 Live-Links geliefert, jede Zielseite wurde vor dem Outreach freigegeben.',
         },
       ],
     },
@@ -465,7 +478,7 @@ export const services: Service[] = [
       {
         q: { en: 'Do you use PBNs or link farms?', de: 'Nutzen Sie PBNs oder Linkfarmen?' },
         a: {
-          en: 'No. Every link comes from manual outreach to a real site with real traffic. If a site would not pass my own Ahrefs check for traffic, relevance and a clean link profile, it does not get pitched.',
+          en: 'No. Every link comes from manual outreach to a real site with real traffic. If a site would not pass my own Ahrefs check for traffic, relevance and a clean link profile, it does not get pitched. Links built only to manipulate rankings are what Google calls [link spam](https://developers.google.com/search/docs/essentials/spam-policies#link-spam).',
           de: 'Nein. Jeder Link entsteht durch manuelles Outreach an eine echte Website mit echtem Traffic. Besteht eine Website meine Ahrefs-Prüfung auf Traffic, Relevanz und ein sauberes Linkprofil nicht, wird sie nicht angeschrieben.',
         },
       },
@@ -479,8 +492,8 @@ export const services: Service[] = [
       {
         q: { en: 'How long until I see results?', de: 'Wie lange dauert es, bis Ergebnisse sichtbar sind?' },
         a: {
-          en: 'It depends on your niche and where the site starts. In past campaigns, a new domain went from DR 0 to 15 in one month, an established site from DR 43 to 50 in four months, and a SaaS tool from DR 12 to 59 in 13 months.',
-          de: 'Das hängt von Ihrer Nische und dem Ausgangspunkt der Website ab. In früheren Kampagnen stieg eine neue Domain in einem Monat von DR 0 auf 15, eine etablierte Website in vier Monaten von DR 43 auf 50 und ein SaaS-Tool in 13 Monaten von DR 12 auf 59.',
+          en: 'It depends on your niche and where the site starts. In past campaigns, a new domain went from DR 0 to 15 in one month, an established site [from DR 43 to 50 in four months](/work/kiss-me-in-paris/), and a SaaS tool from DR 12 to 59 in 13 months.',
+          de: 'Das hängt von Ihrer Nische und dem Ausgangspunkt der Website ab. In früheren Kampagnen stieg eine neue Domain in einem Monat von DR 0 auf 15, eine etablierte Website [in vier Monaten von DR 43 auf 50](/work/kiss-me-in-paris/) und ein SaaS-Tool in 13 Monaten von DR 12 auf 59.',
         },
       },
     ],
@@ -542,8 +555,8 @@ export const services: Service[] = [
       {
         title: { en: 'Pitch', de: 'Anfrage' },
         text: {
-          en: 'I write to the editor in German. Most German sites name a responsible contact in their Impressum, and that is where I start.',
-          de: 'Ich schreibe die Redaktion auf Deutsch an. Die meisten deutschen Websites nennen im Impressum eine verantwortliche Person, und dort beginne ich.',
+          en: 'I write to the editor in German. Most German sites name a responsible contact in their [Impressum](https://www.gesetze-im-internet.de/ddg/__5.html), and that is where I start.',
+          de: 'Ich schreibe die Redaktion auf Deutsch an. Die meisten deutschen Websites nennen im [Impressum](https://www.gesetze-im-internet.de/ddg/__5.html) eine verantwortliche Person, und dort beginne ich.',
         },
       },
       {

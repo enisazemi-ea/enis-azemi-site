@@ -651,3 +651,10 @@ html[lang='de'] .nav { gap: 24px; }
   html[lang='de'] .nav { display: none; }
   html[lang='de'] .menu { display: block; }
 }
+
+/* Links inside running text (see src/lib/inline.ts) */
+.tl { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.tl:hover { text-decoration-thickness: 2px; }
+.lang-note { font-size: 0.8em; color: var(--muted); }
+.service-line { font-size: 17px; }
+.quick-check { margin-top: 24px; color: var(--ink-soft); font-size: 17px; }

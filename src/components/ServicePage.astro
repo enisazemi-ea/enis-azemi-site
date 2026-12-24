@@ -4,12 +4,15 @@
 import Base from '../layouts/Base.astro';
 import { person, ui, campaigns, reviews, linkSheet, type Lang } from '../data/site';
 import { services, servicePath, servicesBase, serviceByKey, type Service } from '../data/services';
+import { rich, plain } from '../lib/inline';
 
 interface Props { service: Service; lang: Lang }
 const { service: s, lang } = Astro.props;
 const t = ui[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
+// Copy from services.ts may contain [text](url) links.
+const html = (text: string) => rich(text, { base, lang });
 const home = lang === 'de' ? `${base}/de/` : `${base}/`;
 const alt = { en: servicePath(s, 'en'), de: servicePath(s, 'de') };
 const cases = s.cases.map((slug) => campaigns.find((c) => c.slug === slug)).filter((c) => c !== undefined);
@@ -44,7 +47,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q[lang], acceptedAnswer: { '@type': 'Answer', text: f.a[lang] } })),
+    mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q[lang], acceptedAnswer: { '@type': 'Answer', text: plain(f.a[lang]) } })),
   },
 ];
 ---
@@ -83,7 +86,7 @@ const jsonLd = [
 
       <h2>{s.getTitle[lang]}</h2>
       <ul class="checks one">
-        {s.get.map((g) => <li>{g[lang]}</li>)}
+        {s.get.map((g) => <li><span set:html={html(g[lang])} /></li>)}
       </ul>
 
       <h2>{s.stepsTitle[lang]}</h2>
@@ -91,13 +94,13 @@ const jsonLd = [
         {s.steps.map((st, i) => (
           <li>
             <span class="tag">{words.step} 0{i + 1}</span>
-            <div class="body"><strong>{st.title[lang]}</strong>{st.text[lang]}</div>
+            <div class="body"><strong>{st.title[lang]}</strong><Fragment set:html={html(st.text[lang])} /></div>
           </li>
         ))}
       </ol>
 
       <h2>{s.proofTitle[lang]}</h2>
-      <p class="prose">{s.proof[lang]}</p>
+      <p class="prose" set:html={html(s.proof[lang])} />
       {cases.length > 0 && (
         <ul class="case-links">
           {cases.map((c) => (
@@ -127,7 +130,7 @@ const jsonLd = [
       {s.extra && (
         <>
           <h2>{s.extra.title[lang]}</h2>
-          {s.extra.text.map((p) => <p class="prose">{p[lang]}</p>)}
+          {s.extra.text.map((p) => <p class="prose" set:html={html(p[lang])} />)}
         </>
       )}
 
@@ -136,7 +139,7 @@ const jsonLd = [
         {s.faq.map((f) => (
           <details>
             <summary>{f.q[lang]}</summary>
-            <p>{f.a[lang]}</p>
+            <p set:html={html(f.a[lang])} />
           </details>
         ))}
       </div>

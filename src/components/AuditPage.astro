@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import { person, ui, reviews, type Lang } from '../data/site';
 import { audit, services, servicePath, servicesBase, serviceByKey } from '../data/services';
+import { rich, plain } from '../lib/inline';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -12,6 +13,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
 const alt = { en: servicePath(s, 'en'), de: servicePath(s, 'de') };
 const caseHref = `${base}/work/technical-seo-home-buyer/`;
+const toolHref = `${base}/tools/website-check/`;
+// Copy from services.ts may contain [text](url) links.
+const html = (text: string) => rich(text, { base, lang });
 const review = reviews[0];
 const others = services.filter((o) => o.key !== 'audit');
 const money = (n: number) => (lang === 'de' ? `${n} $` : `$${n}`);
@@ -36,6 +40,7 @@ const c = {
       { tab: 'Technical', name: 'Technical findings', tag: 'Technical findings', title: 'What the crawl and the live pages showed', cols: ['Broken internal links', 'Titles, descriptions, H1s', 'Schema markup', '301 redirects', 'Conversion tracking', 'Indexing of city pages'] },
       { tab: 'Action plan', name: 'Action plan', tag: 'Action plan', title: 'What to fix first', steps: ['Fix broken internal links', 'Rewrite titles, descriptions and H1s', 'Add schema', 'Set up 301 redirects', 'Track calls and form leads in GA4'] },
     ],
+    quick: { text: 'Want a quick look first?', link: 'Run the free SEO check' },
     receiveTitle: 'What you receive',
     receive: [
       { title: 'Five slides, not a raw export', text: 'One short deck you can read in a few minutes and forward to your team.' },
@@ -87,6 +92,7 @@ const c = {
       { tab: 'Technik', name: 'Technische Befunde', tag: 'Technische Befunde', title: 'Was der Crawl und die Live-Seiten gezeigt haben', cols: ['Defekte interne Links', 'Titel, Beschreibungen, H1', 'Schema-Markup', '301-Weiterleitungen', 'Conversion-Tracking', 'Indexierung der Städteseiten'] },
       { tab: 'Maßnahmen', name: 'Maßnahmenplan', tag: 'Maßnahmenplan', title: 'Was zuerst zu tun ist', steps: ['Defekte interne Links beheben', 'Titel, Beschreibungen und H1 überarbeiten', 'Schema ergänzen', '301-Weiterleitungen einrichten', 'Anrufe und Formular-Leads in GA4 erfassen'] },
     ],
+    quick: { text: 'Erst ein schneller Blick? Nutzen Sie den', link: 'kostenlosen SEO-Check' },
     receiveTitle: 'Was Sie erhalten',
     receive: [
       { title: 'Fünf Folien, kein Rohdaten-Export', text: 'Ein kurzes Dokument, das Sie in wenigen Minuten lesen und an Ihr Team weitergeben können.' },
@@ -148,7 +154,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q[lang], acceptedAnswer: { '@type': 'Answer', text: f.a[lang] } })),
+    mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q[lang], acceptedAnswer: { '@type': 'Answer', text: plain(f.a[lang]) } })),
   },
 ];
 ---
@@ -237,8 +243,11 @@ const jsonLd = [
     <div class="wrap">
       <h2>{s.getTitle[lang]}</h2>
       <ul class="checks">
-        {s.get.map((g) => <li>{g[lang]}</li>)}
+        {s.get.map((g) => <li><span set:html={html(g[lang])} /></li>)}
       </ul>
+      <p class="quick-check">
+        {c.quick.text} <a class="tl" href={toolHref} hreflang={lang === 'de' ? 'en' : undefined}>{c.quick.link}</a>{lang === 'de' && <span class="lang-note"> (EN)</span>}.
+      </p>
     </div>
   </section>
 
@@ -320,7 +329,7 @@ const jsonLd = [
         {s.faq.map((f) => (
           <details>
             <summary>{f.q[lang]}</summary>
-            <p>{f.a[lang]}</p>
+            <p set:html={html(f.a[lang])} />
           </details>
         ))}
       </div>
