@@ -26,7 +26,9 @@ const placements = [...new Map(
 const jsonLd = [
   {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
+    // Two types on one item. ProfessionalService is the specific type Google recommends.
+    // Organization is declared too because Ahrefs Site Audit only counts sameAs on an item typed exactly Organization.
+    '@type': ['Organization', 'ProfessionalService'],
     name: `${person.name}: ${t.kicker}`,
     description: t.seoDesc,
     url: abs(lang === 'de' ? '/de/' : '/'),
