@@ -1,0 +1,163 @@
+---
+// About page, in English or German. The copy lives in src/data/about.ts.
+import Base from '../layouts/Base.astro';
+import { person, ui, campaigns, type Lang } from '../data/site';
+import { about, aboutPath } from '../data/about';
+import { articlesByDate } from '../data/articles';
+import { services, servicePath, serviceByKey } from '../data/services';
+import { personId, personNode } from '../lib/schema';
+import { pageUpdated } from '../data/updated';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const a = about[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
+const home = lang === 'de' ? `${base}/de/` : `${base}/`;
+// Case studies and articles exist in English only.
+const enOnly = lang === 'de' ? 'en' : undefined;
+const auditHref = `${base}${servicePath(serviceByKey('audit'), lang)}`;
+const projects = ['qr-code-saas', 'technical-seo-home-buyer', 'kiss-me-in-paris']
+  .map((slug) => campaigns.find((c) => c.slug === slug))
+  .filter((c) => c !== undefined);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: abs(aboutPath[lang]),
+    inLanguage: lang,
+    dateCreated: '2026-12-24',
+    dateModified: pageUpdated[aboutPath[lang]],
+    mainEntity: {
+      ...personNode(abs),
+      '@id': personId(abs),
+      jobTitle: a.jobTitle,
+      description: a.seoDesc,
+      image: abs('/enis-azemi.jpg'),
+      email: person.email,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: person.address.locality,
+        addressRegion: person.address.region,
+        addressCountry: person.address.country,
+      },
+      knowsLanguage: ['en', 'de', 'sq'],
+      knowsAbout: services.map((s) => s.name[lang]),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: person.name, item: abs(lang === 'de' ? '/de/' : '/') },
+      { '@type': 'ListItem', position: 2, name: t.aboutLabel, item: abs(aboutPath[lang]) },
+    ],
+  },
+];
+---
+<Base lang={lang} title={a.seoTitle} description={a.seoDesc} alt={aboutPath} jsonLd={jsonLd} ogType="profile">
+  <section class="audit-hero about-hero">
+    <div class="wrap audit-grid">
+      <div>
+        <h1><span class="kicker">{a.kicker}<span class="sr-only">: </span></span>{a.h1}</h1>
+        <p class="lead">{a.lead}</p>
+        <div class="btn-row start">
+          <a class="btn btn-primary" href={`${home}#contact`}>{t.cta}</a>
+          {person.bookingUrl && <a class="btn" href={person.bookingUrl} rel="noopener">{t.book}</a>}
+        </div>
+      </div>
+      <img class="about-photo" src={`${base}/enis-azemi.jpg`} alt={a.photoAlt} width="960" height="960" decoding="async" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{a.factsTitle}</h2>
+      <dl class="facts">
+        {a.facts.map((f) => (
+          <div>
+            <dt>{f.label}</dt>
+            <dd>
+              {f.text}
+              {f.links === 'services' && services.map((s, i) => (
+                <>{i > 0 && ', '}<a class="tl" href={`${base}${servicePath(s, lang)}`}>{s.name[lang]}</a></>
+              ))}
+              {f.links === 'contact' && (
+                <>
+                  <a class="tl" href={`mailto:${person.email}`}>{person.email}</a>, <a class="tl" href={person.linkedin} rel="me noopener">LinkedIn</a>, <a class="tl" href={person.upwork} rel="me noopener">Upwork</a>
+                </>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow-left">
+      <h2>{a.storyTitle}</h2>
+      {a.story.map((p) => <p class="prose">{p}</p>)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row">
+        <h2>{a.projectsTitle}</h2>
+        <a class="more" href={`${home}#results`}>{t.allProjects} →</a>
+      </div>
+      <div class="grid grid-3">
+        {projects.map((c) => (
+          <a class="campaign link-card" href={`${base}/work/${c.slug}/`} hreflang={enOnly}>
+            <p class="tag">{c.tag[lang]}</p>
+            <h3>{c.name}</h3>
+            <p>{c.summary[lang]}</p>
+            <div class="stats">
+              {c.stats.map((s) => (<div><strong>{s.value}</strong><span>{s.label[lang]}</span></div>))}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{a.workTitle}</h2>
+      <ul class="checks">
+        {t.promises.map((p) => (<li>{p}</li>))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap about-two">
+      <div>
+        <h2 class="h2-small">{a.articlesTitle}</h2>
+        <ul class="sources">
+          {articlesByDate.map((art) => <li><a class="more" href={`${base}/articles/${art.slug}/`} hreflang={enOnly} lang="en">{art.title} →</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="h2-small">{a.nameTitle}</h2>
+        <p class="prose">
+          {a.name[0]}<a class="tl" href={person.linkedin} rel="me noopener">LinkedIn</a>{a.name[1]}<a class="tl" href={person.upwork} rel="me noopener">Upwork</a>{a.name[2]}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap promise case-cta">
+      <h2>{t.contactTitle}</h2>
+      <p>{t.contactText}</p>
+      <div class="btn-row start">
+        <a class="btn btn-primary" href={`${home}#contact`}>{t.cta}</a>
+        <a class="btn" href={auditHref}>{t.heroAudit}</a>
+      </div>
+    </div>
+  </section>
+</Base>

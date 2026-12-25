@@ -16,6 +16,8 @@ export interface Article {
   title: string;
   description: string;
   date: string; // YYYY-MM-DD
+  // Set this when the text changes after publishing, as YYYY-MM-DD.
+  updated?: string;
   tag: string;
   minutes: number;
   intro: string[];

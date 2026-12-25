@@ -5,6 +5,8 @@ import { campaigns, person, ui } from '../../data/site';
 import { articles, formatDate } from '../../data/articles';
 import { serviceByKey, servicePath } from '../../data/services';
 import { rich } from '../../lib/inline';
+import { aboutPath } from '../../data/about';
+import { personNode } from '../../lib/schema';
 
 export function getStaticPaths() {
   return articles.map((a) => ({ params: { slug: a.slug }, props: { a } }));
@@ -26,13 +28,13 @@ const jsonLd = [
     headline: a.title,
     description: a.description,
     datePublished: a.date,
-    dateModified: a.date,
+    dateModified: a.updated ?? a.date,
     inLanguage: 'en',
     url: abs(`/articles/${a.slug}/`),
     mainEntityOfPage: abs(`/articles/${a.slug}/`),
     image: abs('/share-card-2.png'),
-    author: { '@type': 'Person', name: person.name, url: abs('/'), sameAs: [person.linkedin, person.upwork] },
-    publisher: { '@type': 'Person', name: person.name, url: abs('/') },
+    author: personNode(abs),
+    publisher: personNode(abs),
   },
   {
     '@context': 'https://schema.org',
@@ -53,7 +55,7 @@ const jsonLd = [
       <h1>{a.title}</h1>
       <p class="byline">
         <img src={`${base}/enis-azemi-avatar.jpg`} alt="" width="36" height="36" decoding="async" />
-        <span>{person.name} · <time datetime={a.date}>{formatDate(a.date)}</time> · {a.minutes} min read</span>
+        <span><a class="tl" href={`${base}${aboutPath.en}`} rel="author">{person.name}</a> · <time datetime={a.date}>{formatDate(a.date)}</time>{a.updated && <> · Updated <time datetime={a.updated}>{formatDate(a.updated)}</time></>} · {a.minutes} min read</span>
       </p>
 
       {a.intro.map((p) => <p class="prose" set:html={rich(p, { base })} />)}

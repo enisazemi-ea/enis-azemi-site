@@ -63,6 +63,11 @@ export const taskSheet: { score: string; rows: { task: L; status: L }[] } = {
 export interface Campaign {
   slug: string;
   name: string;
+  // Browser title, small line above the heading and first sentence of the case study page.
+  // Search engines and AI tools often read only these, so each one says what was done, for whom and with what result.
+  title: string;
+  kicker: string;
+  lead: string;
   tag: L;
   summary: L;
   stats: { value: string; label: L }[];
@@ -91,8 +96,11 @@ export const campaigns: Campaign[] = [
   {
     slug: 'qr-code-saas',
     name: 'QR code SaaS tool',
+    title: 'QR code SaaS case study: DR 12 to 59 with 23+ links',
+    kicker: 'SaaS link building case study',
+    lead: 'A link building campaign for a QR code generator SaaS. With 23+ links placed in articles on SaaS, marketing and e-commerce blogs, its Domain Rating grew from 12 to 59 in 13 months.',
     published: '2026-12-16',
-    updated: '2026-12-23',
+    updated: '2026-12-24',
     dr: { before: 12, after: 59 },
     series: {
       start: '2024-09',
@@ -135,8 +143,11 @@ export const campaigns: Campaign[] = [
   {
     slug: 'technical-seo-home-buyer',
     name: 'Cash home buyer site',
+    title: 'Technical SEO case study: Health Score 86 to 100',
+    kicker: 'Technical SEO case study',
+    lead: 'A 30-day technical and on-page SEO project for a cash home buyer in Houston. The Ahrefs Health Score went from 86 to 100, and pages with errors went from 63 to 1.',
     published: '2026-12-22',
-    updated: '2026-12-23',
+    updated: '2026-12-24',
     services: ['technical', 'onpage'],
     health: { before: 86, after: 100 },
     tag: { en: 'Technical SEO · Local services, Houston', de: 'Technisches SEO · Lokale Dienstleistung, Houston' },
@@ -170,8 +181,11 @@ export const campaigns: Campaign[] = [
   {
     slug: 'kiss-me-in-paris',
     name: 'Kiss Me in Paris',
+    title: 'Kiss Me in Paris case study: DR 43 to 50, 20 links',
+    kicker: 'Link building case study',
+    lead: 'A link building campaign for a proposal and wedding planner in Paris. With 20 links from wedding, lifestyle and travel sites, its Domain Rating grew from 43 to 50 in four months.',
     published: '2026-12-16',
-    updated: '2026-12-23',
+    updated: '2026-12-24',
     dr: { before: 43, after: 50 },
     // kissinparis.com, monthly, from Ahrefs.
     series: {
@@ -213,8 +227,11 @@ export const campaigns: Campaign[] = [
   {
     slug: 'enterprise-software',
     name: 'Enterprise software company',
+    title: 'Enterprise software case study: 13 dofollow links',
+    kicker: 'B2B link building case study',
+    lead: 'A link building campaign for an enterprise software company: 13 live dofollow links from B2B tech publications to its finance and manufacturing pages, 11 of them on DR 68+ sites.',
     published: '2026-12-16',
-    updated: '2026-12-23',
+    updated: '2026-12-24',
     tag: { en: 'Enterprise software · Guest posts', de: 'Unternehmenssoftware · Gastbeiträge' },
     summary: {
       en: 'Dofollow links to finance and manufacturing pages.',
@@ -247,8 +264,11 @@ export const campaigns: Campaign[] = [
   {
     slug: 'wow-remote-teams',
     name: 'WOW Remote Teams',
+    title: 'WOW Remote Teams case study: 11 links up to DR 76',
+    kicker: 'Link building case study',
+    lead: 'A link building campaign for a US nearshore staffing agency: 11 live links since July 2026 on HR, recruitment and business publications, up to DR 76.',
     published: '2026-12-16',
-    updated: '2026-12-23',
+    updated: '2026-12-24',
     seoDesc:
       '11 live links since July 2026 for WOW Remote Teams, a US nearshore staffing agency: editorial placements on HR and recruitment sites up to DR 76.',
     tag: { en: 'Staffing · Editorial links', de: 'Personalvermittlung · Redaktionelle Links' },
@@ -283,8 +303,11 @@ export const campaigns: Campaign[] = [
   {
     slug: 'flying-cat-marketing',
     name: 'Flying Cat Marketing',
+    title: 'Flying Cat Marketing case study: 14 links in 2 months',
+    kicker: 'B2B SaaS link building case study',
+    lead: 'A link building campaign for a B2B SaaS SEO agency: 14 live links in two months from SaaS, marketing and SEO sites, with every target approved by the client before outreach.',
     published: '2026-12-16',
-    updated: '2026-12-23',
+    updated: '2026-12-24',
     seoDesc:
       '14 live links in two months for Flying Cat Marketing, a B2B SaaS SEO agency: a monthly link quota, with every target approved before outreach.',
     tag: { en: 'B2B SaaS SEO agency', de: 'B2B-SaaS-SEO-Agentur' },
@@ -318,8 +341,11 @@ export const campaigns: Campaign[] = [
   {
     slug: 'western-pavers-amaalah',
     name: 'Western Pavers and Amaalah',
+    title: 'Western Pavers and Amaalah case study: 73 listings',
+    kicker: 'Local SEO case study',
+    lead: 'Local citations and brand profiles for two companies: 25 live listings for Western Pavers, a contractor in San Marcos, California, and 48 for Amaalah, a jobs platform for expats in Jeddah.',
     published: '2026-12-16',
-    updated: '2026-12-23',
+    updated: '2026-12-24',
     tag: { en: 'Local SEO · Citations', de: 'Lokale SEO · Verzeichniseinträge' },
     summary: {
       en: 'Consistent citations and profiles for two brands.',
@@ -463,7 +489,7 @@ export const ui = {
     servicesIndexTitle: 'SEO Services for SaaS and B2B Companies | Enis Azemi',
     servicesIndexDesc: 'SEO services from one freelance consultant: a fixed-price audit, technical SEO, on-page SEO, link building and German link building.',
     servicesIndexH1: 'SEO services from one specialist.',
-    servicesIndexLead: 'Book one part or the full package. Most projects start with the audit, so the work goes where it will move rankings most.',
+    servicesIndexLead: 'SEO audits, technical SEO, on-page SEO and link building for SaaS and B2B companies, all done by one consultant. Book one part or the full package. Most projects start with the audit.',
     serviceMore: 'See the details →',
     allServices: '← All services',
     otherServices: 'Other services',
@@ -629,7 +655,7 @@ export const ui = {
     servicesIndexTitle: 'SEO-Leistungen für SaaS- und B2B-Unternehmen | Enis Azemi',
     servicesIndexDesc: 'SEO-Leistungen vom Freelancer: Audit zum Festpreis, technisches SEO, On-Page-SEO, Linkaufbau und Linkaufbau im DACH-Raum.',
     servicesIndexH1: 'SEO-Leistungen aus einer Hand.',
-    servicesIndexLead: 'Buchen Sie einzelne Teile oder das Gesamtpaket. Die meisten Projekte beginnen mit dem Audit, damit die Arbeit dort ansetzt, wo sie die Rankings am stärksten bewegt.',
+    servicesIndexLead: 'SEO-Audits, technisches SEO, On-Page-SEO und Linkaufbau für SaaS- und B2B-Unternehmen, alles von einer Person. Buchen Sie einzelne Teile oder das Gesamtpaket. Die meisten Projekte beginnen mit dem Audit.',
     serviceMore: 'Details ansehen →',
     allServices: '← Alle Leistungen',
     otherServices: 'Weitere Leistungen',

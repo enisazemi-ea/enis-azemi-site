@@ -4,6 +4,8 @@ import Base from '../layouts/Base.astro';
 import { person, ui, reviews, type Lang } from '../data/site';
 import { audit, services, servicePath, servicesBase, serviceByKey } from '../data/services';
 import { rich, plain } from '../lib/inline';
+import { personNode } from '../lib/schema';
+import { about, aboutPath } from '../data/about';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -26,6 +28,7 @@ const c = {
     urlLabel: 'Your website',
     placeholder: 'yourwebsite.com',
     button: 'Audit my site',
+    fixed: 'Fixed price',
     publicWord: 'public',
     privateWord: 'private',
     delivery: `${audit.hours}-hour delivery`,
@@ -49,7 +52,7 @@ const c = {
     ],
     backlinkRows: [['Referring domains', '1,863'], ['Domain Rating', '0'], ['Quality', 'Mostly spam'], ['Manual action', 'None'], ['Disavow', 'Not advised']],
     receiveNote: 'Example content from the cash home buyer project.',
-    optionsTitle: 'Public or private.',
+    optionsTitle: 'SEO audit pricing: public or private.',
     optionsText: 'Both options include the same five slides and the action plan. One website per audit. You pay once.',
     public: { name: 'Public', text: 'I may publish your audit on this website as an example, with a link to your website.', cta: 'Order the public audit' },
     private: { name: 'Private', text: 'Your audit stays between us. It is not published or shared.', cta: 'Order the private audit' },
@@ -78,6 +81,7 @@ const c = {
     urlLabel: 'Ihre Website',
     placeholder: 'ihre-website.de',
     button: 'Website prüfen lassen',
+    fixed: 'Festpreis',
     publicWord: 'öffentlich',
     privateWord: 'privat',
     delivery: `Lieferung in ${audit.hours} Stunden`,
@@ -101,7 +105,7 @@ const c = {
     ],
     backlinkRows: [['Verweisende Domains', '1.863'], ['Domain Rating', '0'], ['Qualität', 'Überwiegend Spam'], ['Manuelle Maßnahme', 'Keine'], ['Disavow', 'Nicht empfohlen']],
     receiveNote: 'Beispielinhalte aus dem Projekt für einen Immobilienankäufer.',
-    optionsTitle: 'Öffentlich oder privat.',
+    optionsTitle: 'Preise für das SEO-Audit: öffentlich oder privat.',
     optionsText: 'Beide Varianten enthalten dieselben fünf Folien und den Maßnahmenplan. Eine Website pro Audit. Sie zahlen einmal.',
     public: { name: 'Öffentlich', text: 'Ich darf Ihr Audit als Beispiel auf dieser Website veröffentlichen, mit einem Link zu Ihrer Website.', cta: 'Öffentliches Audit bestellen' },
     private: { name: 'Privat', text: 'Ihr Audit bleibt zwischen uns. Es wird nicht veröffentlicht oder weitergegeben.', cta: 'Privates Audit bestellen' },
@@ -136,7 +140,7 @@ const jsonLd = [
     description: s.seoDesc[lang],
     url: abs(alt[lang]),
     areaServed: 'Worldwide',
-    provider: { '@type': 'Person', name: person.name, url: abs('/'), sameAs: [person.linkedin, person.upwork] },
+    provider: personNode(abs),
     offers: [
       { '@type': 'Offer', name: c.public.name, price: String(audit.publicPrice), priceCurrency: 'USD', url: abs(alt[lang]) },
       { '@type': 'Offer', name: c.private.name, price: String(audit.privatePrice), priceCurrency: 'USD', url: abs(alt[lang]) },
@@ -167,15 +171,16 @@ const jsonLd = [
           {c.trust}
         </p>
         <h1><span class="kicker">{s.kicker[lang]}<span class="sr-only">: </span></span>{s.h1[lang]}</h1>
+        {/* The price comes first: search engines and AI tools often read only the first lines after the heading. */}
+        <p class="price-line">
+          {c.fixed}: <b>{money(audit.publicPrice)}</b> {c.publicWord} · <b>{money(audit.privatePrice)}</b> {c.privateWord} · {c.delivery}
+        </p>
         <p class="lead">{s.lead[lang]}</p>
         <form class="url-form js-url" novalidate>
           <label class="sr-only" for="audit-url-top">{c.urlLabel}</label>
           <input id="audit-url-top" name="url" type="text" inputmode="url" autocomplete="url" placeholder={c.placeholder} />
           <button class="btn btn-primary" type="submit">{c.button}</button>
         </form>
-        <p class="price-line">
-          <b>{money(audit.publicPrice)}</b> {c.publicWord} · <b>{money(audit.privatePrice)}</b> {c.privateWord} · {c.delivery}
-        </p>
       </div>
 
       <div class="card deck">
@@ -276,6 +281,7 @@ const jsonLd = [
       <div>
         <h2>{c.meTitle}</h2>
         {c.meText.map((p) => <p>{p}</p>)}
+        <p><a class="more" href={`${base}${aboutPath[lang]}`}>{about[lang].more} →</a></p>
         <figure class="review quote">
           <span class="score" aria-label="5.0 / 5">★★★★★ <span>5.0</span></span>
           <blockquote lang="en">{review.quote}</blockquote>

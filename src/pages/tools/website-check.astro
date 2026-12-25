@@ -2,20 +2,38 @@
 import Base from '../../layouts/Base.astro';
 import { person, ui } from '../../data/site';
 import { audit } from '../../data/services';
+import { personNode } from '../../lib/schema';
 
 const t = ui.en;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const enabled = Boolean(import.meta.env.PUBLIC_TOOL);
+const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
+const description = 'Check the on-page and technical SEO basics of any page in seconds: title, meta description, headings, indexing, sitemap, HTTPS and Domain Rating by Ahrefs.';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Free website SEO check',
+    url: abs('/tools/website-check/'),
+    description,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    author: personNode(abs),
+  },
+];
 ---
 <Base
   title="Free Website SEO Check | Enis Azemi"
-  description="Check the on-page and technical SEO basics of any page in seconds: title, meta description, headings, indexing, sitemap, HTTPS and Domain Rating by Ahrefs."
+  description={description}
+  jsonLd={enabled ? jsonLd : []}
   noindex={!enabled}
 >
   <section class="hero tool-hero">
-    <p class="eyebrow">Free tool</p>
-    <h1>Check your website's <span class="accent">SEO basics.</span></h1>
-    <p class="lead">Enter a page address to see how it does on the on-page and technical basics. Free, with no sign-up.</p>
+    <h1><span class="kicker">Free website SEO check<span class="sr-only">: </span></span>Check your website's <span class="accent">SEO&nbsp;basics.</span></h1>
+    <p class="lead">A free SEO check for any page: title, headings, indexing, sitemap, HTTPS and Domain Rating by Ahrefs. Enter an address and see the result, with no sign-up.</p>
 
     {enabled ? (
       <form class="tool-form" id="check-form" novalidate>

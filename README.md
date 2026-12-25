@@ -7,6 +7,8 @@ Website for Enis Azemi, freelance SEO consultant: technical SEO, on-page SEO and
 | What | File |
 | --- | --- |
 | Homepage copy, numbers, reviews, case studies | `src/data/site.ts` |
+| About page | `src/data/about.ts` |
+| The day each page last changed (for the sitemap) | `src/data/updated.ts` |
 | Service pages and the audit price | `src/data/services.ts` |
 | Articles | `src/data/articles.ts` |
 | Privacy page and legal notice (Impressum) | `src/data/legal.ts` |
@@ -25,6 +27,12 @@ Add an object to `articles` in `src/data/articles.ts`. The newest date shows fir
 ### Change a case study
 
 Edit the entry in `campaigns` in `src/data/site.ts`. Set `updated` to the day of the change (`YYYY-MM-DD`): search engines read it from the page markup. `published` stays as it is. `seoDesc` is optional and overrides the meta description.
+
+`title`, `kicker` and `lead` are the browser title, the small line above the heading and the first sentence. AI tools and search engines often read only these, so each one says what was done, for whom and with what result.
+
+### Tell search engines that a page changed
+
+Set the date of the page in `src/data/updated.ts` (articles use `updated` in `articles.ts`, case studies use `updated` in `site.ts`). After each push, the workflow `.github/workflows/indexnow.yml` waits for Vercel and sends the pages dated today or yesterday to Bing and the other IndexNow search engines. Google does not use IndexNow; it reads the same dates from the sitemap. The key file `public/2a0f0fc317824e08a96f1ab87718c2a9.txt` is public by design.
 
 ### Add a link inside text
 

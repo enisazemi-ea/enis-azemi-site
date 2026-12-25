@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import { person, ui, campaigns, reviews, linkSheet, type Lang } from '../data/site';
 import { services, servicePath, servicesBase, serviceByKey, type Service } from '../data/services';
 import { rich, plain } from '../lib/inline';
+import { personNode } from '../lib/schema';
 
 interface Props { service: Service; lang: Lang }
 const { service: s, lang } = Astro.props;
@@ -33,7 +34,7 @@ const jsonLd = [
     description: s.seoDesc[lang],
     url: abs(alt[lang]),
     areaServed: s.key === 'german' ? ['DE', 'AT', 'CH'] : 'Worldwide',
-    provider: { '@type': 'Person', name: person.name, url: abs('/'), sameAs: [person.linkedin, person.upwork] },
+    provider: personNode(abs),
   },
   {
     '@context': 'https://schema.org',

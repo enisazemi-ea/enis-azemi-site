@@ -54,8 +54,8 @@ export const services: Service[] = [
       de: `Fünf Folien dazu, wo Ihre Website steht und was zuerst zu tun ist. Festpreis ab ${audit.publicPrice} $, Lieferung in ${audit.hours} Stunden.`,
     },
     seoTitle: {
-      en: `SEO Audit Service: Fixed Price, ${audit.hours}-Hour Delivery | Enis Azemi`,
-      de: `SEO-Audit zum Festpreis, geliefert in ${audit.hours} Stunden | Enis Azemi`,
+      en: `SEO Audit Service: Fixed Price from $${audit.publicPrice}, ${audit.hours} Hours | Enis Azemi`,
+      de: `SEO-Audit zum Festpreis: ab ${audit.publicPrice} $, in ${audit.hours} Stunden | Enis Azemi`,
     },
     seoDesc: {
       en: `A fixed-price SEO audit from $${audit.publicPrice}: five slides built from Ahrefs data and live page checks, with backlinks, technical findings and an action plan.`,
@@ -87,6 +87,13 @@ export const services: Service[] = [
     cases: ['technical-seo-home-buyer'],
     review: 0,
     faq: [
+      {
+        q: { en: 'How much does an SEO audit cost?', de: 'Was kostet ein SEO-Audit?' },
+        a: {
+          en: `$${audit.publicPrice} for a public audit and $${audit.privatePrice} for a private one. You pay once, for one website. Both include the same five slides and the action plan. There is no subscription, and no obligation to hire me for the fixes.`,
+          de: `${audit.publicPrice} $ für die öffentliche und ${audit.privatePrice} $ für die private Variante. Sie zahlen einmal, für eine Website. Beide enthalten dieselben fünf Folien und den Maßnahmenplan. Es gibt kein Abo und keine Verpflichtung, mich mit den Korrekturen zu beauftragen.`,
+        },
+      },
       {
         q: { en: 'When do I get the audit?', de: 'Wann erhalte ich das Audit?' },
         a: {

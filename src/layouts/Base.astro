@@ -6,6 +6,7 @@ import '../styles/global.css';
 import { person, ui, campaigns, type Lang } from '../data/site';
 import { services, servicePath, servicesBase, serviceByKey } from '../data/services';
 import { legalPaths } from '../data/legal';
+import { aboutPath } from '../data/about';
 
 interface Props {
   lang?: Lang;
@@ -101,6 +102,7 @@ const year = new Date().getFullYear();
           </summary>
           <nav aria-label={t.menu}>
             {links.map((l) => <a href={l.href} hreflang={l.hreflang}>{l.label}</a>)}
+            <a href={`${base}${aboutPath[lang]}`}>{t.aboutLabel}</a>
             <a href={`${home}#faq`}>FAQ</a>
             <a href={other.href} hreflang={otherLang}>{other.name}</a>
           </nav>
@@ -135,6 +137,7 @@ const year = new Date().getFullYear();
         </nav>
         <nav aria-label={t.footerCols.contact}>
           <p class="footer-h">{t.footerCols.contact}</p>
+          <a href={`${base}${aboutPath[lang]}`}>{t.aboutLabel}</a>
           <a href={`${home}#contact`}>{t.cta}</a>
           {person.bookingUrl && <a href={person.bookingUrl} rel="noopener">{t.book}</a>}
           <a href={person.upwork} rel="noopener">Upwork</a>

@@ -658,3 +658,24 @@ html[lang='de'] .nav { gap: 24px; }
 .lang-note { font-size: 0.8em; color: var(--muted); }
 .service-line { font-size: 17px; }
 .quick-check { margin-top: 24px; color: var(--ink-soft); font-size: 17px; }
+
+/* ---------- About page, case study first lines ---------- */
+.facts { margin: 0; }
+.facts > div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 32px; padding: 16px 0; border-top: 1px solid #e6ebf0; }
+.facts > div:last-child { border-bottom: 1px solid #e6ebf0; }
+.facts dt { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+.facts dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.narrow-left h2 { max-width: 20ch; }
+.narrow-left .prose + .prose { margin-top: 16px; }
+.about-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px 64px; }
+.h2-small { font-size: 26px; margin-bottom: 16px; }
+.about-copy .btn-row { margin-top: 12px; }
+.about-copy .btn-row .btn { margin-top: 0; }
+.case-lead { margin-bottom: 36px; }
+.case .case-lead { color: var(--ink); font-size: 21px; max-width: 56ch; }
+.audit-hero .price-line { margin-top: 20px; font-size: 17px; color: var(--ink-soft); }
+.audit-hero .price-line + .lead { margin-top: 14px; }
+@media (max-width: 720px) {
+  .facts > div { grid-template-columns: 1fr; }
+  .case .case-lead { font-size: 19px; }
+}

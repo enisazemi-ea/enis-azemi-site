@@ -7,6 +7,8 @@ import { person, ui, chart, taskSheet, campaigns, reviews, tools, type Lang } fr
 import { services, servicePath, serviceByKey } from '../data/services';
 import { articlesByDate } from '../data/articles';
 import { rich, plain } from '../lib/inline';
+import { personNode } from '../lib/schema';
+import { about, aboutPath } from '../data/about';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -44,7 +46,7 @@ const jsonLd = [
     logo: abs('/enis-azemi-logo.png'),
     // Profiles that represent the business. Only list profiles Enis controls.
     sameAs: [person.linkedin, person.upwork],
-    founder: { '@type': 'Person', name: person.name, sameAs: [person.linkedin, person.upwork] },
+    founder: personNode(abs),
     areaServed: 'Worldwide',
     knowsLanguage: ['en', 'de', 'sq'],
     hasOfferCatalog: {
@@ -69,7 +71,7 @@ const jsonLd = [
 ---
 <Base lang={lang} title={t.seoTitle} description={t.seoDesc} alt={{ en: '/', de: '/de/' }} jsonLd={jsonLd}>
   <section class="hero">
-    <img class="hero-avatar" src={`${base}/enis-azemi-avatar.jpg`} alt={person.name} width="84" height="84" decoding="async" />
+    <img class="hero-avatar" src={`${base}/enis-azemi-avatar.jpg`} alt={about[lang].avatarAlt} width="84" height="84" decoding="async" />
     <h1>
       <span class="kicker">{t.kicker}<span class="sr-only">: </span></span>
       {t.h1[0]} <span class="accent">{t.h1[1]}</span> {t.h1[2]}
@@ -185,7 +187,10 @@ const jsonLd = [
         <p class="eyebrow">{t.aboutLabel}</p>
         <h2>{t.aboutTitle}</h2>
         {t.aboutText.map((p) => <p>{p}</p>)}
-        <a class="btn btn-primary" href="#contact">{t.cta}</a>
+        <div class="btn-row start">
+          <a class="btn btn-primary" href="#contact">{t.cta}</a>
+          <a class="btn" href={`${base}${aboutPath[lang]}`}>{about[lang].more}</a>
+        </div>
       </div>
     </div>
   </section>

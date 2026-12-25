@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { person, ui } from '../../data/site';
 import { articlesByDate, formatDate } from '../../data/articles';
+import { personNode } from '../../lib/schema';
 
 const t = ui.en;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -14,15 +15,15 @@ const jsonLd = [
     '@type': 'Blog',
     name: title,
     url: abs('/articles/'),
-    author: { '@type': 'Person', name: person.name, url: abs('/') },
+    author: personNode(abs),
     blogPost: articlesByDate.map((a) => ({ '@type': 'BlogPosting', headline: a.title, url: abs(`/articles/${a.slug}/`), datePublished: a.date })),
   },
 ];
 ---
 <Base title={title} description={description} jsonLd={jsonLd}>
   <section class="hero page-hero">
-    <h1><span class="kicker">{t.articlesLabel}<span class="sr-only">: </span></span>{t.articlesTitle}</h1>
-    <p class="lead">Each article comes from a real project. The numbers are the same ones you find in the case studies.</p>
+    <h1><span class="kicker">SEO articles<span class="sr-only">: </span></span>{t.articlesTitle}</h1>
+    <p class="lead">SEO articles by Enis Azemi on indexing, backlink audits and link building. Each one comes from a real client project, with the same numbers as the case study.</p>
   </section>
 
   <section class="section">
