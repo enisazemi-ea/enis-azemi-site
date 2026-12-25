@@ -15,6 +15,8 @@ export interface Article {
   slug: string;
   title: string;
   description: string;
+  // First sentence under the headline: the answer, not a teaser. Search engines and AI tools often read only this.
+  lead: string;
   date: string; // YYYY-MM-DD
   // Set this when the text changes after publishing, as YYYY-MM-DD.
   updated?: string;
@@ -37,7 +39,9 @@ export const articles: Article[] = [
     title: 'Why I Did Not Disavow 1,863 Spam Domains',
     description:
       'A site had 1,863 referring domains, almost all spam. The one check that decided against a disavow, what Google says about the tool, and when I would use it.',
+    lead: 'Should you disavow spam backlinks? Usually not. Google says most sites do not need the tool, and this site had no manual action in Search Console, so I left 1,863 mostly spam domains alone.',
     date: '2026-12-23',
+    updated: '2026-12-24',
     tag: 'Backlink audit',
     minutes: 3,
     intro: [
@@ -101,7 +105,9 @@ export const articles: Article[] = [
     title: 'Nine of Ten Pages Crawled, None Indexed: What the Test Told Me',
     description:
       'A site with 200+ city pages had most of them missing from Google. A ten-page test in Search Console showed whether the cause was crawling or the pages.',
+    lead: '"Crawled - currently not indexed" means that Google read the page and decided against it. Here, Google crawled nine of ten test pages in a day and indexed none. The cause was near-duplicate pages, not crawling.',
     date: '2026-12-23',
+    updated: '2026-12-24',
     tag: 'Indexing',
     minutes: 4,
     intro: [
@@ -164,7 +170,9 @@ export const articles: Article[] = [
     title: 'DR 12 to 59 in 13 Months: A SaaS Link Campaign, Month by Month',
     description:
       'The monthly Domain Rating of a QR code SaaS tool over 13 months, the three rules behind every link, and what a rising DR does and does not prove.',
+    lead: 'Two checked links a month were enough to move a SaaS tool from Domain Rating 12 to 59 in 13 months. Every linking site had to show real traffic, relevance and a clean link profile first.',
     date: '2026-12-23',
+    updated: '2026-12-24',
     tag: 'Link building',
     minutes: 3,
     intro: [

@@ -53,6 +53,7 @@ const jsonLd = [
       <a class="more" href={`${base}/articles/`}>← All articles</a>
       <p class="eyebrow" style="margin-top: 32px">{a.tag}</p>
       <h1>{a.title}</h1>
+      <p class="prose case-lead">{a.lead}</p>
       <p class="byline">
         <img src={`${base}/enis-azemi-avatar.jpg`} alt="" width="36" height="36" decoding="async" />
         <span><a class="tl" href={`${base}${aboutPath.en}`} rel="author">{person.name}</a> · <time datetime={a.date}>{formatDate(a.date)}</time>{a.updated && <> · Updated <time datetime={a.updated}>{formatDate(a.updated)}</time></>} · {a.minutes} min read</span>

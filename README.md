@@ -22,7 +22,7 @@ Edit `audit` at the top of `src/data/services.ts` (`publicPrice`, `privatePrice`
 
 ### Add an article
 
-Add an object to `articles` in `src/data/articles.ts`. The newest date shows first on `/articles/` and on the homepage.
+Add an object to `articles` in `src/data/articles.ts`. The newest date shows first on `/articles/` and on the homepage. `lead` is the first sentence under the headline: give the answer there, not a teaser. When the text changes later, set `updated`.
 
 ### Change a case study
 
