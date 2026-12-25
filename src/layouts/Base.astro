@@ -62,6 +62,9 @@ const year = new Date().getFullYear();
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
+    {person.trustpilotVerification && Astro.url.pathname === `${base}/` && (
+      <meta name="trustpilot-one-time-domain-verification-id" content={person.trustpilotVerification} />
+    )}
     {alt?.en && alt?.de && (
       <>
         <link rel="alternate" hreflang="en" href={abs(alt.en)} />

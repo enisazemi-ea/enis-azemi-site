@@ -46,7 +46,7 @@ const jsonLd = [
     // The site icon as a 512 pixel PNG. Google asks for a logo of at least 112 by 112 pixels.
     logo: abs('/enis-azemi-logo.png'),
     // Profiles that represent the business. Only list profiles Enis controls.
-    sameAs: [person.linkedin, person.upwork],
+    sameAs: [person.linkedin, person.upwork, ...person.profiles],
     founder: personNode(abs),
     areaServed: 'Worldwide',
     knowsLanguage: ['en', 'de', 'sq'],

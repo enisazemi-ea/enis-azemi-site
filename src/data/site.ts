@@ -15,6 +15,15 @@ export const person = {
   address: { locality: 'New York', region: 'NY', country: 'US' },
   upwork: 'https://www.upwork.com/freelancers/~01da220b9fb2a543fb',
   linkedin: 'https://www.linkedin.com/in/enis-azemi/',
+  // Public profiles that link back to this site. Search engines read them from the page markup (sameAs).
+  profiles: [
+    'https://github.com/enisazemi-ea',
+    'https://www.producthunt.com/@enisazemi',
+    'https://dev.to/enis_azemi',
+    'https://medium.com/@azemiieniis',
+  ],
+  // One-time code that proves to Trustpilot that this is your site. Can go once the profile is verified.
+  trustpilotVerification: '83150414-a1f4-4374-ae14-e9f21b95f3dd',
   // Paste a scheduling link here (Calendly, Cal.com, Google Calendar) to show a "Book a call" button.
   // This is the full address behind the short link https://calendar.app.google/qEChxy3e1UtHcZAN9.
   // Linking to it directly avoids a redirect on every page.

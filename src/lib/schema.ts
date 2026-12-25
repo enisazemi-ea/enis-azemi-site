@@ -12,5 +12,5 @@ export const personNode = (abs: Abs) => ({
   '@id': personId(abs),
   name: person.name,
   url: abs(aboutPath.en),
-  sameAs: [person.linkedin, person.upwork],
+  sameAs: [person.linkedin, person.upwork, ...person.profiles],
 });
