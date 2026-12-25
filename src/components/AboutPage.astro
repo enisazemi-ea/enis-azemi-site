@@ -33,6 +33,7 @@ const jsonLd = [
     mainEntity: {
       ...personNode(abs),
       '@id': personId(abs),
+      sameAs: [...personNode(abs).sameAs, ...person.moreProfiles],
       jobTitle: a.jobTitle,
       description: a.seoDesc,
       image: abs('/enis-azemi.jpg'),
@@ -83,6 +84,9 @@ const jsonLd = [
               {f.text}
               {f.links === 'services' && services.map((s, i) => (
                 <>{i > 0 && ', '}<a class="tl" href={`${base}${servicePath(s, lang)}`}>{s.name[lang]}</a></>
+              ))}
+              {f.links === 'profiles' && person.profiles.map((p, i) => (
+                <>{i > 0 && ', '}<a class="tl" href={p.url} rel="me noopener">{p.name}</a></>
               ))}
               {f.links === 'contact' && (
                 <>

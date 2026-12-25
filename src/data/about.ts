@@ -17,7 +17,7 @@ interface AboutCopy {
   avatarAlt: string;
   factsTitle: string;
   // `links` fills a row with links instead of text.
-  facts: { label: string; text?: string; links?: 'services' | 'contact' }[];
+  facts: { label: string; text?: string; links?: 'services' | 'profiles' | 'contact' }[];
   storyTitle: string;
   story: string[];
   projectsTitle: string;
@@ -49,6 +49,7 @@ export const about: Record<Lang, AboutCopy> = {
       { label: 'Languages', text: 'English, German and Albanian. Outreach in English and German.' },
       { label: 'Experience', text: 'More than four years with SEO and marketing agencies' },
       { label: 'On Upwork', text: 'Top Rated Plus, 100% Job Success Score, 19 jobs completed' },
+      { label: 'Profiles', links: 'profiles' },
       { label: 'Contact', links: 'contact' },
     ],
     storyTitle: 'From agencies to working with clients directly',
@@ -82,6 +83,7 @@ export const about: Record<Lang, AboutCopy> = {
       { label: 'Sprachen', text: 'Englisch, Deutsch und Albanisch. Outreach auf Englisch und Deutsch.' },
       { label: 'Erfahrung', text: 'Mehr als vier Jahre in SEO- und Marketingagenturen' },
       { label: 'Auf Upwork', text: 'Top Rated Plus, 100 % Job Success Score, 19 abgeschlossene Aufträge' },
+      { label: 'Profile', links: 'profiles' },
       { label: 'Kontakt', links: 'contact' },
     ],
     storyTitle: 'Von Agenturen zur direkten Arbeit mit Kunden',

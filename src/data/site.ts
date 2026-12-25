@@ -15,15 +15,43 @@ export const person = {
   address: { locality: 'New York', region: 'NY', country: 'US' },
   upwork: 'https://www.upwork.com/freelancers/~01da220b9fb2a543fb',
   linkedin: 'https://www.linkedin.com/in/enis-azemi/',
-  // Public profiles that link back to this site. Search engines read them from the page markup (sameAs).
+  // Public profiles that link back to this site. They are shown on the About page,
+  // and search engines read them from the markup of every page (sameAs).
   profiles: [
-    'https://github.com/enisazemi-ea',
-    'https://www.producthunt.com/@enisazemi',
-    'https://dev.to/enis_azemi',
-    'https://medium.com/@azemiieniis',
+    { name: 'GitHub', url: 'https://github.com/enisazemi-ea' },
+    { name: 'Medium', url: 'https://medium.com/@azemiieniis' },
+    { name: 'DEV', url: 'https://dev.to/enis_azemi' },
+    { name: 'Product Hunt', url: 'https://www.producthunt.com/@enisazemi' },
+    { name: 'Peerlist', url: 'https://peerlist.io/enisazemi' },
+    { name: 'about.me', url: 'https://about.me/enisazemi' },
   ],
-  // One-time code that proves to Trustpilot that this is your site. Can go once the profile is verified.
-  trustpilotVerification: '83150414-a1f4-4374-ae14-e9f21b95f3dd',
+  // More personal profiles. Only in the markup of the About page.
+  moreProfiles: [
+    'https://gitlab.com/azemiieniis',
+    'https://hashnode.com/@enisazemi',
+    'https://www.indiehackers.com/enisazemi',
+    'https://www.quora.com/profile/Enis-Azemi-5',
+    'https://www.behance.net/enisazemi1',
+    'https://contra.com/enis_azemi_3zwjboq3',
+    'https://vimeo.com/enisazemi',
+    'https://www.slideshare.net/azemiieniis',
+    'https://speakerdeck.com/enisazemi',
+    'https://gravatar.com/azemiieniis',
+    'https://linktr.ee/enisazemi',
+  ],
+  // Business listings. Only in the business markup of the homepage.
+  // Clutch, Trustpilot and ProvenExpert can get a visible link once they show reviews.
+  listings: [
+    'https://clutch.co/profile/enis-azemi',
+    'https://www.trustpilot.com/review/enisazemi.me',
+    'https://www.provenexpert.com/enis-azemi/',
+    'https://www.sortlist.com/agency/enis-azemi',
+    'https://www.brownbook.net/business/56503715/enis-azemi',
+    'https://ezlocal.com/ny/new-rochelle/search-engine-optimization/0919995439',
+    'https://www.hotfrog.com/company/AaKrhSQ6cqG6bFCZsaqnPA/enis-azemi/new-rochelle/sales-marketing-services',
+    'https://www.find-us-here.com/businesses/Enis-Azemi-New-Rochelle-New-York-USA/34687867/',
+    'https://enis-azemi.hub.biz/',
+  ],
   // Paste a scheduling link here (Calendly, Cal.com, Google Calendar) to show a "Book a call" button.
   // This is the full address behind the short link https://calendar.app.google/qEChxy3e1UtHcZAN9.
   // Linking to it directly avoids a redirect on every page.
