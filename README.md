@@ -10,15 +10,20 @@ Website for Enis Azemi, freelance SEO consultant: technical SEO, on-page SEO and
 | About page | `src/data/about.ts` |
 | The day each page last changed (for the sitemap) | `src/data/updated.ts` |
 | Service pages and the audit price | `src/data/services.ts` |
+| Pricing page: monthly packages | `src/data/pricing.ts` |
 | Articles | `src/data/articles.ts` |
 | Privacy page and legal notice (Impressum) | `src/data/legal.ts` |
 | Styles | `src/styles/global.css` |
 
 English pages sit at the root, German pages under `/de/`. Articles, case studies and the free check exist in English only.
 
-### Change the audit price
+### Change the prices
 
-Edit `audit` at the top of `src/data/services.ts` (`publicPrice`, `privatePrice`, `hours`). Every page that mentions the price reads it from there.
+Audit: edit `audit` at the top of `src/data/services.ts` (`publicPrice`, `privatePrice`, `hours`, `pages`). `pages` is how many pages are checked by hand.
+
+Monthly packages: edit `prices` at the top of `src/data/pricing.ts` (`small`, `full`, `links`, `linkCount`).
+
+Every page that mentions a price reads it from there. After a change, set today's date for the pages in `src/data/updated.ts`.
 
 ### Add an article
 

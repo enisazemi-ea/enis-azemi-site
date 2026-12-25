@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import { person, ui, campaigns, reviews, linkSheet, type Lang } from '../data/site';
 import { services, servicePath, servicesBase, serviceByKey, type Service } from '../data/services';
+import { pricing, pricingPath, servicePrice } from '../data/pricing';
 import { rich, plain } from '../lib/inline';
 import { personNode } from '../lib/schema';
 
@@ -20,6 +21,7 @@ const cases = s.cases.map((slug) => campaigns.find((c) => c.slug === slug)).filt
 const review = s.review !== undefined ? reviews[s.review] : undefined;
 const others = services.filter((o) => o.key !== s.key);
 const auditHref = `${base}${servicePath(serviceByKey('audit'), lang)}`;
+const price = servicePrice[s.key];
 const words = {
   en: { step: 'Step', faq: 'Questions about this service', caseStudy: 'Case study' },
   de: { step: 'Schritt', faq: 'Fragen zu dieser Leistung', caseStudy: 'Fallstudie (Englisch)' },
@@ -35,6 +37,15 @@ const jsonLd = [
     url: abs(alt[lang]),
     areaServed: s.key === 'german' ? ['DE', 'AT', 'CH'] : 'Worldwide',
     provider: personNode(abs),
+    ...(price && {
+      offers: {
+        '@type': 'Offer',
+        price: String(price.amount),
+        priceCurrency: 'USD',
+        description: price.text[lang],
+        url: abs(pricingPath[lang]),
+      },
+    }),
   },
   {
     '@context': 'https://schema.org',
@@ -58,6 +69,7 @@ const jsonLd = [
       <a class="more" href={`${base}${servicesBase[lang]}`}>{t.allServices}</a>
       <h1 class="page-h1"><span class="kicker">{s.kicker[lang]}<span class="sr-only">: </span></span>{s.h1[lang]}</h1>
       <p class="prose">{s.lead[lang]}</p>
+      <p class="price-line">{price && <>{price.text[lang]} </>}<a class="more" href={`${base}${pricingPath[lang]}`}>{pricing[lang].all} →</a></p>
 
       {s.stats && (
         <div class="stats big page-stats">

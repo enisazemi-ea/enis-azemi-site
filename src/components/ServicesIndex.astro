@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import { person, ui, tools, type Lang } from '../data/site';
 import { services, servicePath, servicesBase } from '../data/services';
+import { pricing, pricingPath } from '../data/pricing';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -23,6 +24,7 @@ const jsonLd = [
   <section class="hero page-hero">
     <h1><span class="kicker">{t.kicker}<span class="sr-only">: </span></span>{t.servicesIndexH1}</h1>
     <p class="lead">{t.servicesIndexLead}</p>
+    <p><a class="more" href={`${base}${pricingPath[lang]}`}>{pricing[lang].all} →</a></p>
   </section>
 
   <section class="section">

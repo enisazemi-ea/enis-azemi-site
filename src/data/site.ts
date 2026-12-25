@@ -1,6 +1,7 @@
 // Homepage copy and numbers live here. Edit this file to update the pages.
 // Service pages: src/data/services.ts. Articles: src/data/articles.ts. Privacy and legal notice: src/data/legal.ts.
 import { audit } from './services';
+import { prices } from './pricing';
 
 export type Lang = 'en' | 'de';
 
@@ -499,7 +500,7 @@ export const ui = {
     waysTitle: 'Three ways to start.',
     ways: [
       { title: 'SEO audit', text: `Five slides on where your site stands and what to fix first. From $${audit.publicPrice}, delivered in ${audit.hours} hours.`, cta: 'Order an audit' },
-      { title: 'Ongoing SEO', text: 'Technical fixes, on-page work and link building, logged in your sheet every week.', cta: 'Send your website' },
+      { title: 'Ongoing SEO', text: `Technical fixes, on-page work and link building, logged in your sheet every week. From $${prices.small} a month.`, cta: 'See the prices' },
       { title: 'A call first', text: 'Talk through your site and your goals before you decide anything.', cta: 'Book a call' },
     ],
     articlesLabel: 'Articles',
@@ -552,7 +553,7 @@ export const ui = {
       },
       {
         q: 'How does pricing work?',
-        a: `The SEO audit has a fixed price: $${audit.publicPrice} for the public option and $${audit.privatePrice} for the private one, delivered within ${audit.hours} hours. Ongoing projects run hourly or at a fixed scope, depending on what suits the work. Send me your website and goals and I will reply with a quote and the first things I would fix or test.`,
+        a: `Prices are fixed and on the [pricing page](/pricing/). The SEO audit is $${audit.publicPrice} for the public option and $${audit.privatePrice} for the private one, delivered within ${audit.hours} hours. Monthly SEO starts at $${prices.small}, and link building is $${prices.links} a month for about ${prices.linkCount} live links. If you need something else, send me your website and goals and I will reply with a quote and the first things I would fix or test.`,
       },
       {
         q: 'Which languages do you run outreach in?',
@@ -664,7 +665,7 @@ export const ui = {
     waysTitle: 'Drei Wege zum Start.',
     ways: [
       { title: 'SEO-Audit', text: `Fünf Folien dazu, wo Ihre Website steht und was zuerst zu tun ist. Ab ${audit.publicPrice} $, Lieferung in ${audit.hours} Stunden.`, cta: 'Audit bestellen' },
-      { title: 'Laufendes SEO', text: 'Technische Korrekturen, On-Page-Arbeit und Linkaufbau, jede Woche in Ihrer Tabelle dokumentiert.', cta: 'Website senden' },
+      { title: 'Laufendes SEO', text: `Technische Korrekturen, On-Page-Arbeit und Linkaufbau, jede Woche in Ihrer Tabelle dokumentiert. Ab ${prices.small} $ im Monat.`, cta: 'Preise ansehen' },
       { title: 'Erst ein Gespräch', text: 'Sprechen Sie mit mir über Ihre Website und Ihre Ziele, bevor Sie etwas entscheiden.', cta: 'Gespräch buchen' },
     ],
     articlesLabel: 'Artikel',
@@ -717,7 +718,7 @@ export const ui = {
       },
       {
         q: 'Wie funktioniert die Preisgestaltung?',
-        a: `Das SEO-Audit hat einen Festpreis: ${audit.publicPrice} $ für die öffentliche und ${audit.privatePrice} $ für die private Variante, geliefert innerhalb von ${audit.hours} Stunden. Laufende Projekte werden auf Stundenbasis oder mit festem Umfang abgerechnet, je nachdem, was zum Projekt passt. Senden Sie mir Ihre Website und Ihre Ziele, und ich antworte mit einem Angebot und den ersten Punkten, die ich korrigieren oder testen würde.`,
+        a: `Die Preise sind fest und stehen auf der [Preisseite](/de/preise/). Das SEO-Audit kostet ${audit.publicPrice} $ in der öffentlichen und ${audit.privatePrice} $ in der privaten Variante, geliefert innerhalb von ${audit.hours} Stunden. Laufendes SEO beginnt bei ${prices.small} $ im Monat, Linkaufbau kostet ${prices.links} $ im Monat mit etwa ${prices.linkCount} Live-Links. Brauchen Sie etwas anderes, senden Sie mir Ihre Website und Ihre Ziele, und ich antworte mit einem Angebot und den ersten Punkten, die ich korrigieren oder testen würde.`,
       },
       {
         q: 'In welchen Sprachen führen Sie Outreach durch?',

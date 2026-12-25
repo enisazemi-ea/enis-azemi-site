@@ -17,6 +17,7 @@ const toolOn = Boolean(import.meta.env.PUBLIC_TOOL);
     <div class="btn-row">
       <a class="btn btn-primary" href={`${base}/`}>{t.back}</a>
       <a class="btn" href={`${base}${servicesBase.en}`}>{t.nav.services}</a>
+      <a class="btn" href={`${base}/pricing/`}>Pricing</a>
       <a class="btn" href={`${base}/#results`}>{t.nav.results}</a>
       <a class="btn" href={`${base}/articles/`}>{t.nav.articles}</a>
       {toolOn && <a class="btn" href={`${base}/tools/website-check/`}>{t.nav.tool}</a>}

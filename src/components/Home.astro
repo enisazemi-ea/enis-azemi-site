@@ -9,6 +9,7 @@ import { articlesByDate } from '../data/articles';
 import { rich, plain } from '../lib/inline';
 import { personNode } from '../lib/schema';
 import { about, aboutPath } from '../data/about';
+import { pricingPath } from '../data/pricing';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -16,7 +17,7 @@ const t = ui[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
 const auditHref = `${base}${servicePath(serviceByKey('audit'), lang)}`;
-const wayHrefs = [auditHref, '#contact', person.bookingUrl || '#contact'];
+const wayHrefs = [auditHref, `${base}${pricingPath[lang]}`, person.bookingUrl || '#contact'];
 
 // Unique placements with a known DR, highest first, for the scrolling strip.
 const placements = [...new Map(

@@ -7,6 +7,7 @@ import { person, ui, campaigns, type Lang } from '../data/site';
 import { services, servicePath, servicesBase, serviceByKey } from '../data/services';
 import { legalPaths } from '../data/legal';
 import { aboutPath } from '../data/about';
+import { pricing, pricingPath } from '../data/pricing';
 
 interface Props {
   lang?: Lang;
@@ -33,8 +34,8 @@ const enOnly = lang === 'de' ? 'en' : undefined;
 const links = [
   { href: `${base}${servicesBase[lang]}`, label: t.nav.services },
   { href: `${base}${servicePath(serviceByKey('audit'), lang)}`, label: t.nav.audit },
+  { href: `${base}${pricingPath[lang]}`, label: pricing[lang].nav },
   { href: `${home}#results`, label: t.nav.results },
-  { href: `${home}#reviews`, label: t.nav.reviews },
   { href: `${base}/articles/`, label: t.nav.articles, hreflang: enOnly },
   ...(toolOn ? [{ href: `${base}/tools/website-check/`, label: t.nav.tool, hreflang: enOnly }] : []),
 ];
@@ -102,6 +103,7 @@ const year = new Date().getFullYear();
           </summary>
           <nav aria-label={t.menu}>
             {links.map((l) => <a href={l.href} hreflang={l.hreflang}>{l.label}</a>)}
+            <a href={`${home}#reviews`}>{t.nav.reviews}</a>
             <a href={`${base}${aboutPath[lang]}`}>{t.aboutLabel}</a>
             <a href={`${home}#faq`}>FAQ</a>
             <a href={other.href} hreflang={otherLang}>{other.name}</a>
@@ -127,10 +129,12 @@ const year = new Date().getFullYear();
         <nav aria-label={t.footerCols.results}>
           <p class="footer-h">{t.footerCols.results}</p>
           <a href={`${home}#results`}>{t.allProjects}</a>
+          <a href={`${home}#reviews`}>{t.nav.reviews}</a>
           {featured.map((c) => <a href={`${base}/work/${c.slug}/`} hreflang={enOnly}>{c.name}</a>)}
         </nav>
         <nav aria-label={t.footerCols.resources}>
           <p class="footer-h">{t.footerCols.resources}</p>
+          <a href={`${base}${pricingPath[lang]}`}>{pricing[lang].nav}</a>
           <a href={`${base}/articles/`} hreflang={enOnly}>{t.articlesLabel}</a>
           {toolOn && <a href={`${base}/tools/website-check/`} hreflang={enOnly}>{t.nav.tool}</a>}
           <a href={`${home}#faq`}>FAQ</a>

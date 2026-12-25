@@ -10,6 +10,7 @@ export const audit = {
   publicPrice: 150, // USD. The audit may be published on this site as an example.
   privatePrice: 300, // USD. The audit stays between Enis and the client.
   hours: 48, // Delivery time, counted from the confirmation email.
+  pages: 25, // Pages checked by hand on the live site. The Ahrefs crawl is not limited to these.
 };
 
 export const servicesBase: L = { en: '/services/', de: '/de/leistungen/' };
@@ -50,8 +51,8 @@ export const services: Service[] = [
     slug: { en: 'seo-audit', de: 'seo-audit' },
     name: { en: 'SEO audit', de: 'SEO-Audit' },
     card: {
-      en: `Five slides on where your site stands and what to fix first. Fixed price from $${audit.publicPrice}, delivered in ${audit.hours} hours.`,
-      de: `Fünf Folien dazu, wo Ihre Website steht und was zuerst zu tun ist. Festpreis ab ${audit.publicPrice} $, Lieferung in ${audit.hours} Stunden.`,
+      en: `Five slides on where your site stands and what to fix first. Up to ${audit.pages} pages checked by hand. Fixed price from $${audit.publicPrice}, delivered in ${audit.hours} hours.`,
+      de: `Fünf Folien dazu, wo Ihre Website steht und was zuerst zu tun ist. Bis zu ${audit.pages} Seiten von Hand geprüft. Festpreis ab ${audit.publicPrice} $, Lieferung in ${audit.hours} Stunden.`,
     },
     seoTitle: {
       en: `SEO Audit Service: Fixed Price from $${audit.publicPrice}, ${audit.hours} Hours | Enis Azemi`,
@@ -92,6 +93,13 @@ export const services: Service[] = [
         a: {
           en: `$${audit.publicPrice} for a public audit and $${audit.privatePrice} for a private one. You pay once, for one website. Both include the same five slides and the action plan. There is no subscription, and no obligation to hire me for the fixes.`,
           de: `${audit.publicPrice} $ für die öffentliche und ${audit.privatePrice} $ für die private Variante. Sie zahlen einmal, für eine Website. Beide enthalten dieselben fünf Folien und den Maßnahmenplan. Es gibt kein Abo und keine Verpflichtung, mich mit den Korrekturen zu beauftragen.`,
+        },
+      },
+      {
+        q: { en: 'How many pages does the audit cover?', de: 'Wie viele Seiten umfasst das Audit?' },
+        a: {
+          en: `I check up to ${audit.pages} pages by hand on the live site. The Ahrefs crawl looks at the site as a whole, so problems that affect many pages show up too. If your site is larger, tell me in the order form which pages matter most, and I start with those.`,
+          de: `Ich prüfe bis zu ${audit.pages} Seiten von Hand auf der Live-Website. Der Ahrefs-Crawl betrachtet die Website als Ganzes, daher werden auch Probleme sichtbar, die viele Seiten betreffen. Ist Ihre Website größer, nennen Sie mir im Bestellformular die wichtigsten Seiten, und ich beginne mit diesen.`,
         },
       },
       {

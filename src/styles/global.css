@@ -679,3 +679,11 @@ html[lang='de'] .nav { gap: 24px; }
   .facts > div { grid-template-columns: 1fr; }
   .case .case-lead { font-size: 19px; }
 }
+
+/* ---------- Pricing page ---------- */
+.plans { grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); }
+.plans .price-card { gap: 14px; }
+.plans .price-card > p { flex: none; }
+.plans .checks { flex: 1; margin: 4px 0 8px; }
+.plan-price { font-size: 17px; }
+.plan-price strong { font-family: var(--mono); font-weight: 700; font-size: 34px; color: var(--ink); margin-right: 6px; }
