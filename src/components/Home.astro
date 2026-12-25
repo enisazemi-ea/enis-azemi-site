@@ -7,7 +7,7 @@ import { person, ui, chart, taskSheet, campaigns, reviews, tools, type Lang } fr
 import { services, servicePath, serviceByKey } from '../data/services';
 import { articlesByDate } from '../data/articles';
 import { rich, plain } from '../lib/inline';
-import { personNode } from '../lib/schema';
+import { personNode, postalAddress } from '../lib/schema';
 import { about, aboutPath } from '../data/about';
 import { pricingPath } from '../data/pricing';
 
@@ -36,12 +36,7 @@ const jsonLd = [
     description: t.seoDesc,
     url: abs(lang === 'de' ? '/de/' : '/'),
     email: person.email,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: person.address.locality,
-      addressRegion: person.address.region,
-      addressCountry: person.address.country,
-    },
+    address: postalAddress,
     image: abs('/share-card-2.png'),
     // The site icon as a 512 pixel PNG. Google asks for a logo of at least 112 by 112 pixels.
     logo: abs('/enis-azemi-logo.png'),

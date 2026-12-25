@@ -5,7 +5,7 @@ import { person, ui, campaigns, type Lang } from '../data/site';
 import { about, aboutPath } from '../data/about';
 import { articlesByDate } from '../data/articles';
 import { services, servicePath, serviceByKey } from '../data/services';
-import { personId, personNode } from '../lib/schema';
+import { personId, personNode, postalAddress } from '../lib/schema';
 import { pageUpdated } from '../data/updated';
 
 interface Props { lang: Lang }
@@ -38,12 +38,7 @@ const jsonLd = [
       description: a.seoDesc,
       image: abs('/enis-azemi.jpg'),
       email: person.email,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: person.address.locality,
-        addressRegion: person.address.region,
-        addressCountry: person.address.country,
-      },
+      address: postalAddress,
       knowsLanguage: ['en', 'de', 'sq'],
       knowsAbout: services.map((s) => s.name[lang]),
     },

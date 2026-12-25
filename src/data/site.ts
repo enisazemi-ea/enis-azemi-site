@@ -7,12 +7,13 @@ export type Lang = 'en' | 'de';
 
 export const person = {
   name: 'Enis Azemi',
-  email: 'azemienis@gmail.com',
+  // Business address on the own domain. Namecheap forwards it to the Gmail inbox.
+  email: 'enis@enisazemi.me',
   // Shown on the legal notice (Impressum) only.
   phone: '+1 786 840 0477',
-  location: 'New York, USA',
-  // City, state and country for the business markup on the homepage. No street address is published.
-  address: { locality: 'New York', region: 'NY', country: 'US' },
+  // Business address, the same one as in the directory listings. Shown in the footer, on the legal notice
+  // and on the privacy page, and used in the business markup.
+  address: { street: '1 Radisson Plaza', locality: 'New Rochelle', region: 'NY', postalCode: '10801', country: 'US', countryName: 'USA' },
   upwork: 'https://www.upwork.com/freelancers/~01da220b9fb2a543fb',
   linkedin: 'https://www.linkedin.com/in/enis-azemi/',
   // Public profiles that link back to this site. They are shown on the About page,
@@ -67,6 +68,14 @@ export const person = {
   ahrefsAnalyticsKey: 'psKFPYSxTtETm3tEdtBrUA',
   web3formsKey: '0860387f-6baa-41dd-9333-0acf3d174b3d',
 };
+
+// The address as lines of text, for the footer and the legal notice, and as one line, for the privacy page.
+export const addressLines = [
+  person.address.street,
+  `${person.address.locality}, ${person.address.region} ${person.address.postalCode}`,
+  person.address.countryName,
+];
+export const addressLine = addressLines.join(', ');
 
 // Monthly Domain Rating for qrcodeveloper.com, from Ahrefs.
 export const chart = {
@@ -619,7 +628,7 @@ export const ui = {
     book: 'Book a call',
     hire: 'Hire me on Upwork',
     footer: 'Freelance SEO consultant for SaaS and B2B companies. Technical SEO, on-page SEO and link building.',
-    footerPlace: 'New York, US Eastern Time',
+    footerPlace: 'US Eastern Time',
     footerCols: { services: 'Services', results: 'Results', resources: 'Resources', contact: 'Contact' },
     allProjects: 'All projects',
     privacy: 'Privacy',
@@ -784,7 +793,7 @@ export const ui = {
     book: 'Gespräch buchen',
     hire: 'Auf Upwork beauftragen',
     footer: 'SEO-Freelancer für SaaS- und B2B-Unternehmen. Technisches SEO, On-Page-SEO und Linkaufbau.',
-    footerPlace: 'New York, US Eastern Time',
+    footerPlace: 'US Eastern Time',
     footerCols: { services: 'Leistungen', results: 'Ergebnisse', resources: 'Ressourcen', contact: 'Kontakt' },
     allProjects: 'Alle Projekte',
     privacy: 'Datenschutz',

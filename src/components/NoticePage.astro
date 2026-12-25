@@ -1,7 +1,7 @@
 ---
 // Legal notice (Impressum), in English or German. The text lives in src/data/legal.ts.
 import Base from '../layouts/Base.astro';
-import { person, ui, type Lang } from '../data/site';
+import { person, addressLines, ui, type Lang } from '../data/site';
 import { notice, legalPaths } from '../data/legal';
 
 interface Props { lang: Lang }
@@ -20,8 +20,8 @@ const tel = person.phone.replace(/[^+\d]/g, '');
       <h2>{page.providerLabel}</h2>
       <address class="prose">
         {person.name}<br />
-        {page.role}<br />
-        {person.location}
+        {page.role}
+        {addressLines.map((line) => <><br />{line}</>)}
       </address>
       <p class="prose">
         {page.phoneLabel}: <a class="more" href={`tel:${tel}`}>{person.phone}</a><br />

@@ -43,7 +43,7 @@ export const about: Record<Lang, AboutCopy> = {
     facts: [
       { label: 'Name', text: 'Enis Azemi' },
       { label: 'Work', text: 'Freelance SEO consultant and link builder' },
-      { label: 'Based in', text: 'New York, USA (US Eastern Time)' },
+      { label: 'Based in', text: 'New Rochelle, New York, USA (US Eastern Time)' },
       { label: 'Clients', text: 'SaaS and B2B companies, and agencies that manage client accounts' },
       { label: 'Services', links: 'services' },
       { label: 'Languages', text: 'English, German and Albanian. Outreach in English and German.' },
@@ -77,7 +77,7 @@ export const about: Record<Lang, AboutCopy> = {
     facts: [
       { label: 'Name', text: 'Enis Azemi' },
       { label: 'Tätigkeit', text: 'SEO-Freelancer und Linkbuilder' },
-      { label: 'Standort', text: 'New York, USA (US Eastern Time)' },
+      { label: 'Standort', text: 'New Rochelle, New York, USA (US Eastern Time)' },
       { label: 'Kunden', text: 'SaaS- und B2B-Unternehmen sowie Agenturen, die Kundenkonten betreuen' },
       { label: 'Leistungen', links: 'services' },
       { label: 'Sprachen', text: 'Englisch, Deutsch und Albanisch. Outreach auf Englisch und Deutsch.' },

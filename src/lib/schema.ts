@@ -14,3 +14,12 @@ export const personNode = (abs: Abs) => ({
   url: abs(aboutPath.en),
   sameAs: [person.linkedin, person.upwork, ...person.profiles.map((p) => p.url)],
 });
+
+export const postalAddress = {
+  '@type': 'PostalAddress',
+  streetAddress: person.address.street,
+  addressLocality: person.address.locality,
+  addressRegion: person.address.region,
+  postalCode: person.address.postalCode,
+  addressCountry: person.address.country,
+};

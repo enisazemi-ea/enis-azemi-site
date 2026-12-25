@@ -1,13 +1,13 @@
 // Privacy page and legal notice (Impressum), in English and German.
 // These describe what the site actually does. Update them when a service changes (hosting, forms, analytics).
-import { person, type Lang } from './site';
+import { person, addressLine, type Lang } from './site';
 
 export const legalPaths = {
   privacy: { en: '/privacy/', de: '/de/datenschutz/' },
   notice: { en: '/legal-notice/', de: '/de/impressum/' },
 } as const;
 
-export const legalUpdated = { en: '23 December 2026', de: '23. Dezember 2026' };
+export const legalUpdated = { en: '25 December 2026', de: '25. Dezember 2026' };
 
 interface Section { h: string; p: string[] }
 interface Page { title: string; seoTitle: string; description: string; intro: string; sections: Section[] }
@@ -21,7 +21,7 @@ export const privacy: Record<Lang, Page> = {
     sections: [
       {
         h: 'Who is responsible',
-        p: [`${person.name}, ${person.location}. Email: ${person.email}.`],
+        p: [`${person.name}, ${addressLine}. Email: ${person.email}.`],
       },
       {
         h: 'Hosting',
@@ -54,8 +54,8 @@ export const privacy: Record<Lang, Page> = {
       {
         h: 'Email, calls and other websites',
         p: [
-          'If you write to me by email, your message is stored in my Gmail inbox. The "Book a call" button opens a Google Calendar booking page, and the privacy policy of Google applies there.',
-          'Links to Upwork and LinkedIn open those websites, which have their own privacy policies.',
+          'If you write to me by email, Namecheap, the provider of my domain, forwards your message to my Gmail inbox, where it is stored. The "Book a call" button opens a Google Calendar booking page, and the privacy policy of Google applies there.',
+          'Links to Upwork, LinkedIn and my other profiles open those websites, which have their own privacy policies.',
         ],
       },
       {
@@ -81,7 +81,7 @@ export const privacy: Record<Lang, Page> = {
     sections: [
       {
         h: 'Verantwortlich',
-        p: [`${person.name}, ${person.location}. E-Mail: ${person.email}.`],
+        p: [`${person.name}, ${addressLine}. E-Mail: ${person.email}.`],
       },
       {
         h: 'Hosting',
@@ -114,8 +114,8 @@ export const privacy: Record<Lang, Page> = {
       {
         h: 'E-Mail, Gespräche und andere Websites',
         p: [
-          'Wenn Sie mir eine E-Mail schreiben, wird Ihre Nachricht in meinem Gmail-Postfach gespeichert. Die Schaltfläche „Gespräch buchen“ öffnet eine Buchungsseite von Google Kalender, dort gilt die Datenschutzerklärung von Google.',
-          'Links zu Upwork und LinkedIn öffnen diese Websites, für die deren eigene Datenschutzerklärungen gelten.',
+          'Wenn Sie mir eine E-Mail schreiben, leitet Namecheap, der Anbieter meiner Domain, Ihre Nachricht an mein Gmail-Postfach weiter. Dort wird sie gespeichert. Die Schaltfläche „Gespräch buchen“ öffnet eine Buchungsseite von Google Kalender, dort gilt die Datenschutzerklärung von Google.',
+          'Links zu Upwork, LinkedIn und meinen anderen Profilen öffnen diese Websites, für die deren eigene Datenschutzerklärungen gelten.',
         ],
       },
       {
