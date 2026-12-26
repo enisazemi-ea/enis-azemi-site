@@ -330,7 +330,7 @@ export const articles: Article[] = [
       'The monthly Domain Rating of a QR code SaaS tool over 13 months, the three rules behind every link, and what a rising DR does and does not prove.',
     lead: 'Two checked links a month were enough to move a SaaS tool from Domain Rating 12 to 59 in 13 months. Every linking site had to show real traffic, relevance and a clean link profile first.',
     date: '2026-12-23',
-    updated: '2026-12-24',
+    updated: '2026-12-26',
     tag: 'Link building',
     minutes: 3,
     intro: [
@@ -393,6 +393,7 @@ export const articles: Article[] = [
         h: 'What I Would Repeat',
         p: [
           'Slow and checked. Two links a month, each from [a site that passed the check](/services/link-building/), was enough to move this profile by 47 points.',
+          'The same checks apply to every link I place today. What a month of that work costs is on my [pricing page](/pricing/).',
         ],
       },
     ],
