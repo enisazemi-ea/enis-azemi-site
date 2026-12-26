@@ -7,8 +7,8 @@ import { articles } from './articles';
 export const pageUpdated: Record<string, string> = {
   '/': '2026-12-25',
   '/de/': '2026-12-25',
-  '/about/': '2026-12-25',
-  '/de/ueber-mich/': '2026-12-25',
+  '/about/': '2026-12-26',
+  '/de/ueber-mich/': '2026-12-26',
   '/pricing/': '2026-12-24',
   '/de/preise/': '2026-12-24',
   '/services/': '2026-12-24',

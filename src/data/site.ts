@@ -23,9 +23,10 @@ export const person = {
     { name: 'Medium', url: 'https://medium.com/@azemiieniis' },
     { name: 'DEV', url: 'https://dev.to/enis_azemi' },
     { name: 'Product Hunt', url: 'https://www.producthunt.com/@enisazemi' },
-    { name: 'Peerlist', url: 'https://peerlist.io/enisazemi' },
+    { name: 'Speaker Deck', url: 'https://speakerdeck.com/enisazemi' },
     { name: 'about.me', url: 'https://about.me/enisazemi' },
   ],
+  // Left out until they open for signed-out visitors (both answer 404): peerlist.io/enisazemi, dribbble.com/enis-azemi.
   // More personal profiles. Only in the markup of the About page.
   moreProfiles: [
     'https://gitlab.com/azemiieniis',
@@ -36,7 +37,6 @@ export const person = {
     'https://contra.com/enis_azemi_3zwjboq3',
     'https://vimeo.com/enisazemi',
     'https://www.slideshare.net/azemiieniis',
-    'https://speakerdeck.com/enisazemi',
     'https://luma.com/user/enisazemi',
     'https://slides.com/enisazemi',
     'https://devpost.com/azemiieniis',
@@ -46,7 +46,6 @@ export const person = {
     'https://linktr.ee/enisazemi',
     'https://profiles.wordpress.org/enisazemi/',
     'https://substack.com/@enisazemi',
-    'https://dribbble.com/enis-azemi',
     'https://issuu.com/enisazemi',
     'https://www.figma.com/@enisazemi',
     'https://hub.docker.com/u/enisazemi',
