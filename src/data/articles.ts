@@ -44,6 +44,124 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    "slug": "new-site-indexing-test",
+    "title": "New Site Indexing Test: 16 of 17 Pages in One Day",
+    "description": "17 pages of my new site were unknown to Google. One day later, 16 were indexed: 9 of 9 with an indexing request and 7 of 8 without one. What that proves.",
+    "date": "2026-12-26",
+    "tag": "Indexing",
+    "minutes": 4,
+    "share": "/articles/indexing-share.png",
+    "caseSlug": "technical-seo-home-buyer",
+    "caseLabel": "A client project where the pages stayed out",
+    "service": "technical",
+    "sources": [
+      {
+        "label": "Google Search Central: Ask Google to recrawl your URLs",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl"
+      },
+      {
+        "label": "Google Search Console Help: URL Inspection tool",
+        "url": "https://support.google.com/webmasters/answer/9012289"
+      }
+    ],
+    "lead": "Google indexed 16 of 17 unknown pages of my new site within one day. Nine of them had an indexing request and all nine came in. Eight had no request, and seven of those came in as well. A request is worth a click for your most important pages, but a new page does not need one to get indexed.",
+    "intro": [
+      "Search for this topic and you find two kinds of advice: request indexing for every page, or do nothing and wait. My own site was new in December 2026, so I could count what happened.",
+      "An AI assistant checked each address in URL Inspection and kept the notes. I run the site and the Search Console account. This is one small site with pages in English and German, so read it as one measured case and not as a rule."
+    ],
+    "blocks": [
+      {
+        "h": "The Timeline",
+        "table": {
+          "head": [
+            "When",
+            "Pages in the sitemap",
+            "Indexed"
+          ],
+          "rows": [
+            [
+              "23 December, evening",
+              "26",
+              "9"
+            ],
+            [
+              "24 December, 8:30 PM",
+              "26",
+              "25"
+            ],
+            [
+              "25 December, 1:00 AM",
+              "30",
+              "30"
+            ]
+          ],
+          "wide": true
+        },
+        "p": [
+          "The site moved to its own domain on 22 December, and I submitted the sitemap the same day. Most of the 17 unknown pages were new: 16 went live on 23 December. The last missing page was a German service page. It was in Google when I looked again after midnight, together with four pages that had gone live only hours before.",
+          "\"Indexed\" here means that [URL Inspection](https://support.google.com/webmasters/answer/9012289) said \"URL is on Google\". Google adds that this makes a page eligible for the search results and does not guarantee that it appears there."
+        ]
+      },
+      {
+        "h": "With a Request and Without",
+        "image": {
+          "src": "/articles/indexing-test-results",
+          "width": 2000,
+          "height": 852,
+          "phone": {
+            "width": 1120,
+            "height": 1102
+          },
+          "alt": "Bar chart of 17 pages that Google did not know on 23 December. With an indexing request: 9 of 9 indexed a day later. Without a request: 7 of 8 indexed a day later.",
+          "caption": "17 pages that Google did not know on 23 December, checked again on 24 December at 8:30 PM."
+        },
+        "p": [
+          "Nine of nine against seven of eight looks like a small win for the request button. It is one page of difference, and that is too little to prove anything.",
+          "The two groups were also not equal. I requested the pages that mattered most, such as the services overview. Those pages link to the others. So a request for one page may have helped Google find its neighbours. The test cannot separate the two effects."
+        ]
+      },
+      {
+        "h": "The Daily Limit Was 11 Requests",
+        "p": [
+          "Search Console accepted 11 requests on 23 December and refused the 12th with \"Quota Exceeded\". The next night it stopped after 11 again. Google confirms [that there is a quota](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl) without naming the number. It also says that asking several times for the same address does not make the crawl faster.",
+          "Two of my 11 requests went to pages that were already indexed, because their text had changed. On a day with new pages, I would now use every request on an address that Google does not know yet."
+        ]
+      },
+      {
+        "h": "Why the Report Says 0 While the Pages Are Indexed",
+        "p": [
+          "On 26 December the Page indexing report of my site still showed 0 indexed pages. Its label said \"Last update: 12/20/26\". URL Inspection had shown all 30 pages in the index a day earlier.",
+          "Both tools are right about different days. For a new site, check single addresses in URL Inspection and ignore the report until its date is newer than your pages. The Sitemaps report was behind as well: status \"Success\", with 0 discovered pages."
+        ]
+      },
+      {
+        "h": "When a Request Does Not Help",
+        "p": [
+          "A request asks Google to look. It does not decide what Google thinks of the page. In [another test on a client site](/articles/crawled-not-indexed-ten-page-test/), I requested ten city pages. Google crawled nine of them on the same day and indexed none, because the pages were near-duplicates of each other.",
+          "So the status tells you what to do next. \"URL is unknown to Google\" and \"Discovered - currently not indexed\" are about finding and crawling the page. \"Crawled - currently not indexed\" is about the page itself, and another request will not change it."
+        ]
+      },
+      {
+        "h": "What I Do on Day One Now",
+        "ordered": true,
+        "list": [
+          "Submit the sitemap in Search Console and check that every address in it opens without a redirect.",
+          "Link every new page from a page that Google already knows, best from the homepage or an overview page.",
+          "Inspect the most important new addresses and request indexing, up to the daily limit.",
+          "Check again after a day in URL Inspection, not in the report.",
+          "If a page was crawled and left out, [work on the page](/services/on-page-seo/) and not on the request."
+        ]
+      },
+      {
+        "h": "What This Does Not Prove",
+        "p": [
+          "Seventeen pages on one site are a small sample. The site had moved to its domain only a day earlier, and Google may treat an older or a larger site differently. Google itself says that crawling can take a few days to a few weeks. And the speed was not the same every day: an article that I published late on 25 December was still unknown to Google ten hours later.",
+          "Indexed is also not ranked. In its first four days with data, the site had 20 impressions and no click from Google. Getting into the index took a day. Earning a place on the first page is [the longer part of the work](/services/technical-seo/)."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "link-building-packages-compared",
     "title": "Link Building Packages: 10 Providers, $131 to $440 a Link",
     "description": "I read the public prices of 10 link building packages on one day. The full table with price per link, site approval, replacement terms and contract length.",
