@@ -97,6 +97,7 @@ const jsonLd = [
 
   {enabled && (
     <section class="listed-on" aria-label="Directories that list this tool">
+      <p aria-hidden="true">Featured on</p>
       <ul>
         {listedOn.map((d) => (
           <li>
@@ -185,4 +186,7 @@ const jsonLd = [
   .listed-on a { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
   .listed-on a:hover { border-color: var(--ink); }
   .listed-on span { color: var(--muted); font-weight: 400; }
+  .listed-on p { margin: 0 0 14px; text-align: center; font-size: 14px; color: var(--muted); }
+  @media (min-width: 641px) { .listed-on p { display: none; } }
+  @media (max-width: 640px) { .listed-on ul { gap: 8px; } .listed-on a span { display: none; } }
 </style>
