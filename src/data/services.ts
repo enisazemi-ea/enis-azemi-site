@@ -398,8 +398,8 @@ export const services: Service[] = [
       de: 'Gastbeiträge, Link-Platzierungen, Ressourcenseiten, Expertenzitate und digitale PR. Sie geben jede Website frei, jeder Link wird dokumentiert.',
     },
     seoTitle: {
-      en: 'White-Hat Link Building for SaaS, B2B and Agencies | Enis Azemi',
-      de: 'White-Hat-Linkaufbau für SaaS, B2B und Agenturen | Enis Azemi',
+      en: 'Link Building Services for SaaS, B2B and Agencies | Enis Azemi',
+      de: 'Linkaufbau für SaaS, B2B und Agenturen | Enis Azemi',
     },
     seoDesc: {
       en: 'Manual link building by one specialist: guest posts, link insertions, resource pages and digital PR. You approve every site, and every link is logged.',

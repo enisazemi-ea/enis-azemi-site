@@ -475,7 +475,7 @@ export const reviews: Review[] = [
   },
   {
     quote: 'He was reliable, communicated clearly, and delivered what he said he would without needing to be chased.',
-    job: { en: 'White-hat link building', de: 'White-Hat-Linkaufbau' },
+    job: { en: 'Link building', de: 'Linkaufbau' },
     period: { en: 'Aug 2026', de: 'Aug. 2026' },
   },
   {
@@ -503,7 +503,7 @@ export const reviews: Review[] = [
 export const ui = {
   en: {
     seoTitle: 'Freelance SEO Consultant for SaaS and B2B | Enis Azemi',
-    seoDesc: `Freelance SEO consultant for SaaS and B2B: technical SEO, on-page SEO and white-hat link building. Top Rated Plus on Upwork. Fixed-price audits from $${audit.publicPrice}.`,
+    seoDesc: `Freelance SEO consultant for SaaS and B2B: technical SEO, on-page SEO and link building by manual outreach. Top Rated Plus on Upwork. Fixed-price audits from $${audit.publicPrice}.`,
     nav: { services: 'Services', audit: 'SEO audit', results: 'Results', reviews: 'Reviews', articles: 'Articles', tool: 'Free SEO check' },
     menu: 'Menu',
     cta: 'Send your website',
@@ -511,7 +511,7 @@ export const ui = {
     kicker: 'Freelance SEO consultant for SaaS and B2B companies',
     eyebrow: 'Technical SEO · On-page SEO · Link building',
     h1: ['Fix the site.', 'Sharpen the pages.', 'Earn the links.'],
-    lead: 'Full SEO for SaaS and B2B companies from one specialist: technical fixes, on-page optimization and white-hat link building. Measured in Ahrefs, with every task and every link logged in a sheet you can open at any time.',
+    lead: 'Full SEO for SaaS and B2B companies from one specialist: technical fixes, on-page optimization and link building by manual outreach. Measured in Ahrefs, with every task and every link logged in a sheet you can open at any time.',
     heroAudit: 'Fixed-price SEO audit',
     seeResults: 'See the results',
     tickerLabel: 'Sites where I have placed links',
@@ -582,7 +582,7 @@ export const ui = {
     allArticles: 'All articles →',
     readArticle: 'Read the article →',
     articlesNote: '',
-    promiseTitle: 'White-hat only. Every task and link accounted for.',
+    promiseTitle: 'You approve every site. Every task and link accounted for.',
     promiseText: 'No shortcuts, no PBNs, no link farms or spam. Changes to your site are agreed with you first, and a site that would not pass my own Ahrefs check does not get pitched.',
     promises: [
       'Every task, prospect and live link in a shared Google Sheet',
@@ -670,14 +670,14 @@ export const ui = {
   },
   de: {
     seoTitle: 'SEO-Freelancer für SaaS und B2B | Enis Azemi',
-    seoDesc: `SEO-Freelancer für SaaS und B2B: technisches SEO, On-Page-SEO und White-Hat-Linkaufbau. Top Rated Plus auf Upwork. SEO-Audit zum Festpreis ab ${audit.publicPrice} $.`,
+    seoDesc: `SEO-Freelancer für SaaS und B2B: technisches SEO, On-Page-SEO und Linkaufbau per Outreach. Top Rated Plus auf Upwork. SEO-Audit zum Festpreis ab ${audit.publicPrice} $.`,
     nav: { services: 'Leistungen', audit: 'SEO-Audit', results: 'Ergebnisse', reviews: 'Bewertungen', articles: 'Artikel', tool: 'Kostenloser SEO-Check' },
     menu: 'Menü',
     cta: 'Website senden',
     kicker: 'SEO-Freelancer für SaaS- und B2B-Unternehmen',
     eyebrow: 'Technisches SEO · On-Page-SEO · Linkaufbau',
     h1: ['Website reparieren.', 'Seiten schärfen.', 'Links verdienen.'],
-    lead: 'SEO für SaaS- und B2B-Unternehmen aus einer Hand: technische Korrekturen, On-Page-Optimierung und White-Hat-Linkaufbau. Gemessen in Ahrefs, jede Aufgabe und jeder Link dokumentiert in einer Tabelle, die Sie jederzeit öffnen können.',
+    lead: 'SEO für SaaS- und B2B-Unternehmen aus einer Hand: technische Korrekturen, On-Page-Optimierung und Linkaufbau durch manuelles Outreach. Gemessen in Ahrefs, jede Aufgabe und jeder Link dokumentiert in einer Tabelle, die Sie jederzeit öffnen können.',
     heroAudit: 'SEO-Audit zum Festpreis',
     seeResults: 'Ergebnisse ansehen',
     tickerLabel: 'Websites, auf denen ich Links platziert habe',
@@ -747,7 +747,7 @@ export const ui = {
     allArticles: 'Alle Artikel →',
     readArticle: 'Artikel lesen (Englisch) →',
     articlesNote: 'Die meisten Artikel sind auf Englisch.',
-    promiseTitle: 'Nur White Hat. Jede Aufgabe und jeder Link nachvollziehbar.',
+    promiseTitle: 'Sie geben jede Website frei. Jede Aufgabe und jeder Link nachvollziehbar.',
     promiseText: 'Keine Abkürzungen, keine PBNs, keine Linkfarmen, kein Spam. Änderungen an Ihrer Website werden vorher mit Ihnen abgestimmt, und eine Website, die meine eigene Ahrefs-Prüfung nicht besteht, wird nicht angeschrieben.',
     promises: [
       'Jede Aufgabe, jede Zielseite und jeder Live-Link in einer geteilten Google-Tabelle',
