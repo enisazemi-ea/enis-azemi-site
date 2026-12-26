@@ -29,8 +29,9 @@ const jsonLd = [
     '@type': 'ProfilePage',
     url: abs(aboutPath[lang]),
     inLanguage: lang,
-    dateCreated: '2026-12-24',
-    dateModified: pageUpdated[aboutPath[lang]],
+    // Google requires a full date and time with a timezone here; a bare date is reported as invalid.
+    dateCreated: '2026-12-24T00:00:00-05:00',
+    dateModified: `${pageUpdated[aboutPath[lang]]}T00:00:00-05:00`,
     mainEntity: {
       ...personNode(abs),
       '@id': personId(abs),
