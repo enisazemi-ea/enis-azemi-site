@@ -73,6 +73,7 @@ export const person = {
     'https://www.find-us-here.com/businesses/Enis-Azemi-New-Rochelle-New-York-USA/34687867/',
     'https://enis-azemi.hub.biz/',
     'https://www.crunchbase.com/organization/enis-azemi',
+    'https://www.semfirms.com/profile/enis-azemi',
     'https://www.cylex.us.com/company/enis-azemi-40830568.html',
     'https://bizidex.com/en/enis-azemi-seo-1148929',
     'https://www.tupalo.co/new-rochelle-new-york/enis-azemi',

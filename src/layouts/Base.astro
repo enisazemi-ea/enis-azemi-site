@@ -61,6 +61,7 @@ const year = new Date().getFullYear();
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={`${person.name}: SEO tests and case studies`} href={abs('/rss.xml')} />
     {noindex && <meta name="robots" content="noindex" />}
     {alt?.en && alt?.de && (
       <>
