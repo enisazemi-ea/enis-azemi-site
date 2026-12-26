@@ -1208,7 +1208,7 @@ export const articles: Article[] = [
         },
         p: [
           'Domain Rating stood still from December to January, then rose every month after that. The biggest single step came between July and August 2025, from 47 to 55.',
-          'The campaign placed 23+ links in 13 months. That is about two links a month.',
+          'The campaign placed 23+ links in 13 months. That is about two links a month. For other types of websites, I [counted the links behind 217 ranking pages](/articles/how-many-backlinks-do-i-need/).',
         ],
       },
       {
