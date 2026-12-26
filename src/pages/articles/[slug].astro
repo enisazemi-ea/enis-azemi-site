@@ -32,7 +32,7 @@ const jsonLd = [
     inLanguage: 'en',
     url: abs(`/articles/${a.slug}/`),
     mainEntityOfPage: abs(`/articles/${a.slug}/`),
-    image: abs('/share-card-2.png'),
+    image: [abs(a.share ?? '/share-card-2.png'), ...a.blocks.flatMap((b) => (b.image ? [abs(`${b.image.src}.webp`)] : []))],
     author: personNode(abs),
     publisher: personNode(abs),
   },
@@ -47,7 +47,7 @@ const jsonLd = [
   },
 ];
 ---
-<Base title={pageTitle} description={a.description} jsonLd={jsonLd} ogType="article">
+<Base title={pageTitle} description={a.description} jsonLd={jsonLd} ogType="article" image={a.share}>
   <article class="case article">
     <div class="wrap narrow">
       <a class="more" href={`${base}/articles/`}>← All articles</a>
@@ -68,11 +68,20 @@ const jsonLd = [
       {a.blocks.map((b) => (
         <>
           {b.h && <h2>{b.h}</h2>}
+          {b.image && (
+            <figure class="article-image">
+              <picture>
+                {b.image.phone && <source media="(max-width: 600px)" srcset={`${base}${b.image.src}-phone.webp`} width={b.image.phone.width} height={b.image.phone.height} />}
+                <img src={`${base}${b.image.src}.webp`} srcset={`${base}${b.image.src}-1000.webp 1000w, ${base}${b.image.src}.webp ${b.image.width}w`} sizes="(max-width: 860px) 92vw, 820px" width={b.image.width} height={b.image.height} alt={b.image.alt} loading="lazy" decoding="async" />
+              </picture>
+              <figcaption>{b.image.caption}</figcaption>
+            </figure>
+          )}
           {b.table && (
-            <div class="table-wrap">
-              <table class="data">
+            <div class="table-wrap" tabindex={b.table.wide ? 0 : undefined}>
+              <table class:list={['data', b.table.wide && 'wide']}>
                 <thead><tr>{b.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
-                <tbody>{b.table.rows.map((r) => <tr>{r.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
+                <tbody>{b.table.rows.map((r) => <tr>{r.map((cell) => <td set:html={rich(cell, { base })} />)}</tr>)}</tbody>
               </table>
             </div>
           )}
@@ -84,7 +93,7 @@ const jsonLd = [
 
       {study && (
         <a class="campaign link-card from-case" href={`${base}/work/${study.slug}/`}>
-          <p class="tag">The project behind this article</p>
+          <p class="tag">{a.caseLabel ?? 'The project behind this article'}</p>
           <h3>{study.name}</h3>
           <div class="stats">
             {study.stats.map((s) => (<div><strong>{s.value}</strong><span>{s.label.en}</span></div>))}

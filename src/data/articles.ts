@@ -1,4 +1,5 @@
-// Articles. Each one is drawn from a case study on this site, so every number here also appears there.
+// Articles. Most are drawn from a case study on this site, so every number there also appears here.
+// The directory test uses the backlink sheet of this site (24 and 25 December 2026).
 // Add a new article by adding an object to the list. The newest date shows first.
 // Links inside the text are written as [link text](/path/) or [link text](https://...). See src/lib/inline.ts.
 import type { Service } from './services';
@@ -8,7 +9,11 @@ export interface Block {
   p?: string[];
   list?: string[];
   ordered?: boolean;
-  table?: { head: string[]; rows: string[][] };
+  // Cells may contain [text](url) links. `wide` is for tables with more than two columns.
+  table?: { head: string[]; rows: string[][]; wide?: boolean };
+  // Path without extension: <src>.webp (full width) and <src>-1000.webp must both exist in public/.
+  // With `phone`, <src>-phone.webp is shown on small screens.
+  image?: { src: string; width: number; height: number; phone?: { width: number; height: number }; alt: string; caption: string };
 }
 
 export interface Article {
@@ -26,6 +31,10 @@ export interface Article {
   blocks: Block[];
   // Slug of the case study this article comes from.
   caseSlug: string;
+  // Small heading above that case study. Defaults to "The project behind this article".
+  caseLabel?: string;
+  // Preview image for links to this article, 1200 x 630. Defaults to the card of the site.
+  share?: string;
   // Show that case study's Domain Rating chart under the intro.
   chart?: boolean;
   // The service page that fits the topic.
@@ -34,6 +43,155 @@ export interface Article {
 }
 
 export const articles: Article[] = [
+  {
+    slug: 'seo-directories-tested',
+    title: '90 SEO and Business Directories Tested: 17 Went Live',
+    description:
+      'I tried to list my own site in 90 SEO and business directories. 17 were live after two days, 4 with a followed link. The full table, the costs and the traps.',
+    lead: 'Most free SEO directories are not free, not open or not followed. I tried 90 SEO and business directories for my own site. After two days 17 listings were live, and 4 of them carry a followed link.',
+    date: '2026-12-25',
+    tag: 'Directories',
+    minutes: 6,
+    share: '/articles/directory-test-share.png',
+    intro: [
+      'My site was new and had no backlinks in Ahrefs. So I did the job that most people skip: I went through the directories one by one and wrote down what happened at each of them.',
+      'An AI assistant filled in the forms. I gave it my business details, set the passwords and passed the robot checks. All numbers are from 24 and 25 December 2026, for one freelancer in New York.',
+    ],
+    blocks: [
+      {
+        h: 'The Result After Two Days',
+        image: {
+          src: '/articles/directory-test-results',
+          width: 2000,
+          height: 1014,
+          phone: { width: 1120, height: 1280 },
+          alt: 'Bar chart of 90 directories by status: 17 live, 15 waiting for their review, 24 waiting for me, 2 to try again later, 32 not possible or not worth it.',
+          caption: 'Status of all 90 directories on 25 December 2026.',
+        },
+        p: [
+          '"Waiting for me" does not mean refused. 15 of those 24 wanted a new account with a password, 3 a robot check or a picture code, and 2 a phone call or a verified Google profile. The other 4 were a decision for me, such as a city that is missing from their list.',
+          'So the count of live listings can still rise. From the 32 that dropped out I do not expect much.',
+        ],
+      },
+      {
+        h: 'The 17 Directories That Went Live',
+        image: {
+          src: '/articles/directory-test-links',
+          width: 2000,
+          height: 1990,
+          phone: { width: 1120, height: 1732 },
+          alt: 'Bar chart of the 17 live directories by Domain Rating, from Trustpilot at 94 to SEMfirms at 53. ProvenExpert, Brownbook, Find-Us-Here and SEMfirms give a followed link.',
+          caption: 'Domain Rating from Ahrefs, read on the day of the listing.',
+        },
+      },
+      {
+        table: {
+          wide: true,
+          head: ['Directory', 'Plan and details', 'DR', 'Website link'],
+          rows: [
+            ['[Trustpilot](https://www.trustpilot.com/review/enisazemi.me)', 'Free. Closed to Google until the first review', '94', 'Nofollow'],
+            ['[Cylex](https://www.cylex.us.com/company/enis-azemi-40830568.html)', 'Free, full address', '92', 'Nofollow'],
+            ['[Clutch](https://clutch.co/profile/enis-azemi)', 'Free. The verified plan is optional', '91', 'Nofollow'],
+            ['[Crunchbase](https://www.crunchbase.com/organization/enis-azemi)', 'Free company profile', '91', 'Nofollow'],
+            ['[ProvenExpert](https://www.provenexpert.com/enis-azemi/)', 'Free, full address', '91', 'Followed'],
+            ['[Hotfrog](https://www.hotfrog.com/company/AaKrhSQ6cqG6bFCZsaqnPA/enis-azemi/new-rochelle/sales-marketing-services)', 'Free, full address', '82', 'Nofollow'],
+            ['[TechBehemoths](https://techbehemoths.com/company/enis-azemi)', 'Free, with a portfolio', '82', 'Nofollow'],
+            ['[EZlocal](https://ezlocal.com/ny/new-rochelle/search-engine-optimization/0919995439)', 'Free. Shows a phone number', '81', 'Nofollow'],
+            ['[Sortlist](https://www.sortlist.com/agency/enis-azemi)', 'Free plan shows name and city only', '81', 'No link'],
+            ['[Brownbook](https://www.brownbook.net/business/56503715/enis-azemi)', 'Free, can be claimed', '80', 'Followed'],
+            ['[Find-Us-Here](https://www.find-us-here.com/businesses/Enis-Azemi-New-Rochelle-New-York-USA/34687867/)', 'Free, full address and map', '75', 'Followed'],
+            ['[Hubbiz](https://enis-azemi.hub.biz/)', 'Free, full address', '72', 'Nofollow'],
+            ['[Tupalo](https://www.tupalo.co/new-rochelle-new-york/enis-azemi)', 'A website link needs a paid claim', '71', 'No link'],
+            ['[Bizidex](https://bizidex.com/en/enis-azemi-seo-1148929)', 'Free, full address', '65', 'Nofollow'],
+            ['[Cataloxy](https://ny-new-rochelle.cataloxy.us/firms/enisazemi.me.htm)', 'Website shown as text', '65', 'No link'],
+            ['[Pick an Agency](https://www.pickanagency.com/agencies/enis-azemi)', 'Free, for agencies', '59', 'Nofollow'],
+            ['[SEMfirms](https://www.semfirms.com/profile/enis-azemi)', 'Free, for SEO firms. Phone required', '53', 'Followed'],
+          ],
+        },
+        p: ['I read the link type in the code of each live page while signed out. What a dashboard promises and what visitors get are not always the same.'],
+      },
+      {
+        h: 'Why 32 Directories Dropped Out',
+        image: {
+          src: '/articles/directory-test-refused',
+          width: 2000,
+          height: 1014,
+          phone: { width: 1120, height: 1206 },
+          alt: 'Bar chart of why 32 directories dropped out: 10 broken, offline or blocked, 9 cost money, 8 closed or not for a freelancer, 3 want a link or badge back, 2 require marketing contact.',
+          caption: 'One main reason per directory.',
+        },
+        p: [
+          'Broken pages were the most common reason. Forms ended in a server error, a certificate was invalid, a site was offline. Some "best directories" lists still recommend them.',
+          'Three wanted a link or a badge on my site in return. Google names [excessive link exchanges](https://developers.google.com/search/docs/essentials/spam-policies#link-spam) as an example of link spam, so I left those out.',
+          'Two required me to accept marketing emails, or automated calls and texts, before I could submit.',
+        ],
+      },
+      {
+        h: 'What "Free" Cost at the Last Step',
+        p: ['Nine directories asked for money, some of them only after the whole form was filled in. These are the seven that showed a price.'],
+      },
+      {
+        table: {
+          head: ['Directory', 'Price'],
+          rows: [
+            ['2FindLocal', '$2.50 once'],
+            ['Tuugo', 'from $12 a year'],
+            ['iGlobal', 'from $24 a year'],
+            ['USCity', '$29.99 once'],
+            ['JoeAnt', '$39.99 once'],
+            ['SoftwareWorld', '$99 once'],
+            ['Digital Agency Network', 'from $580 a year'],
+          ],
+        },
+      },
+      {
+        p: ['I paid for none of them. Google asks sites to mark [paid placements as sponsored](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links), so a fee should not buy a link that counts for rankings.'],
+      },
+      {
+        h: 'What Is a Directory in SEO?',
+        p: [
+          'An SEO directory is a website that lists other websites or companies by topic or place. Some cover every kind of business, some only agencies and SEO consultants, some only one city. For local companies the listing is also called a citation, because it repeats the name, address and phone number.',
+        ],
+      },
+      {
+        h: 'Are Directories Good for SEO?',
+        p: [
+          'A few good ones are useful. They confirm that a business exists, and a client who looks you up finds the same name and address in more than one place. For local results, Google says that [prominence](https://support.google.com/business/answer/7091) also depends on how many websites link to a business.',
+          'As a way to collect links, no. Google lists [low-quality directory links](https://developers.google.com/search/docs/essentials/spam-policies#link-spam) among its examples of link spam. And 10 of my 17 listings are nofollow, which [does not raise a Domain Rating](https://ahrefs.com/blog/domain-rating/) either.',
+          'What moves a Domain Rating is links from sites that chose to link. One SaaS client went [from DR 12 to 59 in 13 months](/articles/dr-12-to-59-saas-link-building/) with about two links a month, on SaaS, marketing and e-commerce blogs. That is [link building](/services/link-building/), and it takes longer than a form.',
+        ],
+      },
+      {
+        h: 'How I Would Do It Again',
+        ordered: true,
+        list: [
+          'Write down one version of the name, address, website and description, and use it everywhere.',
+          'Start with Google Business Profile and the directories that show reviews. A client will look there first.',
+          'Then take the directories of your own industry and city, and check that their newest listings are recent.',
+          'Close the tab when a site asks for a fee, a link back or marketing calls.',
+          'Open every listing signed out before you count it. A saved form is not a live page.',
+          'Stop after the good ones. Spam directories that list you without asking are [no reason to disavow](/articles/why-i-did-not-disavow-1863-spam-domains/) either.',
+        ],
+      },
+      {
+        h: 'What This Test Does Not Prove',
+        p: [
+          'It is one site, one person and two days. A company with a shop and a phone number that it wants to publish will get into more local directories than I did. Prices and rules can also change.',
+          'It says nothing about rankings yet. New links take days or weeks to show up in Ahrefs, and I had none there on 25 December. I will add the change in referring domains and Domain Rating here after 30 days.',
+          'You can check the Domain Rating of any directory before you fill in its form with my [free SEO check](/tools/website-check/).',
+        ],
+      },
+    ],
+    caseSlug: 'western-pavers-amaalah',
+    caseLabel: 'Directory listings in a client project',
+    service: 'links',
+    sources: [
+      { label: 'Google Search Central: Spam policies, link spam', url: 'https://developers.google.com/search/docs/essentials/spam-policies#link-spam' },
+      { label: 'Google Search Central: Qualify your outbound links', url: 'https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links' },
+      { label: 'Google Business Profile Help: Tips to improve your local ranking', url: 'https://support.google.com/business/answer/7091' },
+      { label: 'Ahrefs: Domain Rating, what it is and what it is good for', url: 'https://ahrefs.com/blog/domain-rating/' },
+    ],
+  },
   {
     slug: 'why-i-did-not-disavow-1863-spam-domains',
     title: 'Why I Did Not Disavow 1,863 Spam Domains',

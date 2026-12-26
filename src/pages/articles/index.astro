@@ -8,7 +8,7 @@ const t = ui.en;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
 const title = `SEO Articles from Client Work | ${person.name}`;
-const description = 'Short articles on technical SEO, indexing and link building, each one drawn from a real project with its numbers.';
+const description = 'Short articles on technical SEO, indexing and link building, each one drawn from real work with its numbers.';
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -23,7 +23,7 @@ const jsonLd = [
 <Base title={title} description={description} jsonLd={jsonLd}>
   <section class="hero page-hero">
     <h1><span class="kicker">SEO articles<span class="sr-only">: </span></span>{t.articlesTitle}</h1>
-    <p class="lead">SEO articles by Enis Azemi on indexing, backlink audits and link building. Each one comes from a real client project, with the same numbers as the case study.</p>
+    <p class="lead">SEO articles by Enis Azemi on directories, indexing, backlink audits and link building. Each one comes from a client project or a test on my own site, with its numbers.</p>
   </section>
 
   <section class="section">

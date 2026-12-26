@@ -22,8 +22,9 @@ export const GET: APIRoute = ({ site }) => {
       ...a.intro.map((p) => `<p>${text(p)}</p>`),
       ...a.blocks.flatMap((b) => [
         b.h ? `<h2>${esc(b.h)}</h2>` : '',
+        b.image ? `<figure><img src="${abs(`${b.image.src}-1000.webp`)}" alt="${esc(b.image.alt)}" /><figcaption>${esc(b.image.caption)}</figcaption></figure>` : '',
         b.table
-          ? `<table><tr>${b.table.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${b.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`
+          ? `<table><tr>${b.table.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${b.table.rows.map((r) => `<tr>${r.map((c) => `<td>${text(c)}</td>`).join('')}</tr>`).join('')}</table>`
           : '',
         b.list ? `<${b.ordered ? 'ol' : 'ul'}>${b.list.map((l) => `<li>${text(l)}</li>`).join('')}</${b.ordered ? 'ol' : 'ul'}>` : '',
         ...(b.p ?? []).map((p) => `<p>${text(p)}</p>`),
@@ -47,7 +48,7 @@ export const GET: APIRoute = ({ site }) => {
 <title>${esc(person.name)}: SEO tests and case studies</title>
 <link>${abs('/articles/')}</link>
 <atom:link href="${abs('/rss.xml')}" rel="self" type="application/rss+xml" />
-<description>Articles on technical SEO and link building by ${esc(person.name)}, a freelance SEO consultant. Each one comes from a real project, with its numbers.</description>
+<description>Articles on technical SEO and link building by ${esc(person.name)}, a freelance SEO consultant. Each one comes from a client project or an own test, with its numbers.</description>
 <language>en-us</language>
 <lastBuildDate>${day(latest)}</lastBuildDate>
 ${items.join('\n')}
