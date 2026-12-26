@@ -10,15 +10,14 @@ const enabled = Boolean(import.meta.env.PUBLIC_TOOL);
 const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
 const description = 'Check the on-page and technical SEO basics of any page in seconds: title, meta description, headings, indexing, sitemap, HTTPS and Domain Rating by Ahrefs.';
 // Launch directories that list this tool and link back to it. They check this page for the link daily,
-// so keep the addresses as they are.
+// so keep the links. NewTool and SumoDir: change to /item/free-website-seo-check once those pages are public.
 const listedOn = [
   { name: 'twelve.tools', url: 'https://twelve.tools' },
   { name: 'Findly.tools', url: 'https://findly.tools/free-website-seo-check?utm_source=free-website-seo-check&utm_medium=badge' },
   { name: 'DailyPings', url: 'https://dailypings.com/p/free-website-seo-check' },
   { name: 'neeed.directory', url: 'https://neeed.directory/products/free-website-seo-check?utm_source=free-website-seo-check' },
-  { name: 'NewTool.site', url: 'https://newtool.site/item/free-website-seo-check?utm_source=enisazemi.me' },
-  { name: 'SumoDir', url: 'https://sumodir.com/item/free-website-seo-check' },
-  { name: 'CodeHype', url: 'https://www.codehype.ai/product/free-website-seo-check?utm_source=codehype_badge' },
+  { name: 'NewTool.site', url: 'https://newtool.site' },
+  { name: 'SumoDir', url: 'https://sumodir.com' },
 ];
 const jsonLd = [
   {
