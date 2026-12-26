@@ -949,7 +949,7 @@ export const articles: Article[] = [
       'A site with 200+ city pages had most of them missing from Google. A ten-page test in Search Console showed whether the cause was crawling or the pages.',
     lead: '"Crawled - currently not indexed" means that Google read the page and decided against it. Here, Google crawled nine of ten test pages in a day and indexed none. The cause was near-duplicate pages, not crawling.',
     date: '2026-12-23',
-    updated: '2026-12-24',
+    updated: '2026-12-26',
     tag: 'Indexing',
     minutes: 4,
     intro: [
@@ -983,6 +983,7 @@ export const articles: Article[] = [
         p: [
           'Ten pages are a sample, not the whole site. The test does not say which pages Google would index after a rewrite, and it does not say how long that would take.',
           'What it does say is where to stop looking. Resubmitting the sitemap or requesting indexing again will not help a page that Google has already read and declined.',
+          'On a new site with pages that differ from each other, the picture was the opposite: [16 of 17 pages were indexed within a day](/articles/new-site-indexing-test/), with or without a request.',
         ],
       },
       {
