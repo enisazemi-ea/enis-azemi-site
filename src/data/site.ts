@@ -77,6 +77,8 @@ export const person = {
     'https://www.semfirms.com/profile/enis-azemi',
     'https://www.pickanagency.com/agencies/enis-azemi',
     'https://citylocalpro.com/biz/enis-azemi',
+    'https://agencyvista.com/agency/enis-azemi',
+    'https://www.jayde.com/profiles/01908837',
     'https://www.cylex.us.com/company/enis-azemi-40830568.html',
     'https://bizidex.com/en/enis-azemi-seo-1148929',
     'https://www.tupalo.co/new-rochelle-new-york/enis-azemi',
