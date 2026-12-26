@@ -3,10 +3,11 @@
 // Articles and case studies carry their own dates (articles.ts and `campaigns` in site.ts).
 import { campaigns } from './site';
 import { articles } from './articles';
+import { articlesBaseDe, articlesDe } from './articles-de';
 
 export const pageUpdated: Record<string, string> = {
-  '/': '2026-12-25',
-  '/de/': '2026-12-25',
+  '/': '2026-12-26',
+  '/de/': '2026-12-26',
   '/about/': '2026-12-26',
   '/de/ueber-mich/': '2026-12-26',
   '/pricing/': '2026-12-26',
@@ -19,16 +20,18 @@ export const pageUpdated: Record<string, string> = {
   '/de/leistungen/technisches-seo/': '2026-12-24',
   '/services/on-page-seo/': '2026-12-24',
   '/de/leistungen/onpage-seo/': '2026-12-24',
-  '/services/link-building/': '2026-12-24',
-  '/de/leistungen/linkaufbau/': '2026-12-24',
+  '/services/link-building/': '2026-12-26',
+  '/de/leistungen/linkaufbau/': '2026-12-26',
   '/services/german-link-building/': '2026-12-24',
   '/de/leistungen/linkaufbau-dach/': '2026-12-24',
-  '/articles/': '2026-12-25',
+  '/articles/': '2026-12-26',
+  '/de/artikel/': '2026-12-26',
   '/tools/website-check/': '2026-12-24',
 };
 
 export const lastmod: Record<string, string> = {
   ...pageUpdated,
   ...Object.fromEntries(campaigns.map((c) => [`/work/${c.slug}/`, c.updated])),
+  ...Object.fromEntries(articlesDe.map((a) => [`${articlesBaseDe}${a.slug}/`, a.updated ?? a.date])),
   ...Object.fromEntries(articles.map((a) => [`/articles/${a.slug}/`, a.updated ?? a.date])),
 };

@@ -487,7 +487,7 @@ export const services: Service[] = [
         q: { en: 'What kind of links do you build?', de: 'Welche Arten von Links bauen Sie auf?' },
         a: {
           en: 'Guest posts, niche edits (link insertions in existing articles), resource page links, broken link building, expert quote placements, [local citations](/articles/seo-directories-tested/) and digital PR. Which mix fits depends on your niche and your target pages.',
-          de: 'Gastbeiträge, Niche Edits (Link-Platzierungen in bestehenden Artikeln), Links von Ressourcenseiten, Broken-Link-Building, Expertenzitate, [lokale Verzeichniseinträge](/articles/seo-directories-tested/) und digitale PR. Welche Mischung passt, hängt von Ihrer Nische und Ihren Zielseiten ab.',
+          de: 'Gastbeiträge, Niche Edits (Link-Platzierungen in bestehenden Artikeln), Links von Ressourcenseiten, Broken-Link-Building, Expertenzitate, [lokale Verzeichniseinträge](/de/artikel/seo-verzeichnisse-test/) und digitale PR. Welche Mischung passt, hängt von Ihrer Nische und Ihren Zielseiten ab.',
         },
       },
       {

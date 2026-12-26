@@ -44,6 +44,572 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    "slug": "link-building-packages-compared",
+    "title": "Link Building Packages: 10 Providers, $131 to $440 a Link",
+    "description": "I read the public prices of 10 link building packages on one day. The full table with price per link, site approval, replacement terms and contract length.",
+    "date": "2026-12-26",
+    "tag": "Link building prices",
+    "minutes": 5,
+    "share": "/articles/packages-share.png",
+    "caseSlug": "qr-code-saas",
+    "caseLabel": "A client campaign with about two links a month",
+    "service": "links",
+    "sources": [
+      {
+        "label": "Google Search Central: Spam policies, link spam",
+        "url": "https://developers.google.com/search/docs/essentials/spam-policies#link-spam"
+      }
+    ],
+    "lead": "Link building packages cost between $131 and $440 per link if you take the smallest one on offer. I read the public prices of ten providers on one day, 26 December 2026. The middle price is $350 per link.",
+    "intro": [
+      "I sell link building myself, so I am not neutral. That is why every price below links to its source, and why my own offer stands in the table as well, with what it leaves out.",
+      "An AI assistant collected the prices from the pages of the providers. They are list prices."
+    ],
+    "blocks": [
+      {
+        "h": "Price per Link of the Smallest Package",
+        "image": {
+          "src": "/articles/packages-price", "width": 2000, "height": 1538, "phone": { "width": 1120, "height": 2066 },
+          "alt": "Bar chart of the price per link in the smallest package: FATJOE 131 dollars, GoPeak 190, SaaSy Links 250, Link Fish Media 350, Editorial.Link 350, Outreach Desk 350, LinkBuilder.io 375, Sure Oak 389, OneLittleWeb 428, LinkPanda 440.",
+          "caption": "List prices from the provider pages, 26 December 2026. GoPeak sells single placements, from $190 on a longer term."
+        }
+      },
+      {
+        "h": "10 Link Building Packages Compared",
+        "table": {
+          "head": [
+            "Provider",
+            "Smallest package",
+            "Per link",
+            "Largest package"
+          ],
+          "rows": [
+            [
+              "[FATJOE](https://fatjoe.com/grow/)",
+              "$655 per campaign, 5 links",
+              "$131",
+              "$262 (15 links)"
+            ],
+            [
+              "[GoPeak](https://www.gopeak.io/link-building-packages)",
+              "Single placements, $250 on a monthly term",
+              "$190",
+              "Not listed"
+            ],
+            [
+              "[SaaSy Links](https://saasylinks.com/link-building-packages/)",
+              "$1,250 a month, 5 links",
+              "$250",
+              "$350 (15 links)"
+            ],
+            [
+              "[Link Fish Media](https://www.linkfishmedia.com/link-building-services/link-building-packages/)",
+              "$1,050 a month, 3 links",
+              "$350",
+              "Not listed"
+            ],
+            [
+              "[Editorial.Link](https://editorial.link/pricing/)",
+              "$1,750, 5 links",
+              "$350",
+              "$300 (20 links)"
+            ],
+            [
+              "[Outreach Desk](https://outreachdesk.com/pricing-plan/)",
+              "$3,500 a month, 10 links",
+              "$350",
+              "$300 (20 links)"
+            ],
+            [
+              "[LinkBuilder.io](https://linkbuilder.io/pricing/)",
+              "$2,999 a month, 8 links",
+              "$375",
+              "$377 (53 links)"
+            ],
+            [
+              "[Sure Oak](https://sureoak.com/plans)",
+              "$3,500 a month, 9 links",
+              "$389",
+              "$357 (28 links)"
+            ],
+            [
+              "[OneLittleWeb](https://onelittleweb.com/pricing/)",
+              "$2,999 a month, 7 links",
+              "$428",
+              "$370 (27 links)"
+            ],
+            [
+              "[LinkPanda](https://linkpanda.com/pricing/)",
+              "$4,400 a month, 10 links",
+              "$440",
+              "$456 (20 links)"
+            ],
+          ["[My own package](/pricing/)", "$600 a month, about 4 links", "$150 plus fees", "One package"]
+          ],
+          "wide": true
+        },
+        "p": [
+          "FATJOE shows its dollar prices as an approximate conversion from pounds. OneLittleWeb also sells a trial with 3 links for $999, and GoPeak one with 3 links and 2 brand mentions for $990.",
+          "My $150 is for the work only: if a publisher charges a fee, it comes on top. The other pages do not all say whether their price covers such fees, so ask before you compare."
+        ]
+      },
+      {
+        "h": "Three Things the Prices Show",
+        "p": [
+          "A bigger package is not always cheaper per link. At Sure Oak, OneLittleWeb, Editorial.Link and Outreach Desk the price per link falls by 8 to 14 percent from the smallest to the largest package. At LinkBuilder.io it stays the same. At SaaSy Links, FATJOE and LinkPanda it rises, because the larger packages contain sites with a higher Domain Rating.",
+          "The metric sets the price. FATJOE starts with sites from DR 20, SaaSy Links and LinkPanda with DR 50. A price per link means little without the kind of site behind it.",
+          "The entry price decides who can buy. Three of the ten providers have a fixed package below $1,500: FATJOE, Link Fish Media and SaaSy Links. Five start at $2,999 a month or more."
+        ]
+      },
+      {
+        "h": "Link Approval and Lost Links",
+        "table": {
+          "head": [
+            "Provider",
+            "If a link is removed",
+            "You approve the sites"
+          ],
+          "rows": [
+            [
+              "OneLittleWeb",
+              "Not stated",
+              "Yes"
+            ],
+            [
+              "Editorial.Link",
+              "Not stated",
+              "Yes"
+            ],
+            [
+              "LinkPanda",
+              "Replaced within 12 months",
+              "Optional"
+            ],
+            [
+              "GoPeak",
+              "Restored or replaced within 12 months",
+              "Live links, on the trial"
+            ],
+            [
+              "Sure Oak",
+              "Not stated",
+              "Not at list price"
+            ],
+            [
+              "SaaSy Links",
+              "One year of insurance",
+              "Not stated"
+            ],
+            [
+              "FATJOE",
+              "Lifetime guarantee",
+              "Not stated"
+            ],
+            [
+              "Outreach Desk",
+              "Not stated",
+              "Not stated"
+            ],
+            [
+              "Link Fish Media",
+              "Not stated",
+              "Not stated"
+            ],
+            [
+              "LinkBuilder.io",
+              "Not stated",
+              "Not stated"
+            ]
+          ]
+        },
+        "p": [
+          "\"Not stated\" means that I did not find it on the page with the prices. It can stand somewhere else or in the contract.",
+          "The term differs as well. SaaSy Links works month to month, LinkPanda has a minimum of three months for most plans, and LinkBuilder.io has a six-month contract with a 90-day window to leave."
+        ]
+      },
+      {
+        "h": "Questions to Ask Before You Buy",
+        "ordered": true,
+        "list": [
+          "Which sites did you place links on last month? Ask for three live examples.",
+          "Do I see and approve each site before anything goes live?",
+          "How much organic traffic does the site have, and to which pages?",
+          "How do you get the links, and which costs come on top of the package?",
+          "What happens if a link is removed after four months?",
+          "What is the total for the shortest term I can sign?"
+        ]
+      },
+      {
+        "h": "How Many Links Does a Site Need?",
+        "p": [
+          "Often fewer than a package contains. One of my clients, a SaaS tool, went [from DR 12 to 59 in 13 months](/articles/dr-12-to-59-saas-link-building/) with about two links a month. Each site had to show real traffic, relevance and a clean link profile first.",
+          "That is one site, and Domain Rating is not a Google metric. But it is a reason to start small, look at the first links, and only then pay for more.",
+          "If your site has technical problems, [fix those first](/services/technical-seo/). A link cannot help a page that [Google has not indexed](/articles/crawled-not-indexed-ten-page-test/)."
+        ]
+      },
+      {
+        "h": "What This Comparison Does Not Prove",
+        "p": [
+          "A price list says nothing about the quality of the links. I did not order from any of the ten, and I do not rank them. I picked them because they show up in Google for searches about link building packages and prices, or are named on those pages, and because they publish a price.",
+          "Prices change. Check the page of the provider on the day you buy."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "profile-creation-sites-tested",
+    "title": "42 Profile Creation Sites Tested: 2 Useful Links",
+    "description": "I created 42 free profiles for my own site and checked each one signed out. 5 had a followed link, and 3 of those 5 pages are closed to Google. The full list.",
+    "date": "2026-12-26",
+    "tag": "Profile backlinks",
+    "minutes": 6,
+    "share": "/articles/profile-test-share.png",
+    "caseSlug": "western-pavers-amaalah",
+    "caseLabel": "Profiles and listings in a client project",
+    "service": "links",
+    "sources": [
+      {
+        "label": "Google Search Central: Robots meta tag and X-Robots-Tag",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      },
+      {
+        "label": "Ahrefs: Domain Rating, what it is and what it is good for",
+        "url": "https://ahrefs.com/blog/domain-rating/"
+      }
+    ],
+    "lead": "Most profile creation sites give you a nofollow link. I created 42 free profiles for my own site and opened each one without signing in. Five had a followed link that I could confirm, and three of those five pages tell Google to stay away. Two are left.",
+    "intro": [
+      "Lists of profile creation sites promise free followed backlinks. My site was new, so I could test that promise from zero.",
+      "An AI assistant filled in the profiles and read the code of each page. I gave it my business details and signed in where a site needed me. All numbers are from 26 December 2026, when the profiles were one to two days old."
+    ],
+    "blocks": [
+      {
+        "h": "The Result",
+        "image": {
+          "src": "/articles/profile-test-results", "width": 2000, "height": 1164, "phone": { "width": 1120, "height": 1488 },
+          "alt": "Bar chart of 42 profiles: 2 with a followed link on a page open to Google, 18 with a nofollow link on an open page, 3 with the website as text only, 3 with a followed link on a page closed to Google, 14 other pages closed to Google, 2 not visible or not measurable.",
+          "caption": "What visitors and Google get on each of the 42 profile pages, 26 December 2026."
+        },
+        "p": [
+          "\"Closed\" means that the page carries a noindex rule, in its code or in the header that the server sends. \"Open\" means that I found no such rule. It does not mean that Google has indexed the page."
+        ]
+      },
+      {
+        "h": "Why a Followed Link Is Not Always a Followed Link",
+        "p": [
+          "Most checks look only at the link. If it has no nofollow, it goes on the list of followed backlinks. That is half of the check.",
+          "Linktree, SlideShare and Product Hunt gave me a link without nofollow. But all three pages carry a robots rule with \"noindex, nofollow\". According to [Google](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag), nofollow in that place covers every link on the page. So the link looks followed, and it is not.",
+          "I expect that some of these rules go away when a profile is older or more active. That is an assumption. I will check again after 30 days."
+        ]
+      },
+      {
+        "h": "The 42 Profile Creation Sites",
+        "table": {
+          "head": [
+            "Site",
+            "Page for Google",
+            "DR",
+            "Website link"
+          ],
+          "rows": [
+            [
+              "Beacons",
+              "Open",
+              "91",
+              "Followed"
+            ],
+            [
+              "Raindrop",
+              "Open. Only the homepage link is followed",
+              "69",
+              "Followed"
+            ],
+            [
+              "Linktree",
+              "Closed (noindex)",
+              "94",
+              "Followed, closed"
+            ],
+            [
+              "Product Hunt",
+              "Closed (noindex)",
+              "92",
+              "Followed, closed"
+            ],
+            [
+              "SlideShare",
+              "Closed (noindex)",
+              "92",
+              "Followed, closed"
+            ],
+            [
+              "GitHub",
+              "Open",
+              "97",
+              "Nofollow"
+            ],
+            [
+              "Gravatar",
+              "Open",
+              "97",
+              "Nofollow"
+            ],
+            [
+              "Medium",
+              "Open",
+              "94",
+              "Nofollow"
+            ],
+            [
+              "Behance",
+              "Open",
+              "94",
+              "UGC"
+            ],
+            [
+              "Blogger",
+              "Open",
+              "94",
+              "Nofollow"
+            ],
+            [
+              "Issuu",
+              "Open",
+              "93",
+              "Nofollow"
+            ],
+            [
+              "GitLab",
+              "Open",
+              "92",
+              "Nofollow"
+            ],
+            [
+              "Docker Hub",
+              "Open",
+              "92",
+              "Nofollow"
+            ],
+            [
+              "DEV",
+              "Open",
+              "91",
+              "UGC"
+            ],
+            [
+              "Luma",
+              "Open",
+              "91",
+              "Nofollow"
+            ],
+            [
+              "CodePen",
+              "Open",
+              "91",
+              "Nofollow"
+            ],
+            [
+              "about.me",
+              "Open",
+              "90",
+              "Nofollow"
+            ],
+            [
+              "Devpost",
+              "Open",
+              "89",
+              "Nofollow"
+            ],
+            [
+              "Speaker Deck",
+              "Open",
+              "88",
+              "Nofollow"
+            ],
+            [
+              "Flipboard",
+              "Open",
+              "88",
+              "Nofollow"
+            ],
+            [
+              "Lnk.Bio",
+              "Open",
+              "84",
+              "Nofollow"
+            ],
+            [
+              "Hashnode",
+              "Open",
+              "83",
+              "Nofollow"
+            ],
+            [
+              "Peerlist",
+              "Open since the profile is 40% complete",
+              "78",
+              "Nofollow"
+            ],
+            [
+              "Google Developer profile",
+              "Open",
+              "99",
+              "Text only"
+            ],
+            [
+              "Padlet",
+              "Open",
+              "90",
+              "Text only"
+            ],
+            [
+              "StackShare",
+              "Open",
+              "78",
+              "Text only"
+            ],
+            [
+              "WordPress.org",
+              "Closed (noindex)",
+              "97",
+              "Nofollow"
+            ],
+            [
+              "Vimeo",
+              "Closed (noindex)",
+              "96",
+              "Nofollow"
+            ],
+            [
+              "Substack",
+              "Closed (noindex)",
+              "94",
+              "Nofollow"
+            ],
+            [
+              "Quora",
+              "Closed (noindex)",
+              "92",
+              "Nofollow"
+            ],
+            [
+              "Figma",
+              "Closed (noindex)",
+              "92",
+              "Nofollow"
+            ],
+            [
+              "Moz",
+              "Closed (noindex)",
+              "91",
+              "Nofollow"
+            ],
+            [
+              "Postman",
+              "Closed (noindex)",
+              "90",
+              "Nofollow"
+            ],
+            [
+              "Taplink",
+              "Closed (noindex)",
+              "87",
+              "Nofollow"
+            ],
+            [
+              "Contra",
+              "Closed (noindex)",
+              "84",
+              "Nofollow"
+            ],
+            [
+              "Indie Hackers",
+              "Closed (noindex)",
+              "82",
+              "Nofollow"
+            ],
+            [
+              "Slides",
+              "Closed (noindex)",
+              "82",
+              "Nofollow"
+            ],
+            [
+              "Observable",
+              "Closed (noindex)",
+              "82",
+              "Nofollow"
+            ],
+            [
+              "daily.dev",
+              "Closed (noindex)",
+              "77",
+              "Nofollow"
+            ],
+            [
+              "Wakelet",
+              "Closed (noindex)",
+              "85",
+              "No link"
+            ],
+            [
+              "Dribbble",
+              "Page not found for visitors",
+              "93",
+              "No link"
+            ],
+            [
+              "CodeSandbox",
+              "A robot check stands in front of the page",
+              "87",
+              "Not measurable"
+            ]
+          ],
+          "wide": true
+        },
+        "p": [
+          "DR is the Domain Rating of the whole site from Ahrefs, not of my profile page."
+        ]
+      },
+      {
+        "h": "Two Profiles That Nobody Could See",
+        "p": [
+          "Signed in, everything looked fine. Signed out, two of my 42 profiles were a \"page not found\".",
+          "Peerlist hides a profile until it is 40% complete. I added three skills, and the page was public a moment later. On Dribbble the profile was still hidden on the day of the test. A shot I uploaded there was not public either: Dribbble asks for a Designer Account first.",
+          "I had already linked the Peerlist profile from my [about page](/about/). Without this check, visitors would still land on an error."
+        ]
+      },
+      {
+        "h": "What Are Profile Backlinks Good For?",
+        "p": [
+          "Profile backlinks are links from your own profile on another website. They are useful for one thing: when someone searches your name, there are more pages that say the same about you. That needs correct profiles, not many.",
+          "For rankings I do not expect anything from them. A nofollow link [does not raise a Domain Rating](https://ahrefs.com/blog/domain-rating/). A link that everybody can create in five minutes does not prove much either. My [test of 90 SEO directories](/articles/seo-directories-tested/) ended in a similar way: 4 of 17 live listings had a followed link.",
+          "What moved a Domain Rating in my work were links inside relevant articles: one SaaS client went [from DR 12 to 59 in 13 months](/articles/dr-12-to-59-saas-link-building/). That is [link building](/services/link-building/), not form filling."
+        ]
+      },
+      {
+        "h": "How to Check a Profile Link in Two Minutes",
+        "ordered": true,
+        "list": [
+          "Open the profile in a private window. If it is not there, stop.",
+          "Find the link to your website and look at its code. Look for nofollow or ugc.",
+          "Search the page code for \"noindex\" and \"nofollow\" in the robots line.",
+          "Look at the server header \"X-Robots-Tag\". Slides and Vimeo put their rule only there."
+        ],
+        "p": [
+          "Most lists of profile creation sites stop at step two."
+        ]
+      },
+      {
+        "h": "What This Test Does Not Prove",
+        "p": [
+          "It is one person, with new and mostly quiet profiles. An old account with followers and posts can get other rules than mine. Sites also change their rules without telling anyone.",
+          "I did not test rankings, and I did not check whether Google has indexed the open pages."
+        ]
+      }
+    ]
+  },
+  {
     slug: 'seo-directories-tested',
     title: '90 SEO and Business Directories Tested: 17 Went Live',
     description:
@@ -158,7 +724,7 @@ export const articles: Article[] = [
         p: [
           'A few good ones are useful. They confirm that a business exists, and a client who looks you up finds the same name and address in more than one place. For local results, Google says that [prominence](https://support.google.com/business/answer/7091) also depends on how many websites link to a business.',
           'As a way to collect links, no. Google lists [low-quality directory links](https://developers.google.com/search/docs/essentials/spam-policies#link-spam) among its examples of link spam. And 10 of my 17 listings are nofollow, which [does not raise a Domain Rating](https://ahrefs.com/blog/domain-rating/) either.',
-          'What moves a Domain Rating is links from sites that chose to link. One SaaS client went [from DR 12 to 59 in 13 months](/articles/dr-12-to-59-saas-link-building/) with about two links a month, on SaaS, marketing and e-commerce blogs. That is [link building](/services/link-building/), and it takes longer than a form.',
+          'What moves a Domain Rating is links from strong sites on the same topic. One SaaS client went [from DR 12 to 59 in 13 months](/articles/dr-12-to-59-saas-link-building/) with about two links a month, on SaaS, marketing and e-commerce blogs. That is [link building](/services/link-building/), and it takes longer than a form.',
         ],
       },
       {
@@ -405,5 +971,5 @@ export const articles: Article[] = [
 
 export const articlesByDate = [...articles].sort((a, b) => b.date.localeCompare(a.date));
 
-export const formatDate = (iso: string) =>
-  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+export const formatDate = (iso: string, lang: 'en' | 'de' = 'en') =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });

@@ -1,0 +1,75 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { person, ui } from '../../../data/site';
+import { articlesByDate, formatDate } from '../../../data/articles';
+import { articlesBaseDe, articlesDe, germanPath } from '../../../data/articles-de';
+import { personNode } from '../../../lib/schema';
+
+const t = ui.de;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
+const title = `SEO-Artikel aus eigenen Tests | ${person.name}`;
+const description = 'Artikel über Verzeichnisse, technisches SEO, Indexierung und Linkaufbau. Jeder stammt aus einem Kundenprojekt oder einem eigenen Test, mit allen Zahlen.';
+const english = articlesByDate.filter((a) => !germanPath(a.slug));
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: title,
+    url: abs(articlesBaseDe),
+    inLanguage: 'de',
+    author: personNode(abs),
+    blogPost: articlesDe.map((a) => ({ '@type': 'BlogPosting', headline: a.title, url: abs(`${articlesBaseDe}${a.slug}/`), datePublished: a.date })),
+  },
+];
+---
+<Base lang="de" alt={{ en: '/articles/', de: articlesBaseDe }} title={title} description={description} jsonLd={jsonLd}>
+  <section class="hero page-hero">
+    <h1><span class="kicker">SEO-Artikel<span class="sr-only">: </span></span>{t.articlesTitle}</h1>
+    <p class="lead">SEO-Artikel von Enis Azemi über Verzeichnisse, Indexierung und Linkaufbau. Jeder stammt aus einem Kundenprojekt oder einem Test auf meiner eigenen Website, mit allen Zahlen.</p>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <ul class="article-list">
+        {articlesDe.map((a, i) => (
+          <li>
+            <a class="article-row" href={`${base}${articlesBaseDe}${a.slug}/`}>
+              <p class="tag"><span class="num">0{i + 1}</span>{a.tag} · {formatDate(a.date, 'de')} · {a.minutes} Min. Lesezeit</p>
+              <h2 class="h3">{a.title}</h2>
+              <p>{a.description}</p>
+              <span class="more">Artikel lesen →</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Weitere Artikel auf Englisch</h2>
+      <ul class="article-list" lang="en">
+        {english.map((a) => (
+          <li>
+            <a class="article-row" href={`${base}/articles/${a.slug}/`} hreflang="en">
+              <h3 class="h3">{a.title}</h3>
+              <p>{a.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap promise case-cta">
+      <h2>Möchten Sie so einen Blick auf Ihre eigene Website?</h2>
+      <p>Senden Sie mir Ihre Website und Ihre Ziele. Ich antworte mit den ersten Punkten, die ich korrigieren oder testen würde.</p>
+      <div class="btn-row start">
+        <a class="btn btn-primary" href={`${base}/de/#contact`}>{t.cta}</a>
+        <a class="btn" href={`${base}/de/leistungen/seo-audit/`}>{t.heroAudit}</a>
+      </div>
+    </div>
+  </section>
+</Base>

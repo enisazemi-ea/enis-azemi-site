@@ -1,4 +1,5 @@
 ---
+import { articlesDe, germanPath } from '../data/articles-de';
 // About page, in English or German. The copy lives in src/data/about.ts.
 import Base from '../layouts/Base.astro';
 import { person, ui, campaigns, type Lang } from '../data/site';
@@ -137,7 +138,8 @@ const jsonLd = [
       <div>
         <h2 class="h2-small">{a.articlesTitle}</h2>
         <ul class="sources">
-          {articlesByDate.map((art) => <li><a class="more" href={`${base}/articles/${art.slug}/`} hreflang={enOnly} lang="en">{art.title} →</a></li>)}
+          {lang === 'de' && articlesDe.map((art) => <li><a class="more" href={`${base}${germanPath(art.en)}`}>{art.title} →</a></li>)}
+          {articlesByDate.filter((art) => lang === 'en' || !germanPath(art.slug)).map((art) => <li><a class="more" href={`${base}/articles/${art.slug}/`} hreflang={enOnly} lang="en">{art.title} →</a></li>)}
         </ul>
       </div>
       <div>

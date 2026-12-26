@@ -626,7 +626,7 @@ export const ui = {
       },
       {
         q: 'How does pricing work?',
-        a: `Prices are fixed and on the [pricing page](/pricing/). The SEO audit is $${audit.publicPrice} for the public option and $${audit.privatePrice} for the private one, delivered within ${audit.hours} hours. Monthly SEO starts at $${prices.small}, and link building is $${prices.links} a month for about ${prices.linkCount} live links. If you need something else, send me your website and goals and I will reply with a quote and the first things I would fix or test.`,
+        a: `Prices are fixed and on the [pricing page](/pricing/). The SEO audit is $${audit.publicPrice} for the public option and $${audit.privatePrice} for the private one, delivered within ${audit.hours} hours. Monthly SEO starts at $${prices.small}, and link building is $${prices.links} a month for about ${prices.linkCount} live links, plus any fee a publisher charges. If you need something else, send me your website and goals and I will reply with a quote and the first things I would fix or test.`,
       },
       {
         q: 'Which languages do you run outreach in?',
@@ -746,7 +746,7 @@ export const ui = {
     articlesText: 'Was ich gefunden habe, was ich empfohlen habe und was die Zahlen gezeigt haben.',
     allArticles: 'Alle Artikel →',
     readArticle: 'Artikel lesen (Englisch) →',
-    articlesNote: 'Die Artikel sind auf Englisch.',
+    articlesNote: 'Die meisten Artikel sind auf Englisch.',
     promiseTitle: 'Nur White Hat. Jede Aufgabe und jeder Link nachvollziehbar.',
     promiseText: 'Keine Abkürzungen, keine PBNs, keine Linkfarmen, kein Spam. Änderungen an Ihrer Website werden vorher mit Ihnen abgestimmt, und eine Website, die meine eigene Ahrefs-Prüfung nicht besteht, wird nicht angeschrieben.',
     promises: [
@@ -791,7 +791,7 @@ export const ui = {
       },
       {
         q: 'Wie funktioniert die Preisgestaltung?',
-        a: `Die Preise sind fest und stehen auf der [Preisseite](/de/preise/). Das SEO-Audit kostet ${audit.publicPrice} $ in der öffentlichen und ${audit.privatePrice} $ in der privaten Variante, geliefert innerhalb von ${audit.hours} Stunden. Laufendes SEO beginnt bei ${prices.small} $ im Monat, Linkaufbau kostet ${prices.links} $ im Monat mit etwa ${prices.linkCount} Live-Links. Brauchen Sie etwas anderes, senden Sie mir Ihre Website und Ihre Ziele, und ich antworte mit einem Angebot und den ersten Punkten, die ich korrigieren oder testen würde.`,
+        a: `Die Preise sind fest und stehen auf der [Preisseite](/de/preise/). Das SEO-Audit kostet ${audit.publicPrice} $ in der öffentlichen und ${audit.privatePrice} $ in der privaten Variante, geliefert innerhalb von ${audit.hours} Stunden. Laufendes SEO beginnt bei ${prices.small} $ im Monat, Linkaufbau kostet ${prices.links} $ im Monat mit etwa ${prices.linkCount} Live-Links, zuzüglich einer Gebühr, falls eine Website sie verlangt. Brauchen Sie etwas anderes, senden Sie mir Ihre Website und Ihre Ziele, und ich antworte mit einem Angebot und den ersten Punkten, die ich korrigieren oder testen würde.`,
       },
       {
         q: 'In welchen Sprachen führen Sie Outreach durch?',

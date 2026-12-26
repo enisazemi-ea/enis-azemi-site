@@ -31,14 +31,14 @@ const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const home = lang === 'de' ? `${base}/de/` : `${base}/`;
 const toolOn = Boolean(import.meta.env.PUBLIC_TOOL);
-// Articles and the free check exist in English only.
+// Case studies and the free check exist in English only.
 const enOnly = lang === 'de' ? 'en' : undefined;
 const links = [
   { href: `${base}${servicesBase[lang]}`, label: t.nav.services },
   { href: `${base}${servicePath(serviceByKey('audit'), lang)}`, label: t.nav.audit },
   { href: `${base}${pricingPath[lang]}`, label: pricing[lang].nav },
   { href: `${home}#results`, label: t.nav.results },
-  { href: `${base}/articles/`, label: t.nav.articles, hreflang: enOnly },
+  { href: `${base}${lang === 'de' ? '/de/artikel/' : '/articles/'}`, label: t.nav.articles },
   ...(toolOn ? [{ href: `${base}/tools/website-check/`, label: t.nav.tool, hreflang: enOnly }] : []),
 ];
 const otherLang: Lang = lang === 'de' ? 'en' : 'de';
@@ -138,7 +138,7 @@ const year = new Date().getFullYear();
         <nav aria-label={t.footerCols.resources}>
           <p class="footer-h">{t.footerCols.resources}</p>
           <a href={`${base}${pricingPath[lang]}`}>{pricing[lang].nav}</a>
-          <a href={`${base}/articles/`} hreflang={enOnly}>{t.articlesLabel}</a>
+          <a href={`${base}${lang === 'de' ? '/de/artikel/' : '/articles/'}`}>{t.articlesLabel}</a>
           {toolOn && <a href={`${base}/tools/website-check/`} hreflang={enOnly}>{t.nav.tool}</a>}
           <a href={`${home}#faq`}>FAQ</a>
         </nav>

@@ -1,4 +1,5 @@
 ---
+import { articlesDe, germanPath } from '../data/articles-de';
 import Base from '../layouts/Base.astro';
 import DrChart from './DrChart.astro';
 import CampaignBars from './CampaignBars.astro';
@@ -64,6 +65,10 @@ const jsonLd = [
     })),
   },
 ];
+// Three articles. On the German page, articles with a German version come first.
+const cards = lang === 'de'
+  ? [...articlesDe.map((a) => ({ a, path: germanPath(a.en) as string, own: true })), ...articlesByDate.filter((a) => !germanPath(a.slug)).map((a) => ({ a, path: `/articles/${a.slug}/`, own: false }))].slice(0, 3)
+  : articlesByDate.slice(0, 3).map((a) => ({ a, path: `/articles/${a.slug}/`, own: true }));
 ---
 <Base lang={lang} title={t.seoTitle} description={t.seoDesc} alt={{ en: '/', de: '/de/' }} jsonLd={jsonLd}>
   <section class="hero">
@@ -261,15 +266,15 @@ const jsonLd = [
           <h2>{t.articlesTitle}</h2>
           <p class="sub">{t.articlesText} {t.articlesNote}</p>
         </div>
-        <a class="more" href={`${base}/articles/`} hreflang={lang === 'de' ? 'en' : undefined}>{t.allArticles}</a>
+        <a class="more" href={`${base}${lang === 'de' ? '/de/artikel/' : '/articles/'}`}>{t.allArticles}</a>
       </div>
       <div class="grid grid-3 swipe">
-        {articlesByDate.slice(0, 3).map((a, i) => (
-          <a class="article-card link-card" href={`${base}/articles/${a.slug}/`} lang="en" hreflang={lang === 'de' ? 'en' : undefined}>
+        {cards.map(({ a, path, own }, i) => (
+          <a class="article-card link-card" href={`${base}${path}`} lang={own ? undefined : 'en'} hreflang={own ? undefined : 'en'}>
             <p class="tag"><span class="num">0{i + 1}</span>{a.tag}</p>
             <h3>{a.title}</h3>
             <p>{a.description}</p>
-            <span class="more" lang={lang}>{t.readArticle}</span>
+            <span class="more" lang={lang}>{own && lang === 'de' ? 'Artikel lesen →' : t.readArticle}</span>
           </a>
         ))}
       </div>

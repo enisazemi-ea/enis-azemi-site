@@ -1,0 +1,9 @@
+---
+import ArticlePage from '../../../components/ArticlePage.astro';
+import { articlesDe } from '../../../data/articles-de';
+
+export function getStaticPaths() {
+  return articlesDe.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+---
+<ArticlePage a={Astro.props.a} lang="de" />
