@@ -30,6 +30,7 @@ export const person = {
   // More personal profiles. Only in the markup of the About page.
   moreProfiles: [
     'https://peerlist.io/enisazemi',
+    'https://www.calameo.com/accounts/8367419',
     'https://gitlab.com/azemiieniis',
     'https://hashnode.com/@enisazemi',
     'https://www.indiehackers.com/enisazemi',
