@@ -26,9 +26,10 @@ export const person = {
     { name: 'Speaker Deck', url: 'https://speakerdeck.com/enisazemi' },
     { name: 'about.me', url: 'https://about.me/enisazemi' },
   ],
-  // Left out until they open for signed-out visitors (both answer 404): peerlist.io/enisazemi, dribbble.com/enis-azemi.
+  // Left out until it opens for signed-out visitors (it answers 404): dribbble.com/enis-azemi.
   // More personal profiles. Only in the markup of the About page.
   moreProfiles: [
+    'https://peerlist.io/enisazemi',
     'https://gitlab.com/azemiieniis',
     'https://hashnode.com/@enisazemi',
     'https://www.indiehackers.com/enisazemi',
