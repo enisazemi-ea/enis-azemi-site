@@ -44,6 +44,167 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    "slug": "how-many-backlinks-do-i-need",
+    "title": "How Many Backlinks Do I Need? 217 Ranking Pages Counted",
+    "description": "I counted the links behind 217 first page results for 30 keywords. 73 of 162 subpages had five linking websites or fewer. How to find your own number.",
+    "date": "2026-12-26",
+    "tag": "Link building",
+    "minutes": 6,
+    "share": "/articles/backlinks-share.png",
+    "caseSlug": "qr-code-saas",
+    "caseLabel": "A client campaign with about two links a month",
+    "service": "links",
+    "sources": [
+      {
+        "label": "Ahrefs: Domain Rating, what it is and what it is good for",
+        "url": "https://ahrefs.com/blog/domain-rating/"
+      }
+    ],
+    "lead": "For one page, often fewer than you think. I counted the linking websites behind 217 pages on the first page of Google for 30 keywords. The middle subpage had nine of them, and 73 of 162 subpages had five or fewer. The catch is the website around the page: most of those subpages sit on strong domains.",
+    "intro": [
+      "The usual answers to this question run from \"a few\" to \"300 to 500\". Both can be true, because they count different things. A homepage collects every link a business ever gets. The page that ranks for one service often has almost none of its own.",
+      "An AI assistant pulled the numbers from Ahrefs and did the arithmetic. I sell link building, so I have an interest in the answer. The full list of keywords is at the end, so you can check it."
+    ],
+    "blocks": [
+      {
+        "h": "What I Counted",
+        "p": [
+          "The list of 30 keywords was fixed before any link count was read: ten local searches in New York, ten business services and ten types of software. For each one I took the normal results on page one, without ads, maps and AI answers. That left 217 pages, six to eight per keyword.",
+          "For every page I noted two things from Ahrefs. Referring domains are the different websites that link to that exact address. [Domain Rating](https://ahrefs.com/blog/domain-rating/), or DR, is the strength of the links to the whole website, from 0 to 100."
+        ]
+      },
+      {
+        "h": "Subpages Need Few Links of Their Own",
+        "image": {
+          "src": "/articles/backlinks-needed-results",
+          "width": 2000,
+          "height": 1004,
+          "phone": {
+            "width": 1120,
+            "height": 1352
+          },
+          "alt": "Stacked bars of 162 ranking subpages by number of referring domains. Local searches: 29 of 39 have five or fewer. Business services: 32 of 60. Software: 12 of 63, and 27 of 63 have more than 100.",
+          "caption": "162 subpages on the first page of Google for 30 keywords, by number of referring domains. Ahrefs data, read on 26 December 2026."
+        },
+        "table": {
+          "head": [
+            "Type of search",
+            "Subpages",
+            "Middle number of referring domains",
+            "Five or fewer"
+          ],
+          "rows": [
+            [
+              "Local, New York",
+              "39",
+              "2",
+              "29"
+            ],
+            [
+              "Business services",
+              "60",
+              "4.5",
+              "32"
+            ],
+            [
+              "Software",
+              "63",
+              "59",
+              "12"
+            ],
+            [
+              "All",
+              "162",
+              "9",
+              "73"
+            ]
+          ],
+          "wide": true
+        },
+        "p": [
+          "The type of search changes the answer more than anything else. A page for a local service ranks with a handful of links or none. For software keywords, 27 of 63 subpages have more than 100 linking websites.",
+          "Yelp alone holds 16 of the 162 places, with almost no links to the single pages. Without Yelp, the middle number for all subpages rises from 9 to 14."
+        ]
+      },
+      {
+        "h": "The Website Around the Page Does the Work",
+        "p": [
+          "Of the 73 subpages with five or fewer linking websites, 47 sit on a domain with DR 70 or more. Yelp, Reddit and large companies seem to need almost no links to the single page. The links to the rest of the website probably help it.",
+          "Only 15 of the 73 are on a website with DR 50 or less. They are the interesting ones for a small business. They show up for 10 of the 30 keywords, among them \"tax accountant nyc\", \"technical seo services\" and \"dental billing services\". So a small website can reach page one with a good subpage and hardly any links to it. It does not happen for every keyword."
+        ]
+      },
+      {
+        "h": "A Thousand Links Can Mean Very Little",
+        "p": [
+          "55 of the 217 results are homepages. The middle homepage has 1,025 referring domains, which sounds like a reason to order a thousand links. Look at the strength and the picture changes.",
+          "20 of these homepages have a DR below 20, and 16 of those 20 still have more than 500 linking websites. One plumber has 1,014 linking websites and DR 4. Small sites often collect hundreds of junk links without doing anything. A client of mine had [1,863 linking domains and DR 0](/articles/why-i-did-not-disavow-1863-spam-domains/).",
+          "So the number alone says little. A handful of links from [real websites on your topic](/services/link-building/) is a different thing from a thousand scraped directories."
+        ]
+      },
+      {
+        "h": "Where a Small Website Can Compete",
+        "table": {
+          "head": [
+            "Type of search",
+            "Keywords with a DR 50 or lower website on page one"
+          ],
+          "rows": [
+            [
+              "Local, New York",
+              "10 of 10"
+            ],
+            [
+              "Business services",
+              "7 of 10"
+            ],
+            [
+              "Software",
+              "3 of 10"
+            ]
+          ]
+        },
+        "p": [
+          "If the whole first page is above DR 70, a few links to one page will probably not close the gap. Pick a narrower keyword first. For \"law firm billing software\", a vendor with DR 38 is on page one. For the broader \"help desk software\", the weakest website has DR 55."
+        ]
+      },
+      {
+        "h": "How to Find Your Own Number",
+        "ordered": true,
+        "list": [
+          "Search your keyword in a private window and copy the normal results.",
+          "Cross out Yelp, Reddit, marketplaces and big brands. You are not competing with their links.",
+          "Look up the rest in a backlink checker, by exact page and not by domain. Write down referring domains and DR.",
+          "Find the weakest website of your type on that page. Its numbers are your first goal, not the average.",
+          "Compare it with your own site. My [free SEO check](/tools/website-check/) shows the Domain Rating of any domain."
+        ],
+        "p": [
+          "If your DR is close and your page is not on page one, the page is the more likely problem, not the links. Then [on-page work](/services/on-page-seo/) comes first."
+        ]
+      },
+      {
+        "h": "How Many Links a Month That Means",
+        "p": [
+          "For most small sites the useful goal is a few good links each month over a long time. One of my clients, a SaaS tool, got about two checked links a month and [went from DR 12 to 59 in 13 months](/articles/dr-12-to-59-saas-link-building/). If you want to know what that costs, I compared [the prices of ten link building packages](/articles/link-building-packages-compared/)."
+        ]
+      },
+      {
+        "h": "What This Does Not Prove",
+        "p": [
+          "The count shows which links ranking pages have. It does not show that the links are the reason they rank. Content, age, location and the searcher all play a part, and Google does not use Domain Rating.",
+          "Thirty keywords are a small sample, and they were chosen by hand. Ahrefs saved these result pages between 18 November and 26 December 2026, and some show local results from one city. For 20 pages Ahrefs had no number of links, and I counted those as zero. Ahrefs also does not find every link."
+        ]
+      },
+      {
+        "h": "The 30 Keywords",
+        "list": [
+          "Local: emergency plumber nyc, electrician nyc, divorce lawyer nyc, roofing company nyc, locksmith nyc, tax accountant nyc, moving company nyc, house cleaning nyc, interior designer nyc, commercial photographer nyc.",
+          "Business services: bookkeeping services, payroll services for small business, dental billing services, fractional cfo services, data entry services, link building services, technical seo services, video production services, document translation services, managed it services.",
+          "Software: field service management software, employee scheduling software, invoicing software, property management software, help desk software, applicant tracking software, law firm billing software, construction estimating software, inventory management software, appointment scheduling software."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "new-site-indexing-test",
     "title": "New Site Indexing Test: 16 of 17 Pages in One Day",
     "description": "17 pages of my new site were unknown to Google. One day later, 16 were indexed: 9 of 9 with an indexing request and 7 of 8 without one. What that proves.",
