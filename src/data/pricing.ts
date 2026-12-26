@@ -137,7 +137,7 @@ export const pricing = {
       },
       {
         q: 'What is in the link building package?',
-        a: `One package: about ${prices.linkCount} live links a month for $${prices.links}. Before outreach starts, I check every site in Ahrefs for traffic, relevance and link profile, and you approve the targets. Each live link is logged with its page, anchor, target and DR. The price covers the work: if a publisher charges a fee, it comes on top. For one SaaS client, about two links a month [moved the Domain Rating from 12 to 59 in 13 months](/articles/dr-12-to-59-saas-link-building/).`,
+        a: `One package: about ${prices.linkCount} live links a month for $${prices.links}. Before outreach starts, I check every site in Ahrefs for traffic, relevance and link profile, and you approve the targets. Each live link is logged with its page, anchor, target and DR. The price covers the work: if a publisher charges a fee, it comes on top. For one SaaS client, about two links a month [moved the Domain Rating from 12 to 59 in 13 months](/articles/dr-12-to-59-saas-link-building/). I also compared [the prices of ten link building packages](/articles/link-building-packages-compared/).`,
       },
       {
         q: 'Do I have to start with an audit?',
@@ -174,7 +174,7 @@ export const pricing = {
       },
       {
         q: 'Was ist im Linkaufbau-Paket enthalten?',
-        a: `Ein Paket: etwa ${prices.linkCount} Live-Links im Monat für ${prices.links} $. Vor dem Outreach prüfe ich jede Website in Ahrefs auf Traffic, Relevanz und Linkprofil, und Sie geben die Zielseiten frei. Jeder Live-Link wird mit Seite, Ankertext, Zielseite und DR dokumentiert. Der Preis gilt für die Arbeit: Verlangt eine Website eine Gebühr, kommt sie hinzu. Bei einem SaaS-Kunden stieg das Domain Rating mit etwa zwei Links im Monat [in 13 Monaten von 12 auf 59 (EN)](/articles/dr-12-to-59-saas-link-building/).`,
+        a: `Ein Paket: etwa ${prices.linkCount} Live-Links im Monat für ${prices.links} $. Vor dem Outreach prüfe ich jede Website in Ahrefs auf Traffic, Relevanz und Linkprofil, und Sie geben die Zielseiten frei. Jeder Live-Link wird mit Seite, Ankertext, Zielseite und DR dokumentiert. Der Preis gilt für die Arbeit: Verlangt eine Website eine Gebühr, kommt sie hinzu. Bei einem SaaS-Kunden stieg das Domain Rating mit etwa zwei Links im Monat [in 13 Monaten von 12 auf 59 (EN)](/articles/dr-12-to-59-saas-link-building/). Dazu habe ich [die Preise von zehn Linkaufbau-Paketen verglichen (EN)](/articles/link-building-packages-compared/).`,
       },
       {
         q: 'Muss ich mit einem Audit beginnen?',

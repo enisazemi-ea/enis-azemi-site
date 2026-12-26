@@ -500,15 +500,15 @@ export const services: Service[] = [
       {
         q: { en: 'How do I know what I am paying for?', de: 'Woher weiß ich, wofür ich bezahle?' },
         a: {
-          en: 'You approve the target sites before outreach starts. Every prospect, pitch and live link is logged in a shared Google Sheet with its anchor, target page and DR, and you get a weekly update.',
-          de: 'Sie geben die Zielseiten frei, bevor das Outreach beginnt. Jede Zielseite, jede Anfrage und jeder Live-Link wird mit Ankertext, Zielseite und DR in einer geteilten Google-Tabelle dokumentiert, dazu erhalten Sie ein wöchentliches Update.',
+          en: 'You approve the target sites before outreach starts. Every prospect, pitch and live link is logged in a shared Google Sheet with its anchor, target page and DR, and you get a weekly update. To compare prices, see [what ten link building packages cost](/articles/link-building-packages-compared/).',
+          de: 'Sie geben die Zielseiten frei, bevor das Outreach beginnt. Jede Zielseite, jede Anfrage und jeder Live-Link wird mit Ankertext, Zielseite und DR in einer geteilten Google-Tabelle dokumentiert, dazu erhalten Sie ein wöchentliches Update. Zum Vergleich: [was zehn Linkaufbau-Pakete kosten (EN)](/articles/link-building-packages-compared/).',
         },
       },
       {
         q: { en: 'How long until I see results?', de: 'Wie lange dauert es, bis Ergebnisse sichtbar sind?' },
         a: {
-          en: 'It depends on your niche and where the site starts. In past campaigns, a new domain went from DR 0 to 15 in one month, an established site [from DR 43 to 50 in four months](/work/kiss-me-in-paris/), and a SaaS tool from DR 12 to 59 in 13 months.',
-          de: 'Das hängt von Ihrer Nische und dem Ausgangspunkt der Website ab. In früheren Kampagnen stieg eine neue Domain in einem Monat von DR 0 auf 15, eine etablierte Website [in vier Monaten von DR 43 auf 50](/work/kiss-me-in-paris/) und ein SaaS-Tool in 13 Monaten von DR 12 auf 59.',
+          en: 'It depends on your niche and where the site starts. In past campaigns, a new domain went from DR 0 to 15 in one month, an established site [from DR 43 to 50 in four months](/work/kiss-me-in-paris/), and a SaaS tool from DR 12 to 59 in 13 months. How many links one page needs depends on the search: I [counted the links behind 217 ranking pages](/articles/how-many-backlinks-do-i-need/).',
+          de: 'Das hängt von Ihrer Nische und dem Ausgangspunkt der Website ab. In früheren Kampagnen stieg eine neue Domain in einem Monat von DR 0 auf 15, eine etablierte Website [in vier Monaten von DR 43 auf 50](/work/kiss-me-in-paris/) und ein SaaS-Tool in 13 Monaten von DR 12 auf 59. Wie viele Links eine Seite braucht, hängt von der Suchanfrage ab: Ich habe [die Links von 217 rankenden Seiten gezählt (EN)](/articles/how-many-backlinks-do-i-need/).',
         },
       },
     ],
