@@ -44,6 +44,20 @@ export const person = {
     'https://www.blogger.com/profile/11926127903117680422',
     'https://gravatar.com/azemiieniis',
     'https://linktr.ee/enisazemi',
+    'https://profiles.wordpress.org/enisazemi/',
+    'https://substack.com/@enisazemi',
+    'https://dribbble.com/enis-azemi',
+    'https://issuu.com/enisazemi',
+    'https://www.figma.com/@enisazemi',
+    'https://hub.docker.com/u/enisazemi',
+    'https://codepen.io/enisazemi',
+    'https://www.postman.com/enisazemi',
+    'https://codesandbox.io/u/enisazemi',
+    'https://flipboard.com/@enisazemiseo',
+    'https://wakelet.com/@enisazemi',
+    'https://observablehq.com/@enisazemi',
+    'https://stackshare.io/azemiieniis',
+    'https://daily.dev/enisazemi',
   ],
   // Business listings. Only in the business markup of the homepage.
   // Clutch, Trustpilot and ProvenExpert can get a visible link once they show reviews.
@@ -58,6 +72,11 @@ export const person = {
     'https://www.hotfrog.com/company/AaKrhSQ6cqG6bFCZsaqnPA/enis-azemi/new-rochelle/sales-marketing-services',
     'https://www.find-us-here.com/businesses/Enis-Azemi-New-Rochelle-New-York-USA/34687867/',
     'https://enis-azemi.hub.biz/',
+    'https://www.crunchbase.com/organization/enis-azemi',
+    'https://www.cylex.us.com/company/enis-azemi-40830568.html',
+    'https://bizidex.com/en/enis-azemi-seo-1148929',
+    'https://www.tupalo.co/new-rochelle-new-york/enis-azemi',
+    'https://ny-new-rochelle.cataloxy.us/firms/enisazemi.me.htm',
   ],
   // Paste a scheduling link here (Calendly, Cal.com, Google Calendar) to show a "Book a call" button.
   // This is the full address behind the short link https://calendar.app.google/qEChxy3e1UtHcZAN9.
