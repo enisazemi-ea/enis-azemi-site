@@ -9,6 +9,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const enabled = Boolean(import.meta.env.PUBLIC_TOOL);
 const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
 const description = 'Check the on-page and technical SEO basics of any page in seconds: title, meta description, headings, indexing, sitemap, HTTPS and Domain Rating by Ahrefs.';
+// Launch directories that list this tool and link back to it. They check this page for the link daily,
+// so keep the addresses as they are.
+const listedOn = [
+  { name: 'Findly.tools', url: 'https://findly.tools/free-website-seo-check?utm_source=free-website-seo-check&utm_medium=badge' },
+  { name: 'DailyPings', url: 'https://dailypings.com/p/free-website-seo-check' },
+  { name: 'neeed.directory', url: 'https://neeed.directory/products/free-website-seo-check?utm_source=free-website-seo-check' },
+];
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -86,6 +93,18 @@ const jsonLd = [
   </section>
 
   {enabled && (
+    <section class="listed-on" aria-label="Directories that list this tool">
+      <ul>
+        {listedOn.map((d) => (
+          <li>
+            <a href={d.url} target="_blank" rel="noopener" title={`Featured on ${d.name}`}><span>Featured on</span> {d.name}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {enabled && (
     <script is:inline>
       (() => {
         const form = document.getElementById('check-form');
@@ -155,3 +174,12 @@ const jsonLd = [
     </script>
   )}
 </Base>
+
+<style>
+  .listed-on { padding: 0 24px 56px; }
+  .listed-on ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .listed-on li { margin: 0; }
+  .listed-on a { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .listed-on a:hover { border-color: var(--ink); }
+  .listed-on span { color: var(--muted); font-weight: 400; }
+</style>

@@ -82,6 +82,8 @@ export const person = {
     'https://new-york.bizhwy.com/enis-azemi-id63234.php',
     'https://www.10seos.com/company/enis-azemi/900000110',
     'https://www.connectively.us/p/enis-azemi',
+    'https://yellowpagecity.com/US/NY/New+Rochelle/8246-Enis+Azemi/',
+    'https://www.showmysites.com/enis-azemi/',
     'https://www.cylex.us.com/company/enis-azemi-40830568.html',
     'https://bizidex.com/en/enis-azemi-seo-1148929',
     'https://www.tupalo.co/new-rochelle-new-york/enis-azemi',
