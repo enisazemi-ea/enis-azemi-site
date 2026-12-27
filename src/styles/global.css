@@ -494,6 +494,7 @@ table.data.wide td:nth-child(3) { font-family: var(--mono); font-weight: 700; }
 .article-image img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 20px; }
 .article-image figcaption { margin-top: 10px; font-size: 15px; color: var(--muted); }
 .checks.one + .prose, .numbered + .prose, .table-wrap + .prose { margin-top: 20px; }
+.prose + .checks.one, .prose + .numbered { margin-top: 14px; }
 .from-case { margin-top: 48px; }
 .sources { display: grid; gap: 8px; font-size: 17px; }
 .legal address { font-style: normal; }

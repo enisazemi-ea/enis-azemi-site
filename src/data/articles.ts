@@ -44,6 +44,163 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    "slug": "directory-backlinks-dr4",
+    "title": "Directory Backlinks: What 177 Listed Sites Show",
+    "description": "I compared 177 sites from launch directories with 109 local businesses. Same Domain Rating today, very different under the new Ahrefs DR4.",
+    "date": "2026-12-27",
+    "tag": "Directories",
+    "minutes": 5,
+    "share": "/articles/dr4-share.png",
+    "caseSlug": "qr-code-saas",
+    "caseLabel": "A client campaign with about two links a month",
+    "service": "links",
+    "sources": [
+      {
+        "label": "Ahrefs: DR4, the next version of Domain Rating",
+        "url": "https://ahrefs.com/blog/domain-rating-dr4/"
+      },
+      {
+        "label": "Botmonster: DR4 and 359 launch directories",
+        "url": "https://botmonster.com/web-dev/new-dr4-from-ahrefs-crushes-93-of-359-saas-launch-directories/"
+      },
+      {
+        "label": "Stan Ventures: DR4 and 1,000 guest post sites",
+        "url": "https://www.stanventures.com/research/data-proves-high-dr-no-traffic-sites-hit-hard-by-ahrefs-dr4-update/"
+      }
+    ],
+    "lead": "Launch directories raise a Domain Rating, and most of that gain disappears in the new version of the metric. I compared 177 websites with links from two launch directories with 109 local businesses that got links from two regional magazines. Both groups have about the same Domain Rating today, 19 and 20 in the median. Under the new DR4, the directory group falls to 0 and the local businesses keep 11.",
+    "intro": [
+      "DR4 is the next version of [Domain Rating by Ahrefs](https://ahrefs.com/blog/domain-rating-dr4/). It gives more weight to links from sites that Ahrefs believes have visitors from search. Ahrefs planned to make it the default on 1 December 2026 and then delayed it without a new date. The new scores can already be looked up.",
+      "Two studies came before this one. Botmonster looked at [359 launch directories](https://botmonster.com/web-dev/new-dr4-from-ahrefs-crushes-93-of-359-saas-launch-directories/) and found that 335 of them score lower. Stan Ventures looked at [1,000 guest post sites](https://www.stanventures.com/research/data-proves-high-dr-no-traffic-sites-hit-hard-by-ahrefs-dr4-update/). Both measured the sites that give links. I wanted to know what happens to the sites that receive them."
+    ],
+    "blocks": [
+      {
+        "h": "The Two Groups",
+        "p": [
+          "An AI assistant collected the numbers from Ahrefs on 26 December 2026, and I set the rules."
+        ]
+      },
+      {
+        "list": [
+          "Directory group: 177 websites with a followed link from Twelve Tools or Findly.tools, two launch directories. Most are small software products.",
+          "Local group: 109 websites with a followed link from Westchester Magazine or New Jersey Monthly. Most are restaurants, shops, hotels and local associations. I removed four gambling sites from the original 113."
+        ]
+      },
+      {
+        "p": [
+          "Both groups follow the same limits: a Domain Rating from 10 to 45 today, and 20 to 200 domains with followed links."
+        ]
+      },
+      {
+        "h": "The Result",
+        "image": {
+          "src": "/articles/dr4-test-results",
+          "width": 2000,
+          "height": 1474,
+          "phone": {
+            "width": 1120,
+            "height": 1770
+          },
+          "alt": "Bar chart of median ratings, DR today and DR4. Sites with directory links: 15 to 0 with 20 to 39 linking domains, 19 to 0 with 40 to 79, 29 to 6.5 with 80 to 200. Local businesses: 20 to 4.7 with 40 to 79 linking domains, 19 to 12 with 80 to 200.",
+          "caption": "Median DR today and DR4 for both groups, by number of domains with followed links. Ahrefs data, read on 26 December 2026."
+        }
+      },
+      {
+        "table": {
+          "wide": true,
+          "head": [
+            "Group, by linking domains",
+            "Sites",
+            "DR today",
+            "DR4",
+            "DR4 below 1"
+          ],
+          "rows": [
+            [
+              "Directories, 20 to 39",
+              "76",
+              "15",
+              "0",
+              "76%"
+            ],
+            [
+              "Directories, 40 to 79",
+              "63",
+              "19",
+              "0",
+              "68%"
+            ],
+            [
+              "Local, 40 to 79",
+              "29",
+              "20",
+              "4.7",
+              "24%"
+            ],
+            [
+              "Directories, 80 to 200",
+              "38",
+              "29",
+              "6.5",
+              "37%"
+            ],
+            [
+              "Local, 80 to 200",
+              "78",
+              "19",
+              "12",
+              "5%"
+            ]
+          ]
+        }
+      },
+      {
+        "p": [
+          "All ratings are medians. The local group has only two sites with fewer than 40 domains, so that row is missing.",
+          "The last two rows say the most. With 80 to 200 linking domains, the directory sites look stronger today, 29 against 19. In DR4 the order turns around, 6.5 against 12.",
+          "Of the 177 directory sites, 115 end below 1. In the local group it is 11 of 109."
+        ]
+      },
+      {
+        "h": "Why the Same Number of Links Counts Less",
+        "p": [
+          "This part is my explanation and not a measurement. Most of the small launch directories I checked in Ahrefs have close to zero visitors from search. If the sites that link to you have no visitors, DR4 gives those links little weight. Local businesses tend to collect links from newspapers, tourism pages and event calendars, and people do look those up.",
+          "It is not the word \"directory\" that decides. It is whether anybody visits the page."
+        ]
+      },
+      {
+        "h": "Seventeen Directory Sites Kept 15 or More",
+        "p": [
+          "Some sites in the directory group did well: 17 of 177 keep a DR4 of 15 or more, and nine sites in the group even gain. I looked at the links of several of the winners. They had followed links from places with real search traffic next to their directory links. The directories did not hurt them. They were just not what carried them."
+        ]
+      },
+      {
+        "h": "What I Do Differently Now",
+        "p": [
+          "I should say where I stand. My own site is new, and I have submitted it and [my free SEO check](/tools/website-check/) to many directories, including both launch directories in this test. More than 100 listings and profiles are live. In [my first directory test](/articles/seo-directories-tested/) I counted which ones follow the link and which ones Google may index. I did not look at their visitors. Now I do:"
+        ]
+      },
+      {
+        "ordered": true,
+        "list": [
+          "Look up the search traffic of a directory before you fill in the form. With almost none, expect almost nothing from the link.",
+          "Take the listings that your customers could really use: review sites, business profiles, a directory for your trade or your town.",
+          "Do not pay for a package of 100 submissions. The sites in this test show what such a link profile is worth in DR4.",
+          "Do not put a badge on every page to get one more followed link from a site without visitors.",
+          "Spend the saved hours on one thing that a visited site wants to link to. Own numbers work well for that. More on this in [how many backlinks you need](/articles/how-many-backlinks-do-i-need/)."
+        ]
+      },
+      {
+        "h": "What This Does Not Prove",
+        "p": [
+          "It does not prove that directory links hurt. Nothing in the numbers says that a site ranks worse because of them. Domain Rating is a metric by Ahrefs, not by Google, and a lower number does not change your position in the results.",
+          "The groups also differ in more than their links. The median local business has links from 114 domains, the median directory site from 44, so compare the rows of the table and not only the totals. Many local businesses are also decades old, while many of the software products are new. Two directories and two magazines are a small choice of sources. And Ahrefs was still adjusting DR4 when I took the numbers, so the final scores can be different.",
+          "What it does show is that the number of linking domains alone says little. If a report celebrates 100 new referring domains, ask how many of them have visitors. That is also the first thing I check when I [plan link building](/services/link-building/) for a client."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "how-many-backlinks-do-i-need",
     "title": "How Many Backlinks Do I Need? 217 Ranking Pages Counted",
     "description": "I counted the links behind 217 first page results for 30 keywords. 73 of 162 subpages had five linking websites or fewer. How to find your own number.",
@@ -895,6 +1052,7 @@ export const articles: Article[] = [
       'I tried to list my own site in 90 SEO and business directories. 17 were live after two days, 4 with a followed link. The full table, the costs and the traps.',
     lead: 'Most free SEO directories are not free, not open or not followed. I tried 90 SEO and business directories for my own site. After two days 17 listings were live, and 4 of them carry a followed link.',
     date: '2026-12-25',
+    updated: '2026-12-27',
     tag: 'Directories',
     minutes: 6,
     share: '/articles/directory-test-share.png',
@@ -1002,6 +1160,7 @@ export const articles: Article[] = [
         h: 'Are Directories Good for SEO?',
         p: [
           'A few good ones are useful. They confirm that a business exists, and a client who looks you up finds the same name and address in more than one place. For local results, Google says that [prominence](https://support.google.com/business/answer/7091) also depends on how many websites link to a business.',
+          'The next version of Domain Rating is also stricter with them. In [my comparison of 177 listed sites](/articles/directory-backlinks-dr4/), the median rating of sites with links from launch directories falls from 19 to 0.',
           'As a way to collect links, no. Google lists [low-quality directory links](https://developers.google.com/search/docs/essentials/spam-policies#link-spam) among its examples of link spam. And 10 of my 17 listings are nofollow, which [does not raise a Domain Rating](https://ahrefs.com/blog/domain-rating/) either.',
           'What moves a Domain Rating is links from strong sites on the same topic. One SaaS client went [from DR 12 to 59 in 13 months](/articles/dr-12-to-59-saas-link-building/) with about two links a month, on SaaS, marketing and e-commerce blogs. That is [link building](/services/link-building/), and it takes longer than a form.',
         ],
