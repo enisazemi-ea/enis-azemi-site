@@ -141,6 +141,7 @@ const year = new Date().getFullYear();
           <a href={`${base}${pricingPath[lang]}`}>{pricing[lang].nav}</a>
           <a href={`${base}${lang === 'de' ? '/de/artikel/' : '/articles/'}`}>{t.articlesLabel}</a>
           {toolOn && <a href={`${base}/tools/website-check/`} hreflang={enOnly}>{t.nav.tool}</a>}
+          <a href={`${base}/tools/hreflang-generator/`} hreflang={enOnly}>{lang === 'de' ? 'Hreflang-Generator' : 'Hreflang generator'}</a>
           <a href={`${home}#faq`}>FAQ</a>
         </nav>
         <nav aria-label={t.footerCols.contact}>
