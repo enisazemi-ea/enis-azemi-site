@@ -1,0 +1,174 @@
+---
+import Base from '../../layouts/Base.astro';
+import { person, ui } from '../../data/site';
+import { personNode } from '../../lib/schema';
+
+const t = ui.en;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
+const description = 'Free hreflang generator: paste your language versions and copy the tags for HTML, HTTP header or XML sitemap. Codes that Google ignores, like en-UK, are marked.';
+const sample = `en https://example.com/
+en-UK https://example.com/uk/
+de https://example.com/de/
+x-default https://example.com/`;
+const wrongCodes = [
+  { see: 'en-UK', use: 'en-GB', why: 'UK is a reserved code. The region code for the United Kingdom is GB.' },
+  { see: 'be for Belgium', use: 'nl-BE or fr-BE', why: 'The first part is always a language. On its own, be is Belarusian.' },
+  { see: 'en-EU', use: 'en', why: 'There is no region code for the European Union that Google accepts.' },
+  { see: 'es-419', use: 'es, or one tag per country', why: 'Google does not support the number for Latin America.' },
+  { see: 'jp, cz, dk', use: 'ja, cs, da', why: 'These are countries. The languages have other codes.' },
+  { see: 'zh-TW for the script', use: 'zh-Hant', why: 'TW is the place. For traditional characters in general, name the script.' },
+];
+const faq = [
+  { q: 'Which pages need the tags?', a: 'Every version of the page, with the same full set of lines. That includes the line that points to the page itself. If one version does not link back, Google ignores the tags between those two pages.' },
+  { q: 'Is HTML, HTTP header or sitemap better?', a: 'Google treats all three the same, and more than one brings no benefit. HTML is the usual choice. The sitemap helps when you cannot edit the head of the pages, and the header is for files like a PDF.' },
+  { q: 'Do I need x-default?', a: 'No, but it helps. It names the page for everybody who fits none of your languages, for example a page to choose a country, or your main version.' },
+  { q: 'Does hreflang improve rankings?', a: 'Not by itself. It helps Google to show the right version to the right reader. That can bring more clicks, because nobody lands on the page in the wrong language or with the wrong currency.' },
+  { q: 'What about the canonical tag?', a: 'Each version needs a canonical that points to itself. A German page with a canonical to the English page contradicts its own hreflang tag.' },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Hreflang generator',
+    url: abs('/tools/hreflang-generator/'),
+    description,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    author: personNode(abs),
+  },
+];
+---
+<Base title="Hreflang Generator: Tags With a Code Check | Enis Azemi" description={description} jsonLd={jsonLd}>
+  <section class="hero tool-hero">
+    <h1><span class="kicker">Free hreflang generator<span class="sr-only">: </span></span>Hreflang tags with <span class="accent">correct&nbsp;codes.</span></h1>
+    <p class="lead">One line for each language version: the code, a space, the full address. Copy the tags for HTML, HTTP header or sitemap. Codes that Google ignores are marked.</p>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow hl">
+      <label for="in">Your language versions</label>
+      <textarea id="in" spellcheck="false" autocapitalize="off" autocomplete="off" set:text={sample} />
+      <ul class="results" id="check" aria-live="polite"></ul>
+
+      <div class="hl-bar">
+        <div role="group" aria-label="Format">
+          <button type="button" data-f="html" aria-pressed="true">HTML</button>
+          <button type="button" data-f="http" aria-pressed="false">HTTP header</button>
+          <button type="button" data-f="xml" aria-pressed="false">Sitemap</button>
+        </div>
+        <button type="button" id="copy">Copy</button>
+      </div>
+      <pre id="out" tabindex="0" aria-label="Your hreflang tags"></pre>
+      <p class="tool-note" id="hint"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Hreflang codes that look right and are wrong</h2>
+      <div class="table-wrap hl-table">
+        <table>
+          <thead><tr><th scope="col">You see</th><th scope="col">Use</th><th scope="col">Reason</th></tr></thead>
+          <tbody>{wrongCodes.map((c) => <tr><td>{c.see}</td><td>{c.use}</td><td>{c.why}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="prose">The rules come from the <a href="https://developers.google.com/search/docs/specialty/international/localized-versions" rel="noopener" class="hl-link">Google documentation on localized versions</a>. My own site runs in English and <a href={`${base}/de/`} hreflang="de" class="hl-link">German</a> with the same tags.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap faq-wrap">
+      <h2>Questions about hreflang</h2>
+      <div class="faq">
+        {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap promise case-cta">
+      <h2>Tags are correct and Google still shows the wrong page?</h2>
+      <p>Then the reason is usually in the canonicals, the redirects or the internal links. I check these in a technical review and fix them together with you or your developer.</p>
+      <div class="btn-row start">
+        <a class="btn btn-primary" href={`${base}/services/technical-seo/`}>Technical SEO</a>
+        <a class="btn" href={`${base}/tools/website-check/`}>{t.nav.tool}</a>
+        {person.bookingUrl && <a class="btn" href={person.bookingUrl} rel="noopener">{t.book}</a>}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+(()=>{
+const L=new Set('aa ab ae af ak am an ar as av ay az ba be bg bi bm bn bo br bs ca ce ch co cr cs cu cv cy da de dv dz ee el en eo es et eu fa ff fi fj fo fr fy ga gd gl gn gu gv ha he hi ho hr ht hu hy hz ia id ie ig ii ik io is it iu ja jv ka kg ki kj kk kl km kn ko kr ks ku kv kw ky la lb lg li ln lo lt lu lv mg mh mi mk ml mn mr ms mt my na nb nd ne ng nl nn no nr nv ny oc oj om or os pa pi pl ps pt qu rm rn ro ru rw sa sc sd se sg sh si sk sl sm sn so sq sr ss st su sv sw ta te tg th ti tk tl tn to tr ts tt tw ty ug uk ur uz ve vi vo wa wo xh yi yo za zh zu'.split(' ')),R=new Set('AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' '));
+const COUNTRY={jp:'ja',cz:'cs',dk:'da',gr:'el',se:'sv',cn:'zh',kr:'ko',ua:'uk',us:'en-US',gb:'en-GB',at:'de-AT',ch:'de-CH',br:'pt-BR',mx:'es-MX',in:'',rs:'sr',vn:'vi',il:'he'};
+const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const lang=new Intl.DisplayNames(['en'],{type:'language'}),reg=new Intl.DisplayNames(['en'],{type:'region'}),scr=new Intl.DisplayNames(['en'],{type:'script'});
+let f='html';const H=' hr'+'ef="';
+function code(c){
+ if(/^x-default$/i.test(c))return{n:'x-default',t:'Everyone who fits no other line'};
+ const m=c.replace(/_/g,'-').match(/^([a-z]{2,3})(?:-([a-z]{4}))?(?:-([a-z]{2}|\d{3}))?$/i);
+ if(!m)return{e:'This is not a language code. Write it like de or de-AT.'};
+ const l=m[1].toLowerCase(),s=m[2]&&m[2][0].toUpperCase()+m[2].slice(1).toLowerCase(),r=m[3]&&m[3].toUpperCase();
+ if(!L.has(l))return{e:'"'+l+'" is not a language code.'+(COUNTRY[l]?' Did you mean '+COUNTRY[l]+'?':'')};
+ if(r==='UK')return{e:'UK is a reserved code that Google ignores. Use '+l+'-GB.'};
+ if(r==='EU'||r==='UN')return{e:r+' is a reserved code that Google ignores. Use '+l+' without a region.'};
+ if(r&&/\d/.test(r))return{e:'Google does not support numbers as a region. Use '+l+', or one line per country.'};
+ if(r&&!R.has(r))return{e:'"'+r+'" is not a country code.'};
+ return{n:[l,s,r].filter(Boolean).join('-'),t:lang.of(l)+(s?', '+scr.of(s)+' script':'')+(r?', in '+reg.of(r):''),w:/_/.test(c)?'Changed the underscore to a dash.':''}}
+function run(){
+ const ok=[],msg=[],seen={};
+ $('in').value.split(/\n/).map(x=>x.trim()).filter(Boolean).forEach(line=>{
+  const [c,...rest]=line.split(/[\s,;]+/),u=rest.join(''),k=code(c);
+  if(k.e)return msg.push(['bad',c,k.e]);
+  if(!/^https?:\/\/[^\/]+/i.test(u))return msg.push(['bad',c,'The full address with https:// is missing.']);
+  if(seen[k.n])return msg.push(['bad',c,'This code is already used for '+seen[k.n]+'.']);
+  seen[k.n]=u;ok.push([k.n,u]);msg.push(['ok',k.n,k.t+(k.w?'. '+k.w:'')])});
+ if(ok.length&&!seen['x-default'])msg.push(['warn','Note','No x-default. It is optional, and useful if you have a page to choose a language or a version for everyone else.']);
+ const langs={};ok.forEach(([c])=>{const l=c.split('-')[0];(langs[l]=langs[l]||[]).push(c)});
+ for(const l in langs)if(l!=='x'&&langs[l].length>1&&!langs[l].includes(l))msg.push(['warn','Note','You have '+langs[l].join(' and ')+' but no plain '+l+'. Add it for readers of the language in other countries.']);
+ if(ok.some(x=>/^http:/i.test(x[1]))&&ok.some(x=>/^https:/i.test(x[1])))msg.push(['warn','Note','Some addresses use http and some https.']);
+ if(ok.length===1)msg.push(['warn','Note','One version alone needs no hreflang.']);
+ const C={ok:['is-pass','✓','Valid'],warn:['is-warn','!','Note'],bad:['is-fail','×','Not valid']};
+ $('check').innerHTML=msg.map(m=>'<li class="'+C[m[0]][0]+'"><span class="badge" aria-label="'+C[m[0]][2]+'">'+C[m[0]][1]+'</span><div><strong>'+esc(m[1])+'</strong><span>'+esc(m[2])+'</span></div></li>').join('');
+ const urls=[...new Set(ok.map(x=>x[1]))];
+ $('out').textContent=!ok.length?'':f==='html'?ok.map(x=>'<link rel="alternate" hreflang="'+x[0]+'"'+H+esc(x[1])+'" />').join('\n'):
+  f==='http'?'Link: '+ok.map(x=>'<'+x[1]+'>; rel="alternate"; hreflang="'+x[0]+'"').join(', '):
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n  xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+urls.map(u=>'  <url>\n    <loc>'+esc(u)+'</loc>\n'+ok.map(x=>'    <xhtml:link rel="alternate" hreflang="'+x[0]+'"'+H+esc(x[1])+'"/>').join('\n')+'\n  </url>').join('\n')+'\n</urlset>';
+ $('out').className=f==='http'?'wrap':'';$('hint').textContent=f==='html'?'Put these lines in the head of every version.':f==='http'?'One header, in one line. Send it with every version.':'One entry for each address, and each entry has all lines.';
+}
+$('in').addEventListener('input',run);
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));run()}));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('copy').textContent='Copied'}catch(e){getSelection().selectAllChildren($('out'));$('copy').textContent='Selected'}setTimeout(()=>$('copy').textContent='Copy',1800)});
+run();
+})();
+  </script>
+</Base>
+
+<style is:global>
+  .hl label { display: block; margin-bottom: 8px; font-weight: 600; }
+  .hl textarea, .hl pre { width: 100%; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--ink); font: 500 15px/1.6 var(--mono); }
+  .hl textarea { display: block; min-height: 150px; resize: vertical; white-space: pre; overflow-x: auto; background: #fff; }
+  .hl pre { margin: 0; overflow: auto; max-height: 440px; }
+  .hl pre.wrap { max-width: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .hl .results { margin-top: 20px; }
+  .hl .results li { padding: 12px 0; }
+  .hl-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 28px 0 12px; }
+  .hl-bar div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hl-bar button { padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: 500 15px/1.4 var(--sans); cursor: pointer; }
+  .hl-bar button:hover { border-color: var(--ink); }
+  .hl-bar button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .hl .tool-note { margin-top: 12px; }
+  .hl textarea, .hl pre { font-variant-ligatures: none; }
+  .hl-table { margin-top: 20px; }
+  .hl-table table { width: 100%; border-collapse: collapse; font-size: 17px; }
+  .hl-table th, .hl-table td { padding: 12px 18px 12px 0; border-bottom: 1px solid #e6ebf0; text-align: left; vertical-align: top; }
+  .hl-table th { font-weight: 600; }
+  .hl-table td { color: var(--ink-soft); }
+  .hl-table td:nth-child(-n + 2) { font-weight: 600; color: var(--ink); }
+  .hl-link { text-decoration: underline; }
+  @media (max-width: 600px) { .hl-table table { font-size: 15.5px; } .hl-table th, .hl-table td { padding-right: 12px; } }
+</style>
