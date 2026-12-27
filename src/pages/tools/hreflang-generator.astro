@@ -14,6 +14,7 @@ x-default https://example.com/`;
 const wrongCodes = [
   { see: 'en-UK', use: 'en-GB', why: 'UK is a reserved code. The region code for the United Kingdom is GB.' },
   { see: 'be for Belgium', use: 'nl-BE or fr-BE', why: 'The first part is always a language. On its own, be is Belarusian.' },
+  { see: 'ch for Switzerland', use: 'de-CH, fr-CH or it-CH', why: 'On its own, ch is Chamorro, a language on Guam.' },
   { see: 'en-EU', use: 'en', why: 'There is no region code for the European Union that Google accepts.' },
   { see: 'es-419', use: 'es, or one tag per country', why: 'Google does not support the number for Latin America.' },
   { see: 'jp, cz, dk', use: 'ja, cs, da', why: 'These are countries. The languages have other codes.' },
@@ -42,7 +43,7 @@ const jsonLd = [
   },
 ];
 ---
-<Base title="Hreflang Generator: Tags With a Code Check | Enis Azemi" description={description} jsonLd={jsonLd}>
+<Base title="Hreflang Generator: Tags With a Code Check | Enis Azemi" description={description} jsonLd={jsonLd} image="/share-hreflang.png">
   <section class="hero tool-hero">
     <h1><span class="kicker">Free hreflang generator<span class="sr-only">: </span></span>Hreflang tags with <span class="accent">correct&nbsp;codes.</span></h1>
     <p class="lead">One line for each language version: the code, a space, the full address. Copy the tags for HTML, HTTP header or sitemap. Codes that Google ignores are marked.</p>
@@ -76,7 +77,7 @@ const jsonLd = [
           <tbody>{wrongCodes.map((c) => <tr><td>{c.see}</td><td>{c.use}</td><td>{c.why}</td></tr>)}</tbody>
         </table>
       </div>
-      <p class="prose">The rules come from the <a href="https://developers.google.com/search/docs/specialty/international/localized-versions" rel="noopener" class="hl-link">Google documentation on localized versions</a>. My own site runs in English and <a href={`${base}/de/`} hreflang="de" class="hl-link">German</a> with the same tags.</p>
+      <p class="prose">The rules come from the <a href="https://developers.google.com/search/docs/specialty/international/localized-versions" rel="noopener" class="hl-link">Google documentation on localized versions</a>. Of the 249 country codes, 110 are also a language code, and most of these pairs have nothing to do with each other. You can look them up in my <a href="https://hreflang-tags.pages.dev/" class="hl-link">list of hreflang codes</a>. My own site runs in English and <a href={`${base}/de/`} hreflang="de" class="hl-link">German</a> with the same tags.</p>
     </div>
   </section>
 
@@ -103,10 +104,11 @@ const jsonLd = [
 
   <script is:inline>
 (()=>{
-const L=new Set('aa ab ae af ak am an ar as av ay az ba be bg bi bm bn bo br bs ca ce ch co cr cs cu cv cy da de dv dz ee el en eo es et eu fa ff fi fj fo fr fy ga gd gl gn gu gv ha he hi ho hr ht hu hy hz ia id ie ig ii ik io is it iu ja jv ka kg ki kj kk kl km kn ko kr ks ku kv kw ky la lb lg li ln lo lt lu lv mg mh mi mk ml mn mr ms mt my na nb nd ne ng nl nn no nr nv ny oc oj om or os pa pi pl ps pt qu rm rn ro ru rw sa sc sd se sg sh si sk sl sm sn so sq sr ss st su sv sw ta te tg th ti tk tl tn to tr ts tt tw ty ug uk ur uz ve vi vo wa wo xh yi yo za zh zu'.split(' ')),R=new Set('AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' '));
+const L=new Map("aa:Afar|ab:Abkhazian|ae:Avestan|af:Afrikaans|ak:Akan|am:Amharic|an:Aragonese|ar:Arabic|as:Assamese|av:Avaric|ay:Aymara|az:Azerbaijani|ba:Bashkir|be:Belarusian|bg:Bulgarian|bi:Bislama|bm:Bambara|bn:Bangla|bo:Tibetan|br:Breton|bs:Bosnian|ca:Catalan|ce:Chechen|ch:Chamorro|co:Corsican|cr:Cree|cs:Czech|cu:Church Slavic|cv:Chuvash|cy:Welsh|da:Danish|de:German|dv:Divehi|dz:Dzongkha|ee:Ewe|el:Greek|en:English|eo:Esperanto|es:Spanish|et:Estonian|eu:Basque|fa:Persian|ff:Fula|fi:Finnish|fj:Fijian|fo:Faroese|fr:French|fy:Western Frisian|ga:Irish|gd:Scottish Gaelic|gl:Galician|gn:Guarani|gu:Gujarati|gv:Manx|ha:Hausa|he:Hebrew|hi:Hindi|ho:Hiri Motu|hr:Croatian|ht:Haitian Creole|hu:Hungarian|hy:Armenian|hz:Herero|ia:Interlingua|id:Indonesian|ie:Interlingue|ig:Igbo|ii:Sichuan Yi|ik:Inupiaq|io:Ido|is:Icelandic|it:Italian|iu:Inuktitut|ja:Japanese|jv:Javanese|ka:Georgian|kg:Kongo|ki:Kikuyu|kj:Kuanyama|kk:Kazakh|kl:Kalaallisut|km:Khmer|kn:Kannada|ko:Korean|kr:Kanuri|ks:Kashmiri|ku:Kurdish|kv:Komi|kw:Cornish|ky:Kyrgyz|la:Latin|lb:Luxembourgish|lg:Ganda|li:Limburgish|ln:Lingala|lo:Lao|lt:Lithuanian|lu:Luba-Katanga|lv:Latvian|mg:Malagasy|mh:Marshallese|mi:Māori|mk:Macedonian|ml:Malayalam|mn:Mongolian|mr:Marathi|ms:Malay|mt:Maltese|my:Burmese|na:Nauru|nb:Norwegian Bokmål|nd:North Ndebele|ne:Nepali|ng:Ndonga|nl:Dutch|nn:Norwegian Nynorsk|no:Norwegian|nr:South Ndebele|nv:Navajo|ny:Nyanja|oc:Occitan|oj:Ojibwa|om:Oromo|or:Odia|os:Ossetic|pa:Punjabi|pi:Pali|pl:Polish|ps:Pashto|pt:Portuguese|qu:Quechua|rm:Romansh|rn:Rundi|ro:Romanian|ru:Russian|rw:Kinyarwanda|sa:Sanskrit|sc:Sardinian|sd:Sindhi|se:Northern Sami|sg:Sango|sh:Serbo-Croatian|si:Sinhala|sk:Slovak|sl:Slovenian|sm:Samoan|sn:Shona|so:Somali|sq:Albanian|sr:Serbian|ss:Swati|st:Southern Sotho|su:Sundanese|sv:Swedish|sw:Swahili|ta:Tamil|te:Telugu|tg:Tajik|th:Thai|ti:Tigrinya|tk:Turkmen|tl:Tagalog|tn:Tswana|to:Tongan|tr:Turkish|ts:Tsonga|tt:Tatar|tw:Twi|ty:Tahitian|ug:Uyghur|uk:Ukrainian|ur:Urdu|uz:Uzbek|ve:Venda|vi:Vietnamese|vo:Volapük|wa:Walloon|wo:Wolof|xh:Xhosa|yi:Yiddish|yo:Yoruba|za:Zhuang|zh:Chinese|zu:Zulu".split('|').map(x=>x.split(':'))),R=new Set('AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' '));
 const COUNTRY={jp:'ja',cz:'cs',dk:'da',gr:'el',se:'sv',cn:'zh',kr:'ko',ua:'uk',us:'en-US',gb:'en-GB',at:'de-AT',ch:'de-CH',br:'pt-BR',mx:'es-MX',in:'',rs:'sr',vn:'vi',il:'he'};
+const MIX={be:'nl-BE',br:'pt-BR',ch:'de-CH',se:'sv-SE',kr:'ko-KR',my:'ms-MY',sg:'en-SG',ee:'et-EE',la:'lo-LA',kg:'ky-KG',kw:'ar-KW',ie:'en-IE',na:'en-NA',ng:'en-NG',cr:'es-CR',co:'es-CO',cu:'es-CU',bo:'es-BO',cv:'pt-CV',za:'en-ZA',ae:'ar-AE',ve:'es-VE',tn:'ar-TN',tw:'zh-TW',sn:'fr-SN',li:'de-LI',lu:'fr-LU'};
 const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const lang=new Intl.DisplayNames(['en'],{type:'language'}),reg=new Intl.DisplayNames(['en'],{type:'region'}),scr=new Intl.DisplayNames(['en'],{type:'script'});
+const lang={of:c=>L.get(c)},reg=new Intl.DisplayNames(['en'],{type:'region'}),scr=new Intl.DisplayNames(['en'],{type:'script'});
 let f='html';const H=' hr'+'ef="';
 function code(c){
  if(/^x-default$/i.test(c))return{n:'x-default',t:'Everyone who fits no other line'};
@@ -127,6 +129,7 @@ function run(){
   if(!/^https?:\/\/[^\/]+/i.test(u))return msg.push(['bad',c,'The full address with https:// is missing.']);
   if(seen[k.n])return msg.push(['bad',c,'This code is already used for '+seen[k.n]+'.']);
   seen[k.n]=u;ok.push([k.n,u]);msg.push(['ok',k.n,k.t+(k.w?'. '+k.w:'')])});
+ ok.forEach(([c])=>{if(MIX[c])msg.push(['warn','Is '+c+' right?','On its own, '+c+' is the language '+lang.of(c)+'. If you mean '+reg.of(c.toUpperCase())+', name the language first, for example '+MIX[c]+'.'])});
  if(ok.length&&!seen['x-default'])msg.push(['warn','Note','No x-default. It is optional, and useful if you have a page to choose a language or a version for everyone else.']);
  const langs={};ok.forEach(([c])=>{const l=c.split('-')[0];(langs[l]=langs[l]||[]).push(c)});
  for(const l in langs)if(l!=='x'&&langs[l].length>1&&!langs[l].includes(l))msg.push(['warn','Note','You have '+langs[l].join(' and ')+' but no plain '+l+'. Add it for readers of the language in other countries.']);
