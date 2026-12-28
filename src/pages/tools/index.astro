@@ -21,11 +21,13 @@ const tools: Entry[] = [
   { name: 'Anchor text counter', url: 'https://anchor-text-counter.vercel.app/', tag: 'vercel.app', text: 'Paste the anchor texts of your backlinks and see how many use your brand, your address or a keyword.' },
   { name: 'Title length checker', url: 'https://title-length-checker.netlify.app/', tag: 'netlify.app', text: 'Measures titles and meta descriptions in pixels, one page or a whole list, and marks duplicates.' },
   { name: 'Duplicate URL finder', url: 'https://duplicate-url-finder.appwrite.network/', tag: 'appwrite.network', text: 'Groups the addresses in a list that show the same page: http, www, slash, capitals and tracking parameters.' },
+  { name: 'Keyword list cleaner', url: 'https://keyword-list-cleaner.macaly.app/', tag: 'macaly.app', text: 'Removes duplicates from a keyword list, also when the same words stand in another order, and shows what it removed.' },
   { name: 'robots.txt rules for AI crawlers', url: 'https://enisazemi-ea.github.io/ai-crawler-rules/', tag: 'github.io', text: 'Choose which of 14 AI bots may read your site and copy the lines.' },
   { name: 'List of hreflang codes', url: 'https://hreflang-tags.pages.dev/', tag: 'pages.dev', text: 'Every language and country with a search, and the 110 codes that mean both.' },
 ];
 const checklists: Entry[] = [
   { name: 'SEO audit guide in five pages', url: 'https://enis-azemi.gitbook.io/enis-azemi-docs', tag: 'gitbook.io', text: 'What to look at in an audit, in which order.' },
+  { name: 'SEO audit in 13 steps with the Google source', url: 'https://www.livebinders.com/b/3734539', tag: 'livebinders.com', text: 'The official Google page behind each step, and how to write down a finding so that others can fix it.' },
   { name: 'Four ways to check if Google has a page', url: 'https://enisazemiseo.wordpress.com/2026/12/27/check-if-google-indexed-your-page/', tag: 'wordpress.com', text: 'What each way tells you, what it misses, and what to do when the page is missing.' },
   { name: 'How to share access without a password', url: 'https://enisazemi.tawk.help/', tag: 'tawk.help', text: 'Search Console and Google Analytics 4, step by step, for your SEO freelancer or agency.' },
   { name: 'Nine SEO checks with curl', url: 'https://enisazemi-ea.github.io/', tag: 'github.io', text: 'Status codes, redirects, noindex and nofollow from the command line.' },
@@ -33,6 +35,7 @@ const checklists: Entry[] = [
   { name: 'Which SEO work comes first', url: 'https://enisazemi.mystrikingly.com/', tag: 'mystrikingly.com', text: 'A way to put the first jobs in order when the budget is small.' },
   { name: 'How to compare two SEO offers', url: 'https://enisazemi.wixstudio.com/compare-seo-offers', tag: 'wixstudio.com', text: 'Nine lines to put next to each other, with an example in which both offers cost the same.' },
   { name: 'How to read a monthly SEO report', url: 'https://read-seo-report.umso.co/', tag: 'umso.co', text: 'What six numbers can tell you, and four questions to ask when the report arrives.' },
+  { name: 'Seven sentences from SEO cold emails', url: 'https://seo-cold-emails.framer.ai/', tag: 'framer.ai', text: 'Promises, error reports and link offers from strangers, and how to check each one in a few minutes.' },
   { name: 'Seven questions before you buy links', url: 'https://enisazemi.framer.website/', tag: 'framer.website', text: 'What to ask before you pay for a link building package.' },
   { name: 'How to see if a link is followed', url: 'https://enisazemi.blogspot.com/2026/12/how-to-check-if-link-is-followed-or.html', tag: 'blogspot.com', text: 'Check a link in the browser, without a tool.' },
   { name: 'Backlink tracker', url: 'https://enisazemi.notion.site/Backlink-tracker-the-columns-I-use-443ef0dee7b880d6938dcefa1bc2ce99', tag: 'notion.site', text: 'The columns I use to keep track of links.' },
@@ -42,7 +45,8 @@ const checklists: Entry[] = [
   { name: 'Landing page SEO: 10 checks', url: 'https://enisazemi.systeme.io/', tag: 'systeme.io', text: 'For sales and funnel pages that should also be found in Google.' },
   { name: 'Google Business Profile checklist', url: 'https://business-profile-checklist.simdif.com/', tag: 'simdif.com', text: '12 points from the name to the reviews. Takes about an hour, twice a year.' },
   { name: 'What a monthly SEO report should contain', url: 'https://6b31b97129bc6.site123.me/', tag: 'site123.me', text: 'Eight things to look for, and four questions to send back.' },
-  { name: 'What to have ready before you hire an SEO freelancer', url: 'https://enisazemi.tilda.ws/', tag: 'tilda.ws', text: 'Access, information, decisions and five questions to ask.' },
+  { name: 'What to prepare before you hire an SEO freelancer', url: 'https://before-you-hire-an-seo.framer.media/', tag: 'framer.media', text: 'Seven things that save paid hours, from one goal with a number to a stop date.' },
+  { name: 'Status of the free tools', url: 'https://enisazemi.instatus.com/', tag: 'instatus.com', text: 'Shows whether the page check, the hreflang generator and the ROI calculator answer right now.' },
 ];
 const href = (u: string) => (u.startsWith('/') ? `${base}${u}` : u);
 const jsonLd = [
@@ -63,7 +67,7 @@ const jsonLd = [
 <Base title={title} description={description} jsonLd={jsonLd}>
   <section class="hero page-hero">
     <h1><span class="kicker">Free SEO tools<span class="sr-only">: </span></span>Small tools and checklists for your&nbsp;website.</h1>
-    <p class="lead">Free, and no sign-up. Two tools are on this site, the rest is on other platforms.</p>
+    <p class="lead">Free, and no sign-up. Three tools are on this site, the rest is on other platforms.</p>
   </section>
 
   {[{ h: 'Tools', list: tools }, { h: 'Checklists and guides', list: checklists }].map((g) => (
