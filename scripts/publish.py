@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Publish finished pages: python3 scripts/publish.py YYYY-MM-DD /articles/a/ /articles/b/
-Takes the paths out of src/data/hold.ts and sets the date of the articles."""
+Takes the paths out of src/data/hold.ts, moves their files from held/ to public/ and sets the date of the articles."""
+import json
+import os
 import re
+import shutil
 import sys
 
 day, paths = sys.argv[1], sys.argv[2:]
@@ -13,6 +16,12 @@ for path in paths:
     assert text.count(line) == 1, f"not on hold: {path}"
     text = text.replace(line, "")
 open(p, "w", encoding="utf-8").write(text)
+files = json.load(open("held/files.json"))
+for path in paths:
+    for name in files.pop(path, []):
+        os.makedirs(os.path.dirname("public/" + name), exist_ok=True)
+        shutil.move("held/" + name, "public/" + name)
+json.dump(files, open("held/files.json", "w"), indent=1)
 for path in paths:
     m = re.fullmatch(r"/(de/artikel|articles)/([^/]+)/", path)
     if not m:

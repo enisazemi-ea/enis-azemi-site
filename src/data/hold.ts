@@ -1,6 +1,6 @@
 // Finished pages that are not public yet. A path in this list is not built, not in the sitemap, RSS and llms.txt,
-// and links to it inside texts are shown as plain words. To publish a page, take its path out of the list
-// (scripts/publish.py does that and sets the date).
+// and sentences with a link to it are left out. Its pictures and files wait in held/ and not in public/.
+// To publish a page: scripts/publish.py takes the path out of the list, moves the files and sets the date.
 export const hold: string[] = [
   // second group
   '/articles/link-building-report/',

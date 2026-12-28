@@ -1122,7 +1122,7 @@ const allArticles: Article[] = [
       },
       {
         "p": [
-          "The last one sounds obvious. Ask anyway, because some offers on the market are rented links that vanish with the last payment. More on what a price for links includes is in the [comparison of ten link building packages](/articles/link-building-packages-compared/), and a list for the check is in the [link building report template](/articles/link-building-report/)."
+          "The last one sounds obvious. Ask anyway, because some offers on the market are rented links that vanish with the last payment. More on what a price for links includes is in the [comparison of ten link building packages](/articles/link-building-packages-compared/). A list for the check is in the [link building report template](/articles/link-building-report/)."
         ]
       },
       {
