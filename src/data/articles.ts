@@ -185,7 +185,7 @@ export const articles: Article[] = [
           "App stores and marketplaces: Slack, Microsoft Teams, Xero, ADP, Webflow, Linear.",
           "Automation tools: Zapier, n8n, Pipedream and Tray have pages for the apps they connect.",
           "Help centers of partners. Offer to write the instructions yourself, with screenshots.",
-          "Catalogs for AI assistants. Seven of the 300 links come from lists of skills, MCP servers and documentation for AI tools. This kind of page is new, and most entries are free."
+          "Catalogs for AI assistants. Seven of the 300 links come from lists of skills, MCP servers and documentation for AI tools. This kind of page is new. Context7 and ClawHub list projects for free, MCP Market and MCP.so asked for $29 and $69 on the day I looked."
         ]
       },
       {
