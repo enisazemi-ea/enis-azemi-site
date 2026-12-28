@@ -44,6 +44,244 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    "slug": "seo-packages-small-business",
+    "title": "SEO Packages for Small Business: 13 Smallest Plans",
+    "description": "I read the smallest monthly SEO package at 13 providers. The table shows price, contract and what you can count, and one simple division shows the rest.",
+    "date": "2026-12-28",
+    "tag": "SEO costs",
+    "minutes": 6,
+    "share": "/articles/seo-packages-share.png",
+    "caseSlug": "technical-seo-home-buyer",
+    "caseLabel": "A client project with the full scope",
+    "service": "technical",
+    "sources": [
+      {
+        "label": "WebFX: SEO pricing, hourly rates for consulting",
+        "url": "https://www.webfx.com/seo/pricing/"
+      },
+      {
+        "label": "Google Search Central: Spam policies, link spam",
+        "url": "https://developers.google.com/search/docs/essentials/spam-policies#link-spam"
+      }
+    ],
+    "lead": "The smallest monthly SEO package costs between $149 and $2,900 at thirteen providers that publish their price, and the middle price is $299. I read all pages on one day, 28 December 2026. What stands behind the price differs far more than the price itself.",
+    "intro": [
+      "I sell monthly SEO myself, so I am not neutral. Every price below links to its source, and my own plan stands in the same table, including one thing that my page does not say either.",
+      "An AI assistant collected the prices from the pages of the providers. They are list prices for one website, and I only compared the smallest monthly plan of each provider."
+    ],
+    "blocks": [
+      {
+        "h": "The Price of the Smallest Package",
+        "image": {
+          "src": "/articles/seo-packages",
+          "width": 2000,
+          "height": 1780,
+          "phone": {
+            "width": 1120,
+            "height": 2340
+          },
+          "alt": "Bar chart of the smallest monthly SEO package at thirteen providers: Mainstreethost 149 dollars, SEOTonic 189, WebSEOTrends 199, Affordable SEO Services, Expert SEO Freelance, SEO Specialist USA and The Ranking Store 299 each, Aazz Agency and Third Marble Marketing 499 each, SEO Ninja 599, Elsner 749, ECOSIRE 1,499, WebFX 2,900.",
+          "caption": "List prices from the provider pages, 28 December 2026. Mainstreethost shows its price for yearly billing."
+        }
+      },
+      {
+        "h": "13 SEO Packages Compared",
+        "table": {
+          "wide": true,
+          "head": [
+            "Provider",
+            "Contract",
+            "What you can count",
+            "Price"
+          ],
+          "rows": [
+            [
+              "[Mainstreethost](https://www.mainstreethost.com/seo-packages/)",
+              "Billed yearly",
+              "No number on the page",
+              "$149"
+            ],
+            [
+              "[SEOTonic](https://www.seotonic.com/packages/)",
+              "Not stated",
+              "10 keywords, 1 blog post",
+              "$189"
+            ],
+            [
+              "[WebSEOTrends](https://webseotrends.com/seo-packages/)",
+              "Month to month",
+              "Up to 15 keywords",
+              "$199"
+            ],
+            [
+              "[Affordable SEO Services](https://theaffordableseoservices.com/affordable-seo-packages/)",
+              "Month to month, 30 days notice",
+              "Up to 5 pages, 5 to 8 keywords",
+              "$299"
+            ],
+            [
+              "[Expert SEO Freelance](https://expertseofreelance.com/fixed-price-seo-packages)",
+              "Month to month",
+              "5 to 10 pages, 1 post, 5 citations, 15 links",
+              "$299"
+            ],
+            [
+              "[SEO Specialist USA](https://www.seospecialistusa.com/seo-packages/)",
+              "Not stated",
+              "4 articles, 2 to 3 new pages, 5 to 10 page updates, 30 to 40 links",
+              "$299"
+            ],
+            [
+              "[The Ranking Store](https://therankingstore.com/affordable-seo-packages/)",
+              "Month to month",
+              "Up to 10 keywords",
+              "$299"
+            ],
+            [
+              "[Aazz Agency](https://aazzagency.com/pricing/seo-pricing)",
+              "Not stated",
+              "Up to 10 keywords",
+              "$499"
+            ],
+            [
+              "[Third Marble Marketing](https://www.thirdmarblemarketing.com/seo-packages)",
+              "No long contract",
+              "No number on the page",
+              "$499"
+            ],
+            [
+              "[SEO Ninja](https://www.seoninja.com/pricing-plans/)",
+              "Cancel anytime",
+              "15 pages, 4 posts, 15 links, 10 keywords",
+              "$599"
+            ],
+            [
+              "[Elsner](https://www.elsner.com/seo-packages/)",
+              "Not stated",
+              "2 blog posts, 2 guest posts, 4 other texts, 15 keywords",
+              "$749"
+            ],
+            [
+              "[ECOSIRE](https://ecosire.com/services/seo/pricing)",
+              "Month to month",
+              "Up to 30 pages a month",
+              "$1,499"
+            ],
+            [
+              "[WebFX](https://www.webfx.com/seo/services/)",
+              "6 months",
+              "2 pieces of content or links a month",
+              "$2,900"
+            ],
+            [
+              "[My own plan](/pricing/)",
+              "Not stated",
+              "Every task in a shared sheet",
+              "$500"
+            ]
+          ]
+        },
+        "p": [
+          "\"Not stated\" means that I did not find it on the page with the price. It can stand somewhere else or in the contract.",
+          "My plan has the same gap that I found at four others: my page does not say how long you are bound. It also gives no number of pages. It pays for technical fixes and on-page work, and [links are a separate package](/services/link-building/)."
+        ]
+      },
+      {
+        "h": "Keywords Are Not Work",
+        "p": [
+          "Eight of the thirteen describe their smallest plan with a number of keywords, from 5 to 100. For three of them it is the only number.",
+          "A keyword is a word somebody watches. It does not say how many pages are changed, who writes the text or how many hours go into it. Ten keywords can mean ten rewritten pages or one report with ten lines.",
+          "So ask what happens on the website each month. \"Up to 5 pages\" is a small promise, but you can check it. That makes it worth more than \"15 keywords\"."
+        ]
+      },
+      {
+        "h": "Divide the Price by the Work",
+        "table": {
+          "head": [
+            "Smallest plan",
+            "Pieces a month",
+            "Per piece"
+          ],
+          "rows": [
+            [
+              "SEO Specialist USA, $299",
+              "41 to 57",
+              "$5 to $7"
+            ],
+            [
+              "Expert SEO Freelance, $299",
+              "21",
+              "$14"
+            ],
+            [
+              "SEO Ninja, $599",
+              "19",
+              "$32"
+            ],
+            [
+              "WebFX, $2,900",
+              "2",
+              "$750"
+            ]
+          ]
+        },
+        "p": [
+          "A piece is one article, page, page update, directory entry or link. For WebFX, the $750 is the value that its own page gives for one piece. The other three are the price divided by the pieces, and they come out too high, because the same price also has to pay for research, technical work and the report.",
+          "I left the 15 optimized pages of SEO Ninja and the 5 to 10 of Expert SEO Freelance out of the division, because the pages do not say clearly whether that is a monthly number.",
+          "Now compare that with the market for links alone. In [ten link building packages](/articles/link-building-packages-compared/) that I read two days earlier, the cheapest link cost $131. A link for $7 is a different product. Directory entries and profile pages can cost that little. A link in an article on a website with real readers does not."
+        ]
+      },
+      {
+        "h": "What $299 Pays For in Hours",
+        "p": [
+          "WebFX writes that SEO consulting costs $75 to $200 an hour. At that rate, $299 buys between one and a half and four hours a month.",
+          "That is enough for a small job done well: fix the titles on a few pages, repair broken links, look at Search Console and write down what changed. It is not enough for four articles, three new pages and forty links.",
+          "When a plan promises that much for that price, there are three explanations: the hours cost far less than in the United States, software does the work, or the pieces are very small. None of the three is a secret you should have to guess, so ask."
+        ]
+      },
+      {
+        "h": "When Software Builds the Links",
+        "p": [
+          "One of the thirteen describes packages in which software automates the texts and \"Tier 1 and Tier 2 link networks\". Google lists \"using automated programs or services to create links to your site\" as an example of link spam in its policies.",
+          "I do not know what that does to a single website. I do know that the owner carries the risk, not the seller. If a plan includes links, ask for the addresses of the links from last month before you sign."
+        ]
+      },
+      {
+        "h": "What a Small Business Package Should Contain",
+        "list": [
+          "A first check of the website, so that the work starts with real problems.",
+          "Technical fixes that are done, not only listed.",
+          "A named number of pages that change each month.",
+          "Access to Search Console in your own account.",
+          "A list of finished tasks, not only a chart.",
+          "One person you can ask."
+        ],
+        "p": [
+          "Links and new articles can wait until the first five are in place. If you do not know yet whether you need a monthly plan at all, a [single audit](/services/seo-audit/) is cheaper: it shows whether there is work for one week or for one year. And the [ROI calculator](/tools/seo-roi-calculator/) shows how many extra orders a monthly price needs before it pays off."
+        ]
+      },
+      {
+        "h": "Questions to Ask Before You Sign",
+        "ordered": true,
+        "list": [
+          "Which pages will you change in the first month?",
+          "Who does the work, and how many hours is that?",
+          "What do you count as a link, and can I see five from last month?",
+          "How long am I bound, and what is the notice period?",
+          "Do the texts, the accounts and the links stay with me when I leave?",
+          "Which costs come on top?"
+        ]
+      },
+      {
+        "h": "What This Comparison Does Not Prove",
+        "p": [
+          "A price page says nothing about the quality of the work. I did not buy any of the thirteen plans, and I do not rank them. I picked them because they came up in web searches about SEO packages and because they publish a price.",
+          "Agencies with large clients rarely publish prices, so they are missing here. Prices change as well. Check the page of the provider on the day you buy."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "directory-backlinks-dr4",
     "title": "Directory Backlinks: What 177 Listed Sites Show",
     "description": "I compared 177 sites from launch directories with 109 local businesses. Same Domain Rating today, very different under the new Ahrefs DR4.",
