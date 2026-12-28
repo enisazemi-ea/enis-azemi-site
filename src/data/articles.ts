@@ -46,6 +46,243 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    "slug": "link-building-report",
+    "title": "Link Building Report: 13 Columns and a Free Template",
+    "description": "What belongs in a link building report? 13 columns for the link list, one page for the client, and the report of my own website as an example. Free Excel file.",
+    "date": "2026-12-28",
+    "tag": "Link building",
+    "minutes": 6,
+    "share": "/articles/link-report-share.png",
+    "caseSlug": "qr-code-saas",
+    "caseLabel": "A client campaign with about two links a month",
+    "service": "links",
+    "sources": [
+      {
+        "label": "Google: Search Console, performance report",
+        "url": "https://support.google.com/webmasters/answer/7576553"
+      }
+    ],
+    "lead": "A good link building report has two parts: a list with one row for each link, and one page that says what the links did. The list needs 13 columns, and the most useful one is missing in most reports: is the link still there? Below you find the columns, a real example with weak numbers, and a free Excel template.",
+    "intro": [
+      "Many reports list new links with their Domain Rating and stop there. That tells a client what was bought, not whether it still exists or helped.",
+      "I build links for a living and keep such lists myself, so I know the temptation: a high number looks better than a true one."
+    ],
+    "blocks": [
+      {
+        "h": "Page One: What the Client Reads",
+        "p": [
+          "The first page answers five questions, each with one number or one sentence."
+        ]
+      },
+      {
+        "list": [
+          "How many links were placed this month, and how many of all links are live today?",
+          "What did a live link cost, with all publisher fees?",
+          "Which pages of the website got the links?",
+          "Did those pages get more clicks from Google than the month before?",
+          "What did not work, and what happens next month?"
+        ]
+      },
+      {
+        "p": [
+          "The fourth question is the reason for the whole report. Take the clicks from the [performance report in Search Console](https://support.google.com/webmasters/answer/7576553) and filter by the pages that got links. The number for the whole website hides the effect, because one good article or a holiday moves it more than three links do."
+        ]
+      },
+      {
+        "h": "The 13 Columns of the Link List"
+      },
+      {
+        "table": {
+          "wide": true,
+          "head": [
+            "Column",
+            "Filled in",
+            "What it shows"
+          ],
+          "rows": [
+            [
+              "Date placed",
+              "Once",
+              "Work done this month"
+            ],
+            [
+              "Website",
+              "Once",
+              "Who links"
+            ],
+            [
+              "Page with the link",
+              "Once",
+              "So that anybody can check it"
+            ],
+            [
+              "Target page",
+              "Once",
+              "Which page should gain"
+            ],
+            [
+              "Anchor text",
+              "Once",
+              "Too many equal texts"
+            ],
+            [
+              "Link type",
+              "At each check",
+              "Followed or not"
+            ],
+            [
+              "How it was placed",
+              "Once",
+              "Article, directory, partner"
+            ],
+            [
+              "Cost with fees",
+              "Once",
+              "Price of a live link"
+            ],
+            [
+              "Visitors a month",
+              "Once",
+              "Whether anybody reads it"
+            ],
+            [
+              "Domain Rating",
+              "Once",
+              "Strength, only for comparison"
+            ],
+            [
+              "On Google",
+              "At each check",
+              "Whether Google knows the page"
+            ],
+            [
+              "Status",
+              "At each check",
+              "Live, changed or gone"
+            ],
+            [
+              "Last check",
+              "At each check",
+              "How old the status is"
+            ]
+          ]
+        }
+      },
+      {
+        "p": [
+          "Nine columns are filled in once and take a minute for each link. The other four are the reason why a list stays honest: link type, Google, status and the day of the last check."
+        ]
+      },
+      {
+        "h": "A Real Example With Weak Numbers",
+        "p": [
+          "Most examples in articles like this are invented and look great. So here is the report for my own website, four days after I started to list it."
+        ]
+      },
+      {
+        "table": {
+          "head": [
+            "enisazemi.me, 28 December 2026",
+            "Number"
+          ],
+          "rows": [
+            [
+              "Pages with a link, live",
+              "154"
+            ],
+            [
+              "Of them followed",
+              "81"
+            ],
+            [
+              "Linking websites that Ahrefs knows",
+              "28"
+            ],
+            [
+              "Domain Rating",
+              "0"
+            ],
+            [
+              "Own pages on Google",
+              "30 of 36"
+            ],
+            [
+              "Impressions on Google in seven days",
+              "32"
+            ],
+            [
+              "Clicks on Google so far",
+              "1"
+            ]
+          ]
+        }
+      },
+      {
+        "p": [
+          "A report that shows only the first row sounds like success: 154 links in four days. The other rows say what is true. They are profiles, directories and free pages, almost half of them pass no strength, because they are nofollow or only a mention, Ahrefs has found less than a fifth, and the Domain Rating has not moved.",
+          "The right sentence below this table is not \"great start\". It is: \"The base is done. More of the same will not help, so the next month goes into links from articles.\" A client can work with that sentence. More about the first links is in the [test of 90 SEO directories](/articles/seo-directories-tested/)."
+        ]
+      },
+      {
+        "h": "Count Live Links, Not Placed Links",
+        "p": [
+          "Websites change. A text gets rewritten, a blog moves, a company closes, and your link is gone without a message. A report that adds up all links ever placed grows every month, even when the real number falls.",
+          "So do not delete the row when a link disappears. Set it to \"gone\" and keep it in the sum of the costs. The price of a live link then rises, and that is the number that matters. If you paid for ten links at $150 and two are gone, a live link has cost $188, not $150.",
+          "Check new links after a month and all links twice a year. If you work with a provider, agree on a time in which a lost link is replaced. In [ten public SEO contracts](/articles/seo-contract/) I found such a rule only once."
+        ]
+      },
+      {
+        "h": "Numbers That Look Good and Say Little",
+        "list": [
+          "Domain Rating as the headline. It is a number from Ahrefs, not from Google, and free pages on large hosts show the rating of the host. In a [study of 500 shop links](/articles/ecommerce-link-building/) the worthless pages had a higher middle value than the good articles.",
+          "The number of all backlinks. One link in a footer can count a thousand times. Count websites.",
+          "Average positions for the whole website. They move when new keywords appear.",
+          "A screenshot without a date or a source.",
+          "Traffic of the linking website as if it were yours. Look at the visitors that came through the link, for example under referrals in your analytics."
+        ]
+      },
+      {
+        "h": "The Free Template",
+        "p": [
+          "The file has three sheets: the report for the client, the link list and a short guide. You fill in the list and the yellow cells. The template counts the live links, the costs and the checks that are too old."
+        ]
+      },
+      {
+        "image": {
+          "src": "/articles/link-report",
+          "width": 2000,
+          "height": 1362,
+          "phone": {
+            "width": 1120,
+            "height": 1508
+          },
+          "alt": "First page of the template with example values: links placed 3 this month and 4 in total, live today 3 and 3, live and followed 2 and 2, on Google 2 and 2, gone or changed 0 and 1, cost 470, cost per live link 157.",
+          "caption": "The first table of the template with example values. The lost link stays in the total, so the cost for each live link is honest."
+        }
+      },
+      {
+        "p": [
+          "[Download the link building report template (Excel)](/downloads/link-building-report-template.xlsx)",
+          "It also opens in Google Sheets: upload it to Drive and open it there. Use it and change it as you like, also for clients."
+        ]
+      },
+      {
+        "h": "How Often to Report",
+        "p": [
+          "Once a month is enough. Links need weeks until Google and the tools find them, so weekly numbers are mostly noise. A short weekly note on the work itself is a different thing and useful. For small budgets with one or two links a month, a report every two months says more.",
+          "If you are the client, ask for the list as a file and not only as a PDF. The list belongs to you, and you will need it when you change the provider."
+        ]
+      },
+      {
+        "h": "What a Report Cannot Prove",
+        "p": [
+          "When clicks rise after new links, the links can be the reason, and so can a better text, a season or a weaker competitor. A single month proves nothing in either direction. Compare pages with new links to similar pages without them, and look at three months at least.",
+          "What a realistic number of links is, I explain in [how many backlinks do I need](/articles/how-many-backlinks-do-i-need/). If you want a report like this without the work, see [link building](/services/link-building/)."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "seo-contract",
     "title": "SEO Contract: 10 Real Terms Compared, Free Template",
     "description": "What belongs in an SEO contract? I read the public terms of ten SEO providers: minimum term, notice, ownership, links. With a free two-page Word template.",
@@ -222,7 +459,7 @@ export const articles: Article[] = [
       },
       {
         "p": [
-          "The last one sounds obvious. Ask anyway, because some offers on the market are rented links that vanish with the last payment. More on what a price for links includes is in the [comparison of ten link building packages](/articles/link-building-packages-compared/)."
+          "The last one sounds obvious. Ask anyway, because some offers on the market are rented links that vanish with the last payment. More on what a price for links includes is in the [comparison of ten link building packages](/articles/link-building-packages-compared/), and a list for the check is in the [link building report template](/articles/link-building-report/)."
         ]
       },
       {
