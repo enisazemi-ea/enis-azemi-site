@@ -8,12 +8,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
 const toolOn = Boolean(import.meta.env.PUBLIC_TOOL);
 const title = 'Free SEO Tools and Checklists | Enis Azemi';
-const description = 'Free SEO tools without a sign-up: a page check, a hreflang generator, redirect rules and robots.txt rules for AI crawlers. Plus checklists for audits and links.';
+const description = 'Free SEO tools without a sign-up: a page check, a hreflang generator, robots.txt and llms.txt files and redirect rules. Plus checklists for audits and links.';
 interface Entry { name: string; url: string; text: string; tag: string }
 const tools: Entry[] = [
   ...(toolOn ? [{ name: 'SEO check for one page', url: '/tools/website-check/', tag: 'On this site', text: 'Reads any page and tests 15 points, from the title to the sitemap. Shows the Domain Rating by Ahrefs as well.' }] : []),
   { name: 'Hreflang generator', url: '/tools/hreflang-generator/', tag: 'On this site', text: 'Writes hreflang tags for HTML, HTTP header or sitemap and marks codes that Google ignores.' },
   { name: 'Redirect map builder', url: 'https://redirect-map-builder.lovable.app/', tag: 'lovable.app', text: 'Paste old and new addresses of a site that moves. It finds chains and loops and writes the rules for five servers.' },
+  { name: 'Robots.txt builder', url: 'https://robots-txt-builder.base44.app/', tag: 'base44.app', text: 'Folders, sitemap and AI crawlers in one form, with the finished file next to it.' },
+  { name: 'llms.txt generator', url: 'https://llms-txt-file-generator.bolt.host/', tag: 'bolt.host', text: 'Writes the short site guide for AI tools and says what the file does not do.' },
   { name: 'robots.txt rules for AI crawlers', url: 'https://enisazemi-ea.github.io/ai-crawler-rules/', tag: 'github.io', text: 'Choose which of 14 AI bots may read your site and copy the lines.' },
   { name: 'List of hreflang codes', url: 'https://hreflang-tags.pages.dev/', tag: 'pages.dev', text: 'Every language and country with a search, and the 110 codes that mean both.' },
 ];
@@ -26,6 +28,7 @@ const checklists: Entry[] = [
   { name: 'How to see if a link is followed', url: 'https://enisazemi.blogspot.com/2026/12/how-to-check-if-link-is-followed-or.html', tag: 'blogspot.com', text: 'Check a link in the browser, without a tool.' },
   { name: 'Backlink tracker', url: 'https://enisazemi.notion.site/Backlink-tracker-the-columns-I-use-443ef0dee7b880d6938dcefa1bc2ce99', tag: 'notion.site', text: 'The columns I use to keep track of links.' },
   { name: 'SEO checks for a newsletter archive', url: 'https://enis-azemi.kit.com/profile/newsletter-seo-checks', tag: 'kit.com', text: 'For newsletters that also want to be found on Google.' },
+  { name: 'What a monthly SEO report should contain', url: 'https://6b31b97129bc6.site123.me/', tag: 'site123.me', text: 'Eight things to look for, and four questions to send back.' },
   { name: 'What to have ready before you hire an SEO freelancer', url: 'https://enisazemi.tilda.ws/', tag: 'tilda.ws', text: 'Access, information, decisions and five questions to ask.' },
 ];
 const href = (u: string) => (u.startsWith('/') ? `${base}${u}` : u);
