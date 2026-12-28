@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ui } from '../../data/site';
+import { personNode } from '../../lib/schema';
+
+const t = ui.en;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
+const toolOn = Boolean(import.meta.env.PUBLIC_TOOL);
+const title = 'Free SEO Tools and Checklists | Enis Azemi';
+const description = 'Free SEO tools without a sign-up: a page check, a hreflang generator, redirect rules and robots.txt rules for AI crawlers. Plus checklists for audits and links.';
+interface Entry { name: string; url: string; text: string; tag: string }
+const tools: Entry[] = [
+  ...(toolOn ? [{ name: 'SEO check for one page', url: '/tools/website-check/', tag: 'On this site', text: 'Reads any page and tests 15 points, from the title to the sitemap. Shows the Domain Rating by Ahrefs as well.' }] : []),
+  { name: 'Hreflang generator', url: '/tools/hreflang-generator/', tag: 'On this site', text: 'Writes hreflang tags for HTML, HTTP header or sitemap and marks codes that Google ignores.' },
+  { name: 'Redirect map builder', url: 'https://redirect-map-builder.lovable.app/', tag: 'lovable.app', text: 'Paste old and new addresses of a site that moves. It finds chains and loops and writes the rules for five servers.' },
+  { name: 'robots.txt rules for AI crawlers', url: 'https://enisazemi-ea.github.io/ai-crawler-rules/', tag: 'github.io', text: 'Choose which of 14 AI bots may read your site and copy the lines.' },
+  { name: 'List of hreflang codes', url: 'https://hreflang-tags.pages.dev/', tag: 'pages.dev', text: 'Every language and country with a search, and the 110 codes that mean both.' },
+];
+const checklists: Entry[] = [
+  { name: 'SEO audit guide in five pages', url: 'https://enis-azemi.gitbook.io/enis-azemi-docs', tag: 'gitbook.io', text: 'What to look at in an audit, in which order.' },
+  { name: 'Nine SEO checks with curl', url: 'https://enisazemi-ea.github.io/', tag: 'github.io', text: 'Status codes, redirects, noindex and nofollow from the command line.' },
+  { name: '15 points to check on any page', url: 'https://sites.google.com/view/enis-azemi-seo-consultant', tag: 'sites.google.com', text: 'The points of the free check, to go through by hand.' },
+  { name: 'Which SEO work comes first', url: 'https://enisazemi.mystrikingly.com/', tag: 'mystrikingly.com', text: 'A way to put the first jobs in order when the budget is small.' },
+  { name: 'Seven questions before you buy links', url: 'https://enisazemi.framer.website/', tag: 'framer.website', text: 'What to ask before you pay for a link building package.' },
+  { name: 'How to see if a link is followed', url: 'https://enisazemi.blogspot.com/2026/12/how-to-check-if-link-is-followed-or.html', tag: 'blogspot.com', text: 'Check a link in the browser, without a tool.' },
+  { name: 'Backlink tracker', url: 'https://enisazemi.notion.site/Backlink-tracker-the-columns-I-use-443ef0dee7b880d6938dcefa1bc2ce99', tag: 'notion.site', text: 'The columns I use to keep track of links.' },
+  { name: 'SEO checks for a newsletter archive', url: 'https://enis-azemi.kit.com/profile/newsletter-seo-checks', tag: 'kit.com', text: 'For newsletters that also want to be found on Google.' },
+  { name: 'What to have ready before you hire an SEO freelancer', url: 'https://enisazemi.tilda.ws/', tag: 'tilda.ws', text: 'Access, information, decisions and five questions to ask.' },
+];
+const href = (u: string) => (u.startsWith('/') ? `${base}${u}` : u);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    url: abs('/tools/'),
+    description,
+    author: personNode(abs),
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: [...tools, ...checklists].map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: x.url.startsWith('/') ? abs(x.url) : x.url })),
+    },
+  },
+];
+---
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <section class="hero page-hero">
+    <h1><span class="kicker">Free SEO tools<span class="sr-only">: </span></span>Small tools and checklists for your&nbsp;website.</h1>
+    <p class="lead">Free, and no sign-up. Two tools are on this site, the rest is on other platforms.</p>
+  </section>
+
+  {[{ h: 'Tools', list: tools }, { h: 'Checklists and guides', list: checklists }].map((g) => (
+    <section class="section tool-list">
+      <div class="wrap narrow">
+        <h2>{g.h}</h2>
+        <ul class="article-list">
+          {g.list.map((x) => (
+            <li>
+              <a class="article-row" href={href(x.url)}>
+                <p class="tag">{x.tag}</p>
+                <h3>{x.name}</h3>
+                <p>{x.text}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="section" id="contact">
+    <div class="wrap promise case-cta">
+      <h2>Would you rather have somebody do it?</h2>
+      <p>Send me your website and your goals. I will reply with the first things I would fix or test.</p>
+      <div class="btn-row start">
+        <a class="btn btn-primary" href={`${base}/#contact`}>{t.cta}</a>
+        <a class="btn" href={`${base}/services/seo-audit/`}>{t.heroAudit}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .tool-list h2 { margin-bottom: 20px; }
+  .tool-list { padding-bottom: 64px; }
+</style>
