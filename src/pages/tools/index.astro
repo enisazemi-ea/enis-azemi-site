@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { ui } from '../../data/site';
 import { personNode } from '../../lib/schema';
+import { held } from '../../data/hold';
 
 const t = ui.en;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -31,7 +32,7 @@ const tools: Entry[] = [
 const templates: Entry[] = [
   { name: 'SEO contract template', url: '/articles/seo-contract/', tag: 'Word file', text: 'Two pages in plain language with 16 sections, from the monthly work to the links. With a comparison of ten real contracts.' },
   { name: 'Link building report template', url: '/articles/link-building-report/', tag: 'Excel file', text: 'A list with 13 columns and one page for the client. Counts live links, costs and checks that are too old.' },
-];
+].filter((x) => !held(x.url));
 const checklists: Entry[] = [
   { name: 'SEO audit guide in five pages', url: 'https://enis-azemi.gitbook.io/enis-azemi-docs', tag: 'gitbook.io', text: 'What to look at in an audit, in which order.' },
   { name: 'SEO audit in 13 steps with the Google source', url: 'https://www.livebinders.com/b/3734539', tag: 'livebinders.com', text: 'The official Google page behind each step, and how to write down a finding so that others can fix it.' },
@@ -75,7 +76,7 @@ const jsonLd = [
 <Base title={title} description={description} jsonLd={jsonLd}>
   <section class="hero page-hero">
     <h1><span class="kicker">Free SEO tools<span class="sr-only">: </span></span>Small tools, templates and checklists for your&nbsp;website.</h1>
-    <p class="lead">Free, and no sign-up. Three tools and two templates are on this site, the rest is on other platforms.</p>
+    <p class="lead">Free, and no sign-up. Three tools and {templates.length === 1 ? 'one template' : 'two templates'} are on this site, the rest is on other platforms.</p>
   </section>
 
   {[{ h: 'Tools', list: tools }, { h: 'Templates', list: templates }, { h: 'Checklists and guides', list: checklists }].map((g) => (

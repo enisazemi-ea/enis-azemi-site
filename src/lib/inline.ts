@@ -2,6 +2,7 @@
 // Write [link text](/path/) or [link text](https://example.com/) inside a string in src/data,
 // and render that string with rich(). Use plain() where the text goes into structured data or meta tags.
 import type { Lang } from '../data/site';
+import { held } from '../data/hold';
 
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -22,6 +23,12 @@ export function rich(text: string, { base = '', lang = 'en' }: Options = {}): st
     const at = m.index ?? 0;
     out += esc(text.slice(last, at));
     const external = /^https?:\/\//.test(href);
+    // A page on hold is not public yet, so its name stays plain text.
+    if (held(href)) {
+      out += esc(label);
+      last = at + whole.length;
+      continue;
+    }
     // Articles, case studies and the tool exist in English only, so German pages mark those links.
     const english = lang === 'de' && !external && !href.startsWith('/de/');
     const attrs = `${external ? ' rel="noopener"' : ''}${english ? ' hreflang="en"' : ''}`;

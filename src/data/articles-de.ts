@@ -1,12 +1,13 @@
 // Articles in German. Each one is the counterpart of an English article: `en` is its slug.
 // Same structure as in articles.ts. Links to pages that exist in English only get "(EN)" by themselves.
 import type { Article } from './articles';
+import { held } from './hold';
 
 export interface GermanArticle extends Article { en: string }
 
 export const articlesBaseDe = '/de/artikel/';
 
-export const articlesDe: GermanArticle[] = [
+const allArticlesDe: GermanArticle[] = [
   {
     "slug": "seo-pakete-preise",
     "en": "seo-packages-small-business",
@@ -946,6 +947,9 @@ export const articlesDe: GermanArticle[] = [
     ]
   },
 ];
+
+// Finished articles that wait for their day are in hold.ts.
+export const articlesDe: GermanArticle[] = allArticlesDe.filter((a) => !held(`${articlesBaseDe}${a.slug}/`));
 
 /** The German address of an English article, if there is one. */
 export const germanPath = (en: string) => {

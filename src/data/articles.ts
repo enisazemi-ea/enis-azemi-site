@@ -3,6 +3,7 @@
 // Add a new article by adding an object to the list. The newest date shows first.
 // Links inside the text are written as [link text](/path/) or [link text](https://...). See src/lib/inline.ts.
 import type { Service } from './services';
+import { held } from './hold';
 
 export interface Block {
   h?: string;
@@ -44,7 +45,7 @@ export interface Article {
   sources: { label: string; url: string }[];
 }
 
-export const articles: Article[] = [
+const allArticles: Article[] = [
   {
     "slug": "saas-link-building",
     "title": "SaaS Link Building: 300 Links of 12 Small Tools",
@@ -3984,6 +3985,9 @@ export const articles: Article[] = [
     sources: [{ label: 'Ahrefs SEO Glossary: Domain Rating (DR)', url: 'https://ahrefs.com/seo/glossary/domain-rating' }],
   },
 ];
+
+// Finished articles that wait for their day are in hold.ts.
+export const articles: Article[] = allArticles.filter((a) => !held(`/articles/${a.slug}/`));
 
 export const articlesByDate = [...articles].sort((a, b) => b.date.localeCompare(a.date));
 
