@@ -620,7 +620,7 @@ export const services: Service[] = [
   },
   {
     key: 'shop',
-    slug: { en: 'ecommerce-seo', de: 'e-commerce-seo' },
+    slug: { en: 'ecommerce-seo', de: 'seo-fuer-onlineshops' },
     name: { en: 'Ecommerce SEO', de: 'SEO für Onlineshops' },
     card: {
       en: 'For online shops: category pages, filter addresses, products that sell out, and links that point to the pages you sell from.',
@@ -628,13 +628,13 @@ export const services: Service[] = [
     },
     seoTitle: {
       en: 'Ecommerce SEO Consultant for Small Online Shops | Enis Azemi',
-      de: 'E-Commerce-SEO vom Freelancer für Onlineshops | Enis Azemi',
+      de: 'SEO für Onlineshops vom Freelancer, ab 500 $ | Enis Azemi',
     },
     seoDesc: {
       en: 'Freelance ecommerce SEO consultant: category pages, filters, sold out products and links to the pages that sell. From $500 a month, or start with a $150 audit.',
-      de: 'E-Commerce-SEO vom Freelancer: Kategorieseiten, Filter, ausverkaufte Produkte und Links auf Seiten, die verkaufen. Ab 500 $ im Monat oder ab 150 $ als Audit.',
+      de: 'Onlineshop-SEO vom Freelancer: Kategorieseiten, Filter, ausverkaufte Produkte und Links auf Seiten, die verkaufen. Ab 500 $ im Monat oder ab 150 $ als Audit.',
     },
-    kicker: { en: 'Ecommerce SEO consultant', de: 'E-Commerce-SEO' },
+    kicker: { en: 'Ecommerce SEO consultant', de: 'SEO für Onlineshops' },
     h1: { en: 'Get your category pages found, not only your shop name.', de: 'Damit Kunden Ihre Kategorien finden, nicht nur Ihren Shopnamen.' },
     lead: {
       en: 'I am Enis Azemi, a freelance SEO consultant. For online shops I sort out which pages Google should show, improve the category pages that customers search for, and build links to them. One person does the work, and every task is in a sheet you can open.',
@@ -707,7 +707,7 @@ export const services: Service[] = [
     },
     faq: [
       {
-        q: { en: 'What does an ecommerce SEO consultant cost?', de: 'Was kostet E-Commerce-SEO beim Freelancer?' },
+        q: { en: 'What does an ecommerce SEO consultant cost?', de: 'Was kostet SEO für einen Onlineshop?' },
         a: {
           en: 'With me, work on the shop itself is $500 a month. With link outreach on top it is $1,000 a month, and link building alone is $600 a month for about four live links, plus any publisher fees. The audit costs $150 or $300 once. All prices are on the [pricing page](/pricing/).',
           de: 'Bei mir kostet die Arbeit am Shop selbst 500 $ im Monat. Mit Link-Outreach sind es 1.000 $ im Monat, Linkaufbau allein kostet 600 $ im Monat für etwa vier Live-Links, zuzüglich möglicher Gebühren der Websites. Das Audit kostet einmalig 150 $ oder 300 $. Alle Preise stehen auf der [Preisseite](/de/preise/).',
