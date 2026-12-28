@@ -59,6 +59,10 @@ export const person = {
     'https://observablehq.com/@enisazemi',
     'https://stackshare.io/azemiieniis',
     'https://daily.dev/enisazemi',
+    'https://bsky.app/profile/enisazemi.bsky.social',
+    'https://bio.site/enisazemi',
+    'https://solo.to/enisazemi',
+    'https://hoo.be/enisazemi',
   ],
   // Business listings. Only in the business markup of the homepage.
   // Clutch, Trustpilot and ProvenExpert can get a visible link once they show reviews.
@@ -82,6 +86,9 @@ export const person = {
     'https://new-york.bizhwy.com/enis-azemi-id63234.php',
     'https://www.10seos.com/company/enis-azemi/900000110',
     'https://www.connectively.us/p/enis-azemi',
+    'https://theorg.com/org/enis-azemi',
+    'https://www.rightfirms.co/company/enis-azemi',
+    'https://www.businessfirms.co/company/enis-azemi',
     'https://yellowpagecity.com/US/NY/New+Rochelle/8246-Enis+Azemi/',
     'https://www.showmysites.com/enis-azemi/',
     'https://www.cylex.us.com/company/enis-azemi-40830568.html',
