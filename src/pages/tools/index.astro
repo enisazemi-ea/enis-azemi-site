@@ -28,6 +28,10 @@ const tools: Entry[] = [
   { name: 'SEO checks for AI agents and the terminal', url: 'https://github.com/enisazemi-ea/seo-skills', tag: 'github.com', text: 'Three small Python scripts with instructions for coding agents: check a page, a list of backlinks, or hreflang tags.' },
   { name: 'List of hreflang codes', url: 'https://hreflang-tags.pages.dev/', tag: 'pages.dev', text: 'Every language and country with a search, and the 110 codes that mean both.' },
 ];
+const templates: Entry[] = [
+  { name: 'SEO contract template', url: '/articles/seo-contract/', tag: 'Word file', text: 'Two pages in plain language with 16 sections, from the monthly work to the links. With a comparison of ten real contracts.' },
+  { name: 'Link building report template', url: '/articles/link-building-report/', tag: 'Excel file', text: 'A list with 13 columns and one page for the client. Counts live links, costs and checks that are too old.' },
+];
 const checklists: Entry[] = [
   { name: 'SEO audit guide in five pages', url: 'https://enis-azemi.gitbook.io/enis-azemi-docs', tag: 'gitbook.io', text: 'What to look at in an audit, in which order.' },
   { name: 'SEO audit in 13 steps with the Google source', url: 'https://www.livebinders.com/b/3734539', tag: 'livebinders.com', text: 'The official Google page behind each step, and how to write down a finding so that others can fix it.' },
@@ -63,18 +67,18 @@ const jsonLd = [
     author: personNode(abs),
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: [...tools, ...checklists].map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: x.url.startsWith('/') ? abs(x.url) : x.url })),
+      itemListElement: [...tools, ...templates, ...checklists].map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: x.url.startsWith('/') ? abs(x.url) : x.url })),
     },
   },
 ];
 ---
 <Base title={title} description={description} jsonLd={jsonLd}>
   <section class="hero page-hero">
-    <h1><span class="kicker">Free SEO tools<span class="sr-only">: </span></span>Small tools and checklists for your&nbsp;website.</h1>
-    <p class="lead">Free, and no sign-up. Three tools are on this site, the rest is on other platforms.</p>
+    <h1><span class="kicker">Free SEO tools<span class="sr-only">: </span></span>Small tools, templates and checklists for your&nbsp;website.</h1>
+    <p class="lead">Free, and no sign-up. Three tools and two templates are on this site, the rest is on other platforms.</p>
   </section>
 
-  {[{ h: 'Tools', list: tools }, { h: 'Checklists and guides', list: checklists }].map((g) => (
+  {[{ h: 'Tools', list: tools }, { h: 'Templates', list: templates }, { h: 'Checklists and guides', list: checklists }].map((g) => (
     <section class="section tool-list">
       <div class="wrap narrow">
         <h2>{g.h}</h2>
