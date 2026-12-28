@@ -44,6 +44,274 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    "slug": "seo-audit-cost",
+    "title": "SEO Audit Cost: 11 Public Prices from $349 to $2,500",
+    "description": "I read the prices of 11 SEO audits on one day. The table shows price, delivery time and call for each, and what you pay when the site gets larger.",
+    "date": "2026-12-28",
+    "tag": "SEO costs",
+    "minutes": 6,
+    "share": "/articles/audit-share.png",
+    "caseSlug": "technical-seo-home-buyer",
+    "caseLabel": "A client project that started with an audit",
+    "service": "audit",
+    "sources": [
+      {
+        "label": "WebFX: SEO audit pricing, survey of 250 US businesses",
+        "url": "https://www.webfx.com/seo/pricing/how-much-does-seo-audit-cost/"
+      },
+      {
+        "label": "Neil Patel: SEO audit pricing",
+        "url": "https://neilpatel.com/blog/seo-audit-pricing/"
+      },
+      {
+        "label": "Expert Market: SEO audit cost",
+        "url": "https://www.expertmarket.com/seo-services/seo-audit-cost"
+      }
+    ],
+    "lead": "The smallest SEO audit costs between $349 and $2,500 at eleven providers that publish their price, and the middle price is $500. I read all pages on one day, 27 December 2026. What you pay above that depends mostly on the size of the website.",
+    "intro": [
+      "I sell audits myself, so I am not neutral. Every price below links to its source, and my own offer stands in the same table, with what it leaves out.",
+      "An AI assistant collected the prices from the pages of the providers. They are list prices for one website, paid once."
+    ],
+    "blocks": [
+      {
+        "h": "The Price of the Smallest Audit",
+        "image": {
+          "src": "/articles/audit-prices",
+          "width": 2000,
+          "height": 1576,
+          "phone": {
+            "width": 1120,
+            "height": 1982
+          },
+          "alt": "Bar chart of the smallest SEO audit at eleven providers: QC Webworks 349 dollars, SEO Freelancer Guru 499, Loganix, Mohsin Ali, WDC Tampa and Reliablesoft 500 each, CRO.media 699, Sarhan Digital 750, Audit Content 997, SEOSkit 999, Corey Fox 2,500.",
+          "caption": "List prices from the provider pages, 27 December 2026. CRO.media and Corey Fox audit Shopify shops."
+        }
+      },
+      {
+        "h": "11 SEO Audits Compared",
+        "table": {
+          "wide": true,
+          "head": [
+            "Provider",
+            "Next size",
+            "Smallest audit",
+            "Delivery in days"
+          ],
+          "rows": [
+            [
+              "[QC Webworks](https://qcwebworks.com/services-seo-audit/)",
+              "$1,200 with fixes",
+              "$349",
+              "5"
+            ],
+            [
+              "[SEO Freelancer Guru](https://seofreelancerguru.com/seo-audit-consultant/)",
+              "$999, 500 URLs",
+              "$499, 100 URLs",
+              "Not stated"
+            ],
+            [
+              "[Loganix](https://loganix.com/seo-audits/)",
+              "$750",
+              "$500",
+              "10"
+            ],
+            [
+              "[Mohsin Ali](https://mohsinali.co/audits/)",
+              "One size",
+              "$500",
+              "7"
+            ],
+            [
+              "[WDC Tampa](https://webdesigncompanytampa.org/services/seo-audit/)",
+              "One size",
+              "$500",
+              "5"
+            ],
+            [
+              "[Reliablesoft](https://www.reliablesoft.net/seo-audit-services/)",
+              "Quote",
+              "From $500",
+              "About 14"
+            ],
+            [
+              "[CRO.media](https://cro.media/shopify-seo-audit/)",
+              "One size",
+              "$699, Shopify",
+              "1"
+            ],
+            [
+              "[Sarhan Digital](https://sarhandigital.com/services/seo-audit/)",
+              "One size",
+              "$750",
+              "7 to 10"
+            ],
+            [
+              "[Audit Content](https://audit-content.com/services/seo-audit)",
+              "One size",
+              "$997",
+              "14"
+            ],
+            [
+              "[SEOSkit](https://seoskit.com/packages/seo-audit)",
+              "$1,999, 500 pages",
+              "$999, 100 pages",
+              "5 to 7"
+            ],
+            [
+              "[Corey Fox](https://coreyfox.com/shopify-seo-services/)",
+              "One size",
+              "$2,500, Shopify",
+              "10"
+            ],
+            [
+              "[My own audit](/services/seo-audit/)",
+              "One size",
+              "$150 public, $300 private",
+              "2"
+            ]
+          ]
+        },
+        "p": [
+          "Most providers count business days. \"One size\" means that the page shows one audit. A larger one may still exist on request. CRO.media shows its $699 next to a higher price of $1,899.",
+          "My audit is cheaper because it is smaller: up to 25 pages checked by hand, a crawl of the whole site in Ahrefs, and five slides with an action plan. It does not contain a list of every problem on every page. The $150 version may be published on this site as an example, the $300 version stays private."
+        ]
+      },
+      {
+        "h": "What a Larger Website Costs",
+        "p": [
+          "Two of the eleven publish a price for each size, and the difference is large. SEO Freelancer Guru charges $499 for 100 URLs, $999 for 500 and $2,500 for 2,500. SEOSkit charges $999 for up to 100 pages, $1,999 for up to 500 and $5,999 for up to 1,000.",
+          "So the same website with 100 pages costs $499 at one and $999 at the other. The larger package also contains more than a longer list: backlinks, competitors, log files or months of support. Compare the contents before you compare the price per page.",
+          "Before you pay for size, count the templates and not the pages. A shop with 5,000 products often has five or six page types, and a mistake in one of them shows up on all of its pages."
+        ]
+      },
+      {
+        "h": "What the Price Guides Say",
+        "table": {
+          "head": [
+            "Guide",
+            "Price range"
+          ],
+          "rows": [
+            [
+              "[WebFX](https://www.webfx.com/seo/pricing/how-much-does-seo-audit-cost/)",
+              "$101 to $750 for 43% of 250 US businesses"
+            ],
+            [
+              "[Neil Patel](https://neilpatel.com/blog/seo-audit-pricing/)",
+              "$500 to $7,500 for most"
+            ],
+            [
+              "[Expert Market](https://www.expertmarket.com/seo-services/seo-audit-cost)",
+              "$500 to $30,000"
+            ]
+          ]
+        },
+        "p": [
+          "The guides reach much higher than the price pages. One reason is simple: agencies with large clients rarely publish a price, so they are missing in my table. The eleven providers here work mostly for small websites.",
+          "Neil Patel also writes that an audit under $500 is usually automated. That is a fair warning, and it applies to me as well. So ask for a sample and look for sentences that could only be about that one website. A tool export does not have any."
+        ]
+      },
+      {
+        "h": "The Call and the Credit",
+        "table": {
+          "head": [
+            "Provider",
+            "Walkthrough call",
+            "Price credited later"
+          ],
+          "rows": [
+            [
+              "QC Webworks",
+              "30 minutes",
+              "Toward any project"
+            ],
+            [
+              "Mohsin Ali",
+              "45 minutes",
+              "Not stated"
+            ],
+            [
+              "WDC Tampa",
+              "15 minutes",
+              "Refund with a website project"
+            ],
+            [
+              "Reliablesoft",
+              "Yes",
+              "Not stated"
+            ],
+            [
+              "CRO.media",
+              "Yes",
+              "Not stated"
+            ],
+            [
+              "Sarhan Digital",
+              "Yes",
+              "First month of a plan"
+            ],
+            [
+              "Audit Content",
+              "Yes",
+              "Not stated"
+            ],
+            [
+              "SEOSkit",
+              "From $1,999",
+              "Not stated"
+            ],
+            [
+              "Corey Fox",
+              "Not stated",
+              "Yes, within 30 days"
+            ],
+            [
+              "Loganix",
+              "Not stated",
+              "Not stated"
+            ],
+            [
+              "SEO Freelancer Guru",
+              "$75 before the order",
+              "Not stated"
+            ]
+          ]
+        },
+        "p": [
+          "\"Not stated\" means that I did not find it on the page with the price. A credit is useful if you want to stay with the provider anyway. It is also a reason for them to find work, so ask which findings you could fix without them."
+        ]
+      },
+      {
+        "h": "Six Questions Before You Order",
+        "ordered": true,
+        "list": [
+          "Can I see a sample from a website of my size?",
+          "How many pages does a person look at, and how many does only a tool see?",
+          "Is the list sorted by effect, or do I get 200 warnings?",
+          "Who explains the findings to my developer?",
+          "Do you need access to Search Console? An audit without it cannot see which pages Google left out, and why.",
+          "What happens after the audit, and what does it cost if I do nothing with you?"
+        ]
+      },
+      {
+        "h": "When You Do Not Need to Pay",
+        "p": [
+          "If your website has ten pages, start with the free checks. Search Console shows which pages are indexed, and [a free SEO check](/tools/website-check/) reads a single page and names what is missing. Pay for an audit when you do not know why traffic fell, before a relaunch, or when you are about to sign a monthly contract.",
+          "An audit alone changes nothing. If you want to know whether the work after it can pay off, put the numbers into the [SEO ROI calculator](/tools/seo-roi-calculator/)."
+        ]
+      },
+      {
+        "h": "What This Comparison Does Not Prove",
+        "p": [
+          "A price page says nothing about the quality of an audit. I did not order from any of the eleven, and I do not rank them. They are here because they show up in a search for audits with a fixed price and because they publish one.",
+          "Prices change. Check the page of the provider on the day you buy."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "directory-backlinks-dr4",
     "title": "Directory Backlinks: What 177 Listed Sites Show",
     "description": "I compared 177 sites from launch directories with 109 local businesses. Same Domain Rating today, very different under the new Ahrefs DR4.",
