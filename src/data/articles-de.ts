@@ -8,6 +8,346 @@ export const articlesBaseDe = '/de/artikel/';
 
 export const articlesDe: GermanArticle[] = [
   {
+    "slug": "seo-audit-kosten",
+    "en": "seo-audit-cost",
+    "title": "SEO-Audit-Kosten: 15 Festpreise von 299 € bis 2.500 €",
+    "description": "Was kostet ein SEO-Audit? Die Preise von 15 Anbietern, an einem Tag gelesen: mit Lieferzeit, nächster Größe, Besprechung und dem Preis pro geprüfter Seite.",
+    "date": "2026-12-28",
+    "tag": "SEO-Kosten",
+    "minutes": 6,
+    "share": "/articles/audit-kosten-share-de.png",
+    "caseSlug": "technical-seo-home-buyer",
+    "caseLabel": "Ein Kundenprojekt, das mit einem Audit begann",
+    "service": "audit",
+    "sources": [
+      {
+        "label": "Brigl Consulting: SEO-Audit-Kosten",
+        "url": "https://www.brigl-consulting.de/leistungen/seo-audit-kosten/"
+      },
+      {
+        "label": "cyberscale: SEO-Kosten in Österreich, 15 Preisseiten",
+        "url": "https://www.cyberscale.dev/seo/seo-kosten-oesterreich/"
+      },
+      {
+        "label": "Küstermann Media: SEO-Audit-Kosten",
+        "url": "https://kuestermann-media.de/seo-audit-kosten/"
+      }
+    ],
+    "lead": "Das kleinste SEO-Audit kostet bei 15 Anbietern im deutschsprachigen Raum zwischen 299 € und 2.500 €. Der mittlere Preis liegt bei 500 €. Alle Seiten habe ich an einem Tag gelesen, am 28. Dezember 2026.",
+    "intro": [
+      "Ich verkaufe selbst Audits und bin deshalb nicht neutral. Jeder Preis führt zu seiner Quelle, und mein eigenes Angebot steht in derselben Tabelle.",
+      "Ein KI-Assistent hat die Preise auf den Seiten der Anbieter gesammelt. Es sind Listenpreise für eine Website, einmal bezahlt. 13 der 15 Preise sind netto oder ohne Hinweis zur Steuer, zwei enthalten die Steuer schon."
+    ],
+    "blocks": [
+      {
+        "h": "Was das kleinste SEO-Audit kostet",
+        "image": {
+          "src": "/articles/audit-kosten-de",
+          "width": 2000,
+          "height": 1984,
+          "phone": {
+            "width": 1120,
+            "height": 2550
+          },
+          "alt": "Balkendiagramm der kleinsten SEO-Audits bei 15 Anbietern: Webwerk am Meer 299 Euro, PromeSEO 349 Euro, Sascha Fix 390 Euro, cyberscale 390 Euro, Dan Pardella 399 Euro, rankingMax 490 Euro, seo1fach 490 Euro, SEOsoon 500 Euro, Dennis Nunn 690 Euro, Visgenix 690 Euro, Waterproof Web Wizard 960 Euro, SEO Agentur Audit 1000 Euro, inventivo 1500 Euro, SEO Guideline 2400 Euro, Just Denis 2500 Euro.",
+          "caption": "Listenpreise der Anbieter, 28. Dezember 2026. Dan Pardella und Dennis Nunn hatten an diesem Tag Aktionspreise von 199 € und 590 €, hier steht der reguläre Preis."
+        }
+      },
+      {
+        "h": "15 SEO-Audits im Vergleich",
+        "table": {
+          "wide": true,
+          "head": [
+            "Anbieter",
+            "Nächste Größe",
+            "Werktage",
+            "Preis"
+          ],
+          "rows": [
+            [
+              "[Webwerk am Meer](https://webwerk-am-meer.de/seo-check)",
+              "899 €",
+              "5",
+              "299 € brutto"
+            ],
+            [
+              "[PromeSEO](https://promeseo.com/seo-audit-wien/)",
+              "Angebot",
+              "5 bis 10",
+              "ab 349 €"
+            ],
+            [
+              "[Sascha Fix](https://saschafix.de/leistungen/seo-analyse/)",
+              "690 €",
+              "3 bis 5",
+              "390 €"
+            ],
+            [
+              "[cyberscale](https://www.cyberscale.dev/seo/seo-audit/)",
+              "Eine Größe",
+              "5",
+              "390 € brutto"
+            ],
+            [
+              "[Dan Pardella](https://www.danpardella.de/produkt/seo-audit/)",
+              "999 €",
+              "Nicht genannt",
+              "399 €"
+            ],
+            [
+              "[rankingMax](https://www.rankingmax.de/seo-audit/)",
+              "990 €",
+              "5 bis 10",
+              "490 €"
+            ],
+            [
+              "[seo1fach](https://seo1fach.com/preise)",
+              "Eine Größe",
+              "Nicht genannt",
+              "490 €"
+            ],
+            [
+              "[SEOsoon](https://seosoon.de/seo-check/)",
+              "Ohne Preis",
+              "5",
+              "500 €"
+            ],
+            [
+              "[Dennis Nunn](https://dennisnunn.de/seo-audit/)",
+              "1.390 €",
+              "5",
+              "690 €"
+            ],
+            [
+              "[Visgenix](https://www.visgenix.com/leistungen/seo/seo-audit)",
+              "1.990 €",
+              "5",
+              "690 €"
+            ],
+            [
+              "[Waterproof Web Wizard](https://waterproof-web-wizard.de/seo/audit)",
+              "1.800 € in 3 Tagen",
+              "5 bis 10",
+              "ab 960 €"
+            ],
+            [
+              "[SEO Agentur Audit](https://seoagenturaudit.de/kosten/)",
+              "2.500 €",
+              "1 bis 3",
+              "1.000 €"
+            ],
+            [
+              "[inventivo](https://www.inventivo.de/seo/seo-audit)",
+              "Eine Größe",
+              "Nicht genannt",
+              "etwa 1.500 €"
+            ],
+            [
+              "[SEO Guideline](https://www.seoguideline.de/was-kostet-seo/)",
+              "Nicht genannt",
+              "Nicht genannt",
+              "ab 2.400 €"
+            ],
+            [
+              "[Just Denis](https://www.justdenis.de/seo-audit/)",
+              "Nicht genannt",
+              "Nicht genannt",
+              "ab 2.500 €"
+            ],
+            [
+              "[Mein Audit](/de/leistungen/seo-audit/)",
+              "Eine Größe",
+              "2",
+              "150 $"
+            ]
+          ]
+        },
+        "p": [
+          "\"Eine Größe\" heißt, dass die Seite ein Audit mit Preis zeigt. Ein größeres kann es auf Anfrage trotzdem geben. \"Nicht genannt\" heißt, dass ich es auf der Seite mit dem Preis nicht gefunden habe.",
+          "Mein Audit ist billiger, weil es kleiner ist: bis zu 25 Seiten von Hand geprüft, dazu ein Crawl der ganzen Website in Ahrefs und fünf Folien mit einem Maßnahmenplan. Eine Liste aller Fehler auf allen Seiten ist nicht dabei. Für 150 $ darf ich das Ergebnis als Beispiel zeigen, für 300 $ bleibt es privat."
+        ]
+      },
+      {
+        "h": "Der Preis pro Seite fällt schnell",
+        "p": [
+          "Drei Anbieter nennen eine Obergrenze für ihre Pakete. Damit lässt sich der Preis pro Seite ausrechnen, wenn man die Grenze ganz ausnutzt."
+        ],
+        "table": {
+          "wide": true,
+          "head": [
+            "Paket",
+            "Obergrenze",
+            "Pro Seite"
+          ],
+          "rows": [
+            [
+              "Sascha Fix, 390 €",
+              "30 Seiten",
+              "13,00 €"
+            ],
+            [
+              "rankingMax, 490 €",
+              "etwa 50 Seiten",
+              "9,80 €"
+            ],
+            [
+              "Sascha Fix, 690 €",
+              "150 Seiten",
+              "4,60 €"
+            ],
+            [
+              "rankingMax, 990 €",
+              "etwa 250 Seiten",
+              "3,96 €"
+            ],
+            [
+              "Dennis Nunn, 690 €",
+              "500 URLs",
+              "1,38 €"
+            ],
+            [
+              "Dennis Nunn, 1.390 €",
+              "10.000 URLs",
+              "0,14 €"
+            ]
+          ]
+        }
+      },
+      {
+        "p": [
+          "Niemand liest 10.000 Seiten von Hand. Bei großen Websites prüft ein Programm die Masse, und ein Mensch prüft die Vorlagen: Startseite, Kategorie, Produkt, Artikel. Ein Fehler in einer Vorlage steht auf allen ihren Seiten.",
+          "Zählen Sie deshalb vor dem Kauf nicht Ihre Seiten, sondern Ihre Seitentypen. Ein Shop mit 5.000 Produkten hat oft nur fünf oder sechs."
+        ]
+      },
+      {
+        "h": "Netto oder brutto?",
+        "p": [
+          "Webwerk am Meer und cyberscale nennen Endpreise. Bei den meisten anderen kommt die Umsatzsteuer dazu: Aus 490 € werden mit 19 % 583,10 €, aus 500 € werden 595 €. Der Endpreis von 390 € ist also fast 200 € günstiger als ein Nettopreis von 490 €.",
+          "Unternehmen holen sich die Steuer zurück. Für Vereine und Kleinunternehmer ist der Endpreis der richtige Vergleich."
+        ]
+      },
+      {
+        "h": "Was nach dem Bericht passiert",
+        "table": {
+          "wide": true,
+          "head": [
+            "Anbieter",
+            "Preis später angerechnet",
+            "Gespräch"
+          ],
+          "rows": [
+            [
+              "Webwerk am Meer",
+              "Ja, auf den nächsten Auftrag",
+              "Per Mail"
+            ],
+            [
+              "PromeSEO",
+              "Nicht genannt",
+              "30 Min."
+            ],
+            [
+              "Sascha Fix",
+              "Ja, auf den ersten Monat",
+              "30 Min."
+            ],
+            [
+              "cyberscale",
+              "Nicht genannt",
+              "45 Min."
+            ],
+            [
+              "rankingMax",
+              "Nicht genannt",
+              "30 Min."
+            ],
+            [
+              "seo1fach",
+              "Ja, innerhalb von 30 Tagen",
+              "45 Min."
+            ],
+            [
+              "SEOsoon",
+              "Nicht genannt",
+              "Video"
+            ],
+            [
+              "Dennis Nunn",
+              "Ja, bei einer Betreuung",
+              "45 Min."
+            ],
+            [
+              "Waterproof Web Wizard",
+              "Nicht genannt",
+              "60 Min."
+            ],
+            [
+              "SEO Agentur Audit",
+              "Nicht genannt",
+              "30 Min."
+            ]
+          ]
+        },
+        "p": [
+          "Fünf Anbieter fehlen in dieser Tabelle, weil ihre Preisseite dazu beim kleinsten Paket zu wenig sagt. Ein Gespräch ist mehr wert als zehn weitere Seiten Bericht: Dort zeigt sich, ob jemand Ihre Website gelesen hat.",
+          "Eine Anrechnung hilft, wenn Sie ohnehin bleiben wollen. Sie ist aber auch ein Grund, Arbeit zu finden. Fragen Sie, welche Punkte Sie ohne den Anbieter lösen können."
+        ]
+      },
+      {
+        "h": "Was die Ratgeber sagen",
+        "table": {
+          "head": [
+            "Ratgeber",
+            "Spanne"
+          ],
+          "rows": [
+            [
+              "[Brigl Consulting](https://www.brigl-consulting.de/leistungen/seo-audit-kosten/)",
+              "500 bis 5.000 €"
+            ],
+            [
+              "[Küstermann Media](https://kuestermann-media.de/seo-audit-kosten/)",
+              "1.500 bis 5.000 €"
+            ],
+            [
+              "[cyberscale, 15 Preisseiten](https://www.cyberscale.dev/seo/seo-kosten-oesterreich/)",
+              "199 bis 5.999 €"
+            ]
+          ]
+        },
+        "p": [
+          "Die Ratgeber reichen höher als meine Tabelle. Ein Grund ist einfach: Agenturen mit großen Kunden nennen selten einen Preis, deshalb fehlen sie hier. Bei cyberscale liegen die meisten der 15 österreichischen Preise zwischen 349 € und 499 €, das passt gut zu meiner Mitte von 500 €."
+        ]
+      },
+      {
+        "h": "Und das kostenlose Audit?",
+        "p": [
+          "Viele Agenturen bieten eine Analyse für 0 € an. Das ist nicht unseriös, aber es ist ein Verkaufsgespräch: Am Ende steht ein Angebot. Nehmen Sie es an, wenn Sie einen Anbieter für die laufende Arbeit suchen. Wenn Sie nur wissen wollen, was kaputt ist, ist eine bezahlte Prüfung der geradere Weg.",
+          "Für zehn Seiten brauchen Sie beides nicht. Die Search Console zeigt, welche Seiten im Index sind, und der [kostenlose SEO-Check](/tools/website-check/) liest eine einzelne Seite und nennt, was fehlt."
+        ]
+      },
+      {
+        "h": "Sechs Fragen vor der Bestellung",
+        "ordered": true,
+        "list": [
+          "Darf ich ein Beispiel von einer Website meiner Größe sehen?",
+          "Wie viele Seiten liest ein Mensch, und wie viele nur ein Programm?",
+          "Ist die Liste nach Wirkung sortiert, oder bekomme ich 200 Warnungen?",
+          "Wer erklärt die Punkte meinem Entwickler?",
+          "Brauchen Sie Zugang zur Search Console? Ohne sie sieht niemand, welche Seiten Google ausgelassen hat und warum.",
+          "Was passiert nach dem Audit, wenn ich nicht bei Ihnen bleibe?"
+        ]
+      },
+      {
+        "h": "Was dieser Vergleich nicht beweist",
+        "p": [
+          "Ein Preis sagt nichts über die Qualität. Ich habe bei keinem der 15 bestellt, und die Reihenfolge ist keine Rangliste. In der Tabelle stehen Anbieter, die in der Websuche nach SEO-Audits mit Festpreis erscheinen und einen Preis nennen.",
+          "Preise ändern sich. Es gilt, was heute auf der Seite des Anbieters steht. Ob sich die Arbeit nach dem Audit rechnet, zeigt der [ROI-Rechner](/tools/seo-roi-calculator/) mit Ihren eigenen Zahlen."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "seo-verzeichnisse-test",
     "en": "seo-directories-tested",
     "title": "90 SEO- und Firmenverzeichnisse im Test: 17 Einträge live",
