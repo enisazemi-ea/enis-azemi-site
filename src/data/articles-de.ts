@@ -290,6 +290,25 @@ export const articlesDe: GermanArticle[] = [
         ]
       },
       {
+        "h": "Was in ein SEO-Angebot gehört",
+        "p": [
+          "Ein Angebot können Sie erst vergleichen, wenn diese acht Punkte darin stehen. Fehlt einer, fragen Sie vor der Unterschrift nach."
+        ]
+      },
+      {
+        "ordered": true,
+        "list": [
+          "Die Domain und die Bereiche der Website, um die es geht.",
+          "Die Aufgaben im ersten Monat, mit den Adressen der Seiten.",
+          "Der Umfang danach, in Stunden oder in Stückzahlen.",
+          "Wer die Texte schreibt und wer die Änderungen einbaut.",
+          "Der Preis netto und brutto, mit einmaligen Kosten und Fremdkosten wie Veröffentlichungsgebühren.",
+          "Laufzeit und Kündigungsfrist.",
+          "Was Sie jeden Monat bekommen: eine Liste der Arbeiten und die Zahlen aus der Search Console.",
+          "Was nicht enthalten ist."
+        ]
+      },
+      {
         "h": "Acht Fragen vor der Unterschrift",
         "ordered": true,
         "list": [
