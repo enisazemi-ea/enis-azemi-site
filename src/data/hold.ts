@@ -13,7 +13,6 @@ export const hold: string[] = [
   '/de/artikel/seo-audit-kosten/',
   // fourth group
   '/articles/seo-freelance-rates/',
-  '/articles/seo-roi-formula-and-example/',
   // fifth group
   '/articles/seo-proposal/',
 ];
