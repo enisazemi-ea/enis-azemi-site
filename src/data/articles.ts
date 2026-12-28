@@ -162,7 +162,7 @@ const allArticles: Article[] = [
       },
       {
         "list": [
-          "Laws, one country per page. Vacation Tracker has a page on leave laws for each of many countries. UN Women, Workday and four others quote one of them.",
+          "Laws, one country per page. Vacation Tracker has pages on the leave laws of many countries, one page per country. UN Women, Workday and four others quote one of them.",
           "Numbers with a date. The statistics on annual leave by Timetastic are quoted by BambooHR, Personio, the HuffPost and Lancaster University.",
           "One subject, explained in many small parts. Teamdeck gets 12 of its 25 links to its articles on project management, among them from the websites of two universities.",
           "An honest experiment. CharlieHR tried unlimited holiday and wrote down why it failed. A psychology journal quotes it."
@@ -211,7 +211,7 @@ const allArticles: Article[] = [
         "h": "Articles That Name the Tool: 46 Links",
         "p": [
           "A magazine names a tool in one sentence as an example, and 44 of the 46 links go to the homepage. This is also the type I place for clients: one sentence in an article that already exists and has readers. It is 15% of this list, so it is a part of the plan and not the plan.",
-          "What it can do alone shows my [campaign for a QR code tool](/articles/dr-12-to-59-saas-link-building/): two links a month, and the Domain Rating went from 12 to 59 in 13 months. A rating is not traffic, and I say so there."
+          "My [campaign for a QR code tool](/articles/dr-12-to-59-saas-link-building/) shows what this type can do on its own: two links a month, and the Domain Rating went from 12 to 59 in 13 months. A rating is not traffic, and I say so there."
         ]
       },
       {
