@@ -14,6 +14,8 @@ export const hold: string[] = [
   // fourth group
   '/articles/seo-freelance-rates/',
   '/articles/seo-roi-formula-and-example/',
+  // fifth group
+  '/articles/seo-proposal/',
 ];
 
 export const held = (path: string) => hold.includes(path.split(/[?#]/)[0]);

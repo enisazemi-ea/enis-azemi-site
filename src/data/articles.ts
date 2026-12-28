@@ -47,6 +47,272 @@ export interface Article {
 
 const allArticles: Article[] = [
   {
+    "slug": "seo-proposal",
+    "title": "SEO Proposal Template: 10 Compared, Free Word File",
+    "description": "What belongs in an SEO proposal? I compared ten public templates. All have a price, three count the work, none mentions publisher fees. With a free Word file.",
+    "date": "2026-12-28",
+    "tag": "SEO costs",
+    "minutes": 6,
+    "share": "/articles/seo-proposal-share.png",
+    "caseSlug": "technical-seo-home-buyer",
+    "caseLabel": "A client project that started with an audit",
+    "service": "audit",
+    "sources": [
+      {
+        "label": "Google Search Central: Do you need an SEO?",
+        "url": "https://developers.google.com/search/docs/fundamentals/do-i-need-seo"
+      }
+    ],
+    "lead": "An SEO proposal has to say what is wrong with this one website, what will be done about it each month in numbers, what is not included, what it costs and how you can leave. I compared ten public templates. All ten have a section for the price. Only three ask for work that you can count, and none mentions the fees of publishers for links.",
+    "intro": [
+      "A template is made for the person who sells. So I read ten of them with the eyes of the person who has to say yes, on 28 December 2026. An AI assistant helped to sort the sections.",
+      "I am an SEO freelancer and sell this work myself, so I am not neutral. Below you find the comparison, a two-page template and an example with the real numbers of this website."
+    ],
+    "blocks": [
+      {
+        "h": "Ten SEO Proposal Templates Side by Side",
+        "table": {
+          "wide": true,
+          "head": [
+            "Template",
+            "Type",
+            "Findings",
+            "Numbers",
+            "Exit"
+          ],
+          "rows": [
+            [
+              "[Shila](https://shila.so/blog/seo-proposal)",
+              "Guide with a text to copy",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "[PNext](https://performnext.com/usa/blog/seo-proposal-template/)",
+              "Guide with a Word file",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "[SE Ranking](https://seranking.com/blog/seo-proposal/)",
+              "Guide with a file",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "[AgencyAnalytics](https://agencyanalytics.com/templates/proposals/seo-proposal)",
+              "Software",
+              "Yes",
+              "No",
+              "Yes"
+            ],
+            [
+              "[SEOHive](https://theadminbar.com/seo-weekly/my-tried-and-tested-seo-proposal-template/)",
+              "Guide with slides",
+              "Yes",
+              "No",
+              "Yes"
+            ],
+            [
+              "[Ahrefs](https://ahrefs.com/blog/seo-proposal/)",
+              "Guide with slides",
+              "Yes",
+              "No",
+              "No"
+            ],
+            [
+              "[OneSuite](https://onesuite.io/blog/seo-proposal-template/)",
+              "Software",
+              "Yes",
+              "No",
+              "No"
+            ],
+            [
+              "[PandaDoc](https://www.pandadoc.com/templates/proposals/seo-proposal/)",
+              "Software",
+              "No",
+              "No",
+              "Yes"
+            ],
+            [
+              "[Better Proposals](https://betterproposals.io/proposal-templates/seo-proposal-template)",
+              "Software",
+              "No",
+              "No",
+              "?"
+            ],
+            [
+              "[Proposify](https://www.proposify.com/proposal-templates/seo-proposal-template)",
+              "Software",
+              "No",
+              "No",
+              "No"
+            ]
+          ]
+        }
+      },
+      {
+        "list": [
+          "Findings: the template has a place for problems of this one website, before the client signs.",
+          "Numbers: it asks for something you can count, such as pages, links or fixes.",
+          "Exit: it has a minimum term, a notice period or a rule for the end."
+        ]
+      },
+      {
+        "p": [
+          "I read the page of each template and did not open every file behind it. The question mark: Better Proposals includes a contract, but the page does not show what it says. The template of SEOHive is described in an article on The Admin Bar."
+        ]
+      },
+      {
+        "h": "What Is in the Templates, and What Is Missing"
+      },
+      {
+        "image": {
+          "src": "/articles/seo-proposal",
+          "width": 2000,
+          "height": 1474,
+          "phone": {
+            "width": 1120,
+            "height": 2078
+          },
+          "alt": "Bar chart, how many of ten SEO proposal templates have a place for: price 10, timeline 10, about the provider 9, findings about the website 7, a way out 6, work in numbers 3, no promise of rankings 3, what is not included 2, who owns the texts 2, fees of publishers 0, links that disappear 0.",
+          "caption": "Ten public SEO proposal templates, read on 28 December 2026. Counted is what the page of the template names."
+        }
+      },
+      {
+        "p": [
+          "The upper half of the chart helps to sell. The lower half helps after the sale, when both sides remember the call differently.",
+          "Two gaps matter most for the bill. No template mentions what publishers charge for a link, although several of them list link building as a service. And no template says what happens when a link disappears. In [ten real SEO contracts](/articles/seo-contract/) I found a rule for that only once."
+        ]
+      },
+      {
+        "h": "One Template Contradicts Itself",
+        "p": [
+          "The template of PandaDoc says in its introduction that the agency makes sure your business is \"consistently at the top\" of the results. Further down, in the terms, the company says that it cannot guarantee a precise position.",
+          "The second sentence is the true one. Google writes that [no one can guarantee a #1 ranking](https://developers.google.com/search/docs/fundamentals/do-i-need-seo). If you use a template, delete the first kind of sentence. If you receive a proposal, read the terms first and then the introduction."
+        ]
+      },
+      {
+        "h": "Eight Sections Are Enough",
+        "ordered": true,
+        "list": [
+          "Your goal, in the words of the client. One or two sentences.",
+          "What I found. Three findings about this website, each with an address or a number and the date.",
+          "What I will do each month. Only things that can be counted.",
+          "What is not included, and what it costs if you want it.",
+          "Links, if they are part of it: how many, who chooses the websites, who pays the publishers, what happens when one disappears.",
+          "Timeline. What is done after 30, 60 and 90 days, and what the client has to deliver.",
+          "Price, minimum term and notice, in one place.",
+          "Next step. One action and the date until which the offer is valid."
+        ]
+      },
+      {
+        "p": [
+          "What I leave out on purpose: a lesson on what SEO is, a page of logos and a list of tools. The client has already decided to talk to you. Put your best similar project into section two, next to the finding it fits."
+        ]
+      },
+      {
+        "h": "A Free SEO Proposal Template",
+        "p": [
+          "The file has two pages and the eight sections above. The fields to fill in are marked, and gray notes say what belongs into the first five sections.",
+          "[Download the SEO proposal template (Word)](/downloads/seo-proposal-template.docx)",
+          "You can change it and use it for your own business, free and without a link. The proposal is not the contract. When the client says yes, use the [contract template](/articles/seo-contract/) and copy sections three to seven into it."
+        ]
+      },
+      {
+        "h": "An Example With Real Numbers",
+        "p": [
+          "Most examples are about a plumber who does not exist. Here is a short one for my own new website, with its weak numbers of 28 December 2026."
+        ]
+      },
+      {
+        "list": [
+          "Goal: The first enquiry that comes from a Google search.",
+          "Finding 1: 28 websites link to it in Ahrefs, and the Domain Rating is still 0. Most of the links are profiles and directories.",
+          "Finding 2: 30 of 36 pages are on Google. The technical side does not hold it back.",
+          "Finding 3: 32 impressions and one click so far. Hardly anybody has seen it.",
+          "Each month: Two articles with own data, two links from articles on other websites, one report.",
+          "Not included: More directory entries. They would not change finding 1.",
+          "After 90 days: Six articles online, six links, and a check of which article gets impressions."
+        ]
+      },
+      {
+        "p": [
+          "Notice what is missing: a promise of traffic. The numbers say what will be done, and finding three says how to see whether it works. More about the start of this website is in the [test of 90 SEO directories](/articles/seo-directories-tested/) and in the [link building report](/articles/link-building-report/)."
+        ]
+      },
+      {
+        "h": "How to Read a Proposal in Five Minutes",
+        "p": [
+          "You have three proposals on the desk. Take a pen and mark each of them:"
+        ]
+      },
+      {
+        "list": [
+          "Cover the name of your company. Could the text be about any other business? Then it is a brochure.",
+          "Circle every number that describes work, not results. No circles means that you do not know what you buy.",
+          "Find the sentence that says what is not included.",
+          "Write down the last month you would pay for if you gave notice on the first day.",
+          "If links are part of it: ask who pays the publishers, and ask for three links from last month."
+        ]
+      },
+      {
+        "p": [
+          "Then compare the prices. A proposal for $900 with four counted pieces can be cheaper than one for $500 with none. What small plans contain is in the comparison of [13 SEO packages](/articles/seo-packages-small-business/)."
+        ]
+      },
+      {
+        "h": "Who Pays for the Findings?",
+        "p": [
+          "Three real findings take time. SEOHive advises agencies to charge for this work before the proposal, and names £250 to £500. Others do a short check for free and keep the full list for later.",
+          "Both are fair if it is said openly. As a client you can take the shortcut: buy a [single audit](/services/seo-audit/) from one person and send the result to everybody who wants to make an offer. Then all of them answer the same problem, and you can compare. What an audit costs is in the [table of eleven prices](/articles/seo-audit-cost/)."
+        ]
+      },
+      {
+        "h": "Proposal, Contract or Quote?"
+      },
+      {
+        "table": {
+          "head": [
+            "Document",
+            "What it answers"
+          ],
+          "rows": [
+            [
+              "Quote",
+              "What does it cost?"
+            ],
+            [
+              "Proposal",
+              "What is wrong, what will be done, for how much?"
+            ],
+            [
+              "Contract",
+              "What are both sides bound to, and how does it end?"
+            ]
+          ]
+        }
+      },
+      {
+        "p": [
+          "For a single audit, a quote by email is enough. For monthly work you want all three answers in writing, and the last one signed."
+        ]
+      },
+      {
+        "h": "What This Comparison Does Not Show",
+        "list": [
+          "Ten templates are a small sample. I took those that came up in a Google search for SEO proposal templates and could be read without an account.",
+          "Counted is what the page names. A file behind a sign-up can contain more.",
+          "A missing section does not make a template bad. You can add it.",
+          "Nobody measured which template wins more clients. Claims about that come from the companies that sell the software."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "saas-link-building",
     "title": "SaaS Link Building: 300 Links of 12 Small Tools",
     "description": "SaaS link building with real data: I sorted 300 links of 12 small tools. Quoted guides bring 25%, tool lists 17% and integration pages 12%. With a plan.",
@@ -891,7 +1157,7 @@ const allArticles: Article[] = [
         "h": "Do You Need a Contract at All?",
         "p": [
           "For a single audit, an email with the scope, the price and the date is often enough. For monthly work, write it down, also with a freelancer you like. A contract is not a sign of distrust. It is the list of answers to questions that are easy today and hard in month seven.",
-          "If a provider has no contract, use the template above and offer to fill it in yourself. The reaction tells you a lot."
+          "If a provider has no contract, use the template above and offer to fill it in yourself. The reaction tells you a lot. Before the contract comes the [SEO proposal](/articles/seo-proposal/), which explains the plan and the price."
         ]
       },
       {
