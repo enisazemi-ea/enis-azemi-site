@@ -46,6 +46,253 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    "slug": "ecommerce-link-building",
+    "title": "Ecommerce Link Building: 500 Links of 20 Small Shops",
+    "description": "Ecommerce link building with real data: I sorted 500 links of 20 small online shops. Topic articles, gift guides and shop guides bring half of them.",
+    "date": "2026-12-28",
+    "tag": "Link building",
+    "minutes": 7,
+    "share": "/articles/ecommerce-links-share.png",
+    "caseSlug": "qr-code-saas",
+    "caseLabel": "A client campaign with about two links a month",
+    "service": "links",
+    "dataset": {
+      "name": "Link types of 20 small online shops, December 2026",
+      "description": "The 25 strongest followed content links of 20 small online shops, counted by type of page (gift guide, review, podcast, directory and others) and by target (homepage, product or category, guide). 500 links in total.",
+      "file": "/data/ecommerce-links-2026-12.csv",
+      "type": "text/csv",
+      "fields": [
+        "shop",
+        "link_type",
+        "links",
+        "to_homepage",
+        "to_product_or_category",
+        "to_guide_or_info_page",
+        "date_read"
+      ],
+      "period": "2026-12-28"
+    },
+    "sources": [
+      {
+        "label": "PR Newswire: when to pitch holiday gift guides",
+        "url": "https://www.prnewswire.com/resources/articles/gift-guide-press-release-strategy/"
+      },
+      {
+        "label": "Etsy Seller Handbook: getting your products into gift guides",
+        "url": "https://www.etsy.com/seller-handbook/article/28525490099"
+      }
+    ],
+    "lead": "Small online shops get their strongest links from articles about their topic (29%), gift guides and deal pages (12%), pages that quote a guide on the shop (12%) and product roundups or tests (9%). That is the result for 500 links of 20 shops. Press releases brought 4 of the 500.",
+    "intro": [
+      "Most guides on ecommerce link building list tactics. I wanted to know which links small shops really have. So I took 20 independent shops from the US, for candles, tea, pens, climbing holds, fishing flies, plants, hot sauce, toys, leather goods, dog collars, socks and knives. Their Domain Rating is between 26 and 50.",
+      "For each shop I read the 25 strongest websites in Ahrefs that link to it with a followed link inside the main content. An AI assistant sorted the 500 links by the title, the address and the type of the page. I sell link building myself, so I am not neutral."
+    ],
+    "blocks": [
+      {
+        "h": "Where the Links Come From"
+      },
+      {
+        "image": {
+          "src": "/articles/ecommerce-links",
+          "width": 2000,
+          "height": 1382,
+          "phone": {
+            "width": 1120,
+            "height": 1864
+          },
+          "alt": "Bar chart of 500 links by type: articles on the topic 146, gift guides and deal pages 62, pages that quote a guide of the shop 59, roundups and tests 46, directories and company profiles 35, podcast pages 26, forums and social posts 26, stories about the shop 22, partners and events 20, everything else 58.",
+          "caption": "500 followed links of 20 small online shops by type of page, 28 December 2026. Everything else: copies and image collections 27, own profiles 16, public documents and personal pages 11, press releases 4."
+        }
+      },
+      {
+        "p": [
+          "Three things stand out. About two of three links are in articles, not on lists of businesses. More than one in five comes from pages that recommend products. And the classic press release hardly appears."
+        ]
+      },
+      {
+        "h": "Which Page of the Shop Gets the Link",
+        "p": [
+          "46% of all links go to the homepage, 37% to a product or a category and 17% to a guide or an information page. The type of the link decides it:"
+        ]
+      },
+      {
+        "table": {
+          "wide": true,
+          "head": [
+            "Type of page",
+            "Links",
+            "Homepage",
+            "Product or category",
+            "Guide"
+          ],
+          "rows": [
+            [
+              "Articles on the topic",
+              "146",
+              "53%",
+              "45%",
+              "2%"
+            ],
+            [
+              "Gift guides and deals",
+              "62",
+              "29%",
+              "69%",
+              "2%"
+            ],
+            [
+              "Pages that quote a guide",
+              "59",
+              "0%",
+              "0%",
+              "100%"
+            ],
+            [
+              "Roundups and tests",
+              "46",
+              "37%",
+              "54%",
+              "9%"
+            ],
+            [
+              "Stories about the shop",
+              "22",
+              "95%",
+              "0%",
+              "5%"
+            ],
+            [
+              "Directories and profiles",
+              "35",
+              "94%",
+              "6%",
+              "0%"
+            ]
+          ]
+        }
+      },
+      {
+        "p": [
+          "If you want links to product pages, gift guides and roundups are the way. If a category page needs help and nobody links to categories in your market, write the guide and link from the guide to the category."
+        ]
+      },
+      {
+        "h": "Articles on Your Topic: 146 Links",
+        "p": [
+          "This is the largest group, and 19 of the 20 shops have such links. A newspaper explains how to make candles and names a shop for the material. A cooking website explains three kinds of breakfast tea and names a tea shop. The shop is a source or an example, not the subject.",
+          "You cannot order these links, but you can make them likely. Offer facts that a writer needs: how long something lasts, what beginners get wrong, what sells in which month. Put your name, a photo and a direct email address on the page about you. And answer the question of a journalist on the same day."
+        ]
+      },
+      {
+        "h": "Gift Guides and Deal Pages: 62 Links",
+        "p": [
+          "15 of the 20 shops are in at least one of them. The hot sauce shop has 13 of its 25 links from there: gifts for fathers, for nurses, for people who love food. The product is not in \"the best hot sauces\", it is in a list for a kind of person.",
+          "Timing decides. [PR Newswire](https://www.prnewswire.com/resources/articles/gift-guide-press-release-strategy/) names July or August for print magazines and late September to October for websites. [Etsy](https://www.etsy.com/seller-handbook/article/28525490099) tells its sellers that smaller regional magazines work on their guides from August to October. In December you are too late for this year, but it is the best month to collect names: search for \"gifts for\" plus your kind of customer and write down who published a list."
+        ]
+      },
+      {
+        "h": "Guides on Your Own Shop: 59 Links",
+        "p": [
+          "13 shops have links to a guide, but two of them hold 23 of the 59. The tea shop has 13, the shop for climbing holds has 10. Both answer questions that come up long before somebody buys."
+        ]
+      },
+      {
+        "list": [
+          "How to build a climbing wall: quoted by a blog for parents and by four radio stations that ran the same article.",
+          "Seven areas of early childhood development, on a toy shop: quoted by a publisher of university textbooks, an association of librarians and a news website.",
+          "How to measure loose leaf tea: quoted in a report of the Canadian government.",
+          "How to tighten a climbing hold: quoted in a university study on the screws of climbing holds.",
+          "Should a dog wear a collar or a harness: quoted by another pet shop."
+        ]
+      },
+      {
+        "p": [
+          "None of these guides is about a product. They explain a measure, a comparison or a step that other writers need and do not want to explain themselves. Of all 84 links to guides and information pages, only one goes to the announcement of a sale.",
+          "Before you write one, ask in how many articles on other websites your page could be the footnote. If the answer is zero, write a different one."
+        ]
+      },
+      {
+        "h": "Roundups and Tests: 46 Links",
+        "p": [
+          "\"The 13 best places to buy houseplants online\", \"The best 25 tackle shops in America\", \"The 9 best beeswax candles\": 16 of 20 shops are in lists like these. Their titles are the words that customers type before they buy, so such a page can bring orders and not only a link.",
+          "Search for \"best\" plus your product and \"where to buy\" plus your product, and open the first 20 results. Write to the author only when you can say what is missing: \"Your list has no shop that ships plants in winter. We do, with a heat pack.\" Leave out the sentence about how much you love the blog."
+        ]
+      },
+      {
+        "h": "Stories and Podcasts: 48 Links",
+        "p": [
+          "22 links come from stories about the shop or its owner, mostly in local media: a company in Seattle that makes candles by hand, a new hot sauce shop in Berkeley, a pet shop from Fargo on national television. The reason is usually the place or the owner. A paper from your own region is the first address, not the last.",
+          "26 links are podcast pages. One episode counts several times, because players such as iHeart, Podimo and Poddtoppen copy the show notes with their links. Five of the 26 belong to a podcast that a plant shop makes itself."
+        ]
+      },
+      {
+        "h": "The Easy Part: Directories, Partners and Events",
+        "p": [
+          "35 links come from directories, company profiles and coupon pages, 20 from partners, suppliers and events. They seldom move a ranking on their own, but most need one form or one email:"
+        ]
+      },
+      {
+        "list": [
+          "Suppliers that show a list of dealers or stockists.",
+          "Trade fairs with a page for each exhibitor.",
+          "Lists such as \"made in\" plus your state, and the chamber of commerce.",
+          "Charities and clubs that you support anyway.",
+          "Customers who use your product and like to say so, for example a café with your tea."
+        ]
+      },
+      {
+        "p": [
+          "How much general directories bring is a separate question. I tested it with my own website: [SEO directories tested](/articles/seo-directories-tested/)."
+        ]
+      },
+      {
+        "h": "Do Not Sort by Domain Rating Alone",
+        "p": [
+          "27 of the 500 links are worthless: copied product photos, automatic pages without an author, articles on hacked websites. Their middle Domain Rating is 87. For gift guides it is 78.5, for articles 78.",
+          "The reason is simple. Junk likes to sit on free addresses of large hosts, and tools show the rating of the host. If you sort a list of prospects by Domain Rating, the worst pages are at the top. Look at the page first, then at its visitors, then at the rating. More on this in [directory backlinks and the new Domain Rating](/articles/directory-backlinks-dr4/)."
+        ]
+      },
+      {
+        "h": "A Plan for the First Six Months",
+        "ordered": true,
+        "list": [
+          "Week 1: write to all suppliers, trade fairs and clubs that already know you. Ask for the link on the page where they list others.",
+          "Weeks 2 to 4: write one guide that other writers can quote. One is enough, but with own photos, numbers and a clear answer in the first lines.",
+          "Month 2: make a list of 30 roundups and tests in your market, and write to the ten that miss something you have.",
+          "Month 3: offer your local paper one story, with a reason why now.",
+          "Months 4 to 6: collect gift guides of the last season and prepare a short text, a price and good photos for each product. Send them in the window of each publication."
+        ]
+      },
+      {
+        "p": [
+          "How many links you need depends on the pages that already rank. The count is explained in [how many backlinks do I need](/articles/how-many-backlinks-do-i-need/), and what providers charge is in the [comparison of link building packages](/articles/link-building-packages-compared/)."
+        ]
+      },
+      {
+        "h": "What These Numbers Do Not Show",
+        "list": [
+          "20 shops are a small sample, and I chose them. All of them sell something with a story. For phone cases or printer ink the picture is different.",
+          "I took the 25 strongest websites per shop. Among the weaker ones, directories and copies are probably more common.",
+          "I sorted by title, address and page type and did not open all 500 pages. Some links would fit into two groups.",
+          "I cannot see how a link came about, or whether somebody paid for it or sent a free product.",
+          "One of the 20 shops has announced its closure in the meantime. Its links are still there.",
+          "The same article on several websites counts several times, for example a report on Darjeeling tea on five public radio websites."
+        ]
+      },
+      {
+        "h": "Use the Data",
+        "p": [
+          "The counts for each shop, by type of page and target, are in one file: [link types of 20 shops as CSV](/data/ecommerce-links-2026-12.csv). You can use the numbers in your own article. Please name this page as the source with a link."
+        ]
+      },
+      {
+        "p": [
+          "If you would rather hand this over: I build links for small businesses, with a public monthly price. See [link building](/services/link-building/) and [prices](/pricing/)."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "seo-price-list",
     "title": "SEO Price List: 89 Public Prices for Five Services",
     "description": "What does SEO cost? 89 public prices in one list: packages, local SEO, audits, hours and links, with the lowest, middle and highest price and a free CSV.",
@@ -1806,7 +2053,7 @@ export const articles: Article[] = [
       {
         "h": "How Many Links a Month That Means",
         "p": [
-          "For most small sites the useful goal is a few good links each month over a long time. One of my clients, a SaaS tool, got about two checked links a month and [went from DR 12 to 59 in 13 months](/articles/dr-12-to-59-saas-link-building/). If you want to know what that costs, I compared [the prices of ten link building packages](/articles/link-building-packages-compared/)."
+          "For most small sites the useful goal is a few good links each month over a long time. One of my clients, a SaaS tool, got about two checked links a month and [went from DR 12 to 59 in 13 months](/articles/dr-12-to-59-saas-link-building/). If you want to know what that costs, I compared [the prices of ten link building packages](/articles/link-building-packages-compared/). If you run an online shop, see [where 20 small shops got 500 links](/articles/ecommerce-link-building/)."
         ]
       },
       {
