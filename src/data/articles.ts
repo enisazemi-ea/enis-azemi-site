@@ -2887,6 +2887,183 @@ const allArticles: Article[] = [
     ]
   },
   {
+    "slug": "seo-roi-formula-and-example",
+    "title": "SEO ROI: Formula, Example and a Quoted Table Checked",
+    "description": "How to calculate SEO ROI with a worked example, and why a table that 936 websites link to shows returns that its own numbers do not allow.",
+    "date": "2026-12-28",
+    "tag": "SEO costs",
+    "minutes": 6,
+    "share": "/articles/seo-roi-share.png",
+    "caseSlug": "flying-cat-marketing",
+    "service": "audit",
+    "sources": [
+      {
+        "label": "First Page Sage: SEO ROI Statistics, last updated 25 September 2025",
+        "url": "https://firstpagesage.com/reports/seo-roi-statistics-fc/"
+      },
+      {
+        "label": "Aswath Damodaran, NYU Stern: Margins by Sector (US), January 2026",
+        "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html"
+      }
+    ],
+    "lead": "SEO ROI is the profit from the extra visitors minus the cost of SEO, divided by the cost of SEO. Two mistakes make the number look better than it is: counting revenue instead of profit, and leaving out the first months. A table that 936 websites link to shows how easily this happens. In 6 of its 19 industries, the ROI is higher than the revenue and the cost next to it allow.",
+    "intro": [
+      "Search for the return on SEO and you find percentages between 317 and 1,389. Both ends of that range are from [a table by First Page Sage](https://firstpagesage.com/reports/seo-roi-statistics-fc/), an American SEO agency. Ahrefs counted 936 websites with a link to it on 27 December 2026. This article starts with the formula and a small example, so that you can calculate your own number. After that comes the check of the table.",
+      "I sell SEO myself, so a high percentage would suit me. An AI assistant collected both tables used here and did the arithmetic on 27 December 2026."
+    ],
+    "blocks": [
+      {
+        "h": "The SEO ROI Formula",
+        "p": [
+          "SEO ROI = (profit from extra visitors − SEO cost) ÷ SEO cost × 100",
+          "The profit is what stays after you have paid for the goods or the work: revenue times your margin. You need four numbers for it, and each one has a place where you can look it up."
+        ]
+      },
+      {
+        "list": [
+          "Extra visitors from Google: clicks in Search Console, without the searches for your own name. Those people were looking for you anyway.",
+          "Customers per 100 visitors: key events in Google Analytics, or the number of enquiries you count by hand.",
+          "Revenue per customer and margin: your own accounts.",
+          "Cost of SEO: the monthly fee, one-time work such as an audit, content, fees of publishers, and the hours of your own team."
+        ]
+      },
+      {
+        "h": "A Worked Example With Small Numbers",
+        "p": [
+          "A business pays $500 a month and $150 once for an audit. SEO brings 150 extra visitors a month when it has its full effect. Two of 100 buy, each spends $800, and the margin is 40 percent. Nothing happens in the first three months, and the full effect is there after twelve."
+        ]
+      },
+      {
+        "table": {
+          "wide": true,
+          "head": ["After", "SEO cost and profit", "SEO ROI", "With revenue"],
+          "rows": [
+            ["12 months", "$6,150 and $4,800", "−22%", "+95%"],
+            ["24 months", "$12,150 and $16,320", "+34%", "+236%"],
+            ["36 months", "$18,150 and $27,840", "+53%", "+283%"]
+          ]
+        }
+      },
+      {
+        "p": [
+          "Both columns on the right describe the same business. The SEO ROI says that year one was a loss. The last column counts revenue instead of profit, and it says that the money almost doubled. The month in which cost and profit meet is month 15.",
+          "You can put in your own numbers in the [SEO ROI calculator](/tools/seo-roi-calculator/). It shows the break-even month and a table for all 36 months."
+        ]
+      },
+      {
+        "h": "The Quoted Table Does Not Add Up",
+        "p": [
+          "First Page Sage gives two figures for each industry. The first is the return on spend: gross revenue divided by the cost of the campaign. The second is the ROI: net profit divided by the same cost.",
+          "For eCommerce the first figure is 3.65. One dollar of SEO brings $3.65 in revenue. Take the dollar away and $2.65 is left, before anybody has paid for the goods. So the ROI cannot be higher than 265 percent. The table says 317 percent. Five other industries have the same problem."
+        ]
+      },
+      {
+        "table": {
+          "wide": true,
+          "head": [
+            "Industry",
+            "Revenue per $1 of SEO",
+            "Highest possible ROI",
+            "ROI in the table"
+          ],
+          "rows": [
+            [
+              "eCommerce",
+              "$3.65",
+              "265%",
+              "317%"
+            ],
+            [
+              "Higher education",
+              "$10.40",
+              "940%",
+              "994%"
+            ],
+            [
+              "Construction",
+              "$7.40",
+              "640%",
+              "681%"
+            ],
+            [
+              "Financial services",
+              "$11.10",
+              "1,010%",
+              "1,031%"
+            ],
+            [
+              "IT staffing",
+              "$7.00",
+              "600%",
+              "612%"
+            ],
+            [
+              "Legal services",
+              "$6.15",
+              "515%",
+              "526%"
+            ]
+          ]
+        }
+      },
+      {
+        "p": [
+          "The highest possible ROI in this table belongs to a company without any other cost. The remaining 13 industries stay below that line, but only just: their numbers only fit when about 92 percent of the revenue or more is profit.",
+          "The page also has a row for technical SEO as a service. There, $1.35 of revenue per dollar becomes an ROI of 117 percent. The limit would be 35 percent.",
+          "The page does not show the campaigns behind the numbers. Perhaps the two columns come from different campaigns, or the cost of SEO was not taken off. I cannot tell from the outside, and the revenue figures may well be right."
+        ]
+      },
+      {
+        "h": "The Same Table With Real Margins",
+        "p": [
+          "What happens if you keep the revenue and use a normal margin? Aswath Damodaran of NYU Stern publishes [the average gross margin by sector](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html) for listed companies in the US. I multiplied the revenue figure by that margin and took off the cost of SEO."
+        ],
+        "image": {
+          "src": "/articles/seo-roi-margins",
+          "width": 2000,
+          "height": 1574,
+          "phone": {
+            "width": 1120,
+            "height": 2050
+          },
+          "alt": "Bar chart of SEO ROI in the First Page Sage table and after the usual gross margin. Real estate 1,389 to 386 percent, medical device 1,183 to 594, manufacturing 813 to 256, B2B SaaS 702 to 528, construction 681 to 14, IT staffing 612 to 70, eCommerce 317 to 21.",
+          "caption": "ROI as published, and the same revenue with the average gross margin of the sector. Sources: First Page Sage, Damodaran."
+        }
+      },
+      {
+        "p": [
+          "Software keeps most of its return, because a new customer costs little to serve. A shop keeps 21 percent instead of 317. In construction, where 15 cents of each dollar are left after the work is paid, 681 percent becomes 14.",
+          "So the same SEO result can be excellent for one company and barely worth it for another. The margin decides, and a table of averages does not know yours."
+        ]
+      },
+      {
+        "h": "Who These Numbers Are About",
+        "p": [
+          "The page is open about its sample: campaigns that cost about $120,000 a year, and customers who are worth $10,000 or more over time. A company that spends $500 a month on SEO is not in it.",
+          "The same is true for the break-even times of 5 to 14 months in the table. They can be right for those campaigns. For a small budget, calculate with your own waiting time and see whether you can carry the cost until then. If not, a one-time [SEO audit](/services/seo-audit/) is the smaller risk. My own prices, including what I charge a month, are on [the pricing page](/pricing/)."
+        ]
+      },
+      {
+        "h": "Five Questions for Any SEO ROI",
+        "ordered": true,
+        "list": [
+          "Is it revenue or profit? Ask for the margin that was used.",
+          "Which costs are in it? The fee, content, fees of publishers and your own hours all count. For links, compare [what packages really include](/articles/link-building-packages-compared/).",
+          "When does the calculation start? It has to include the months in which you paid and nothing happened.",
+          "Are searches for the company name taken out?",
+          "What happens with half the visitors? If the plan only works in the best case, the price is too high or the keyword is too small."
+        ]
+      },
+      {
+        "h": "What This Does Not Prove",
+        "p": [
+          "It does not prove that SEO is a bad investment. The numbers with real margins are still positive in all seven industries, if the revenue figures are right. I could not check those.",
+          "The margins are averages of listed companies, and I had to choose the closest sector: general retail for eCommerce, computer services for IT staffing, engineering and construction for construction, machinery for manufacturing. A small shop can be far away from them. Please do not quote the green bars as the ROI of your industry. Use them as a reason to calculate your own."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "directory-backlinks-dr4",
     "title": "Directory Backlinks: What 177 Listed Sites Show",
     "description": "I compared 177 sites from launch directories with 109 local businesses. Same Domain Rating today, very different under the new Ahrefs DR4.",
