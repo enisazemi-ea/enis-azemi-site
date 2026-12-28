@@ -44,6 +44,286 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    "slug": "local-seo-cost",
+    "title": "Local SEO Cost: 12 Smallest Monthly Plans Compared",
+    "description": "What does local SEO cost? The smallest plan at 12 providers with a public price, what you can count in it, and which part you only need to pay for once.",
+    "date": "2026-12-28",
+    "tag": "SEO costs",
+    "minutes": 6,
+    "share": "/articles/local-seo-cost-share.png",
+    "caseSlug": "technical-seo-home-buyer",
+    "caseLabel": "A client project with city pages",
+    "service": "technical",
+    "sources": [
+      {
+        "label": "Google Business Profile Help: Tips to improve your local ranking",
+        "url": "https://support.google.com/business/answer/7091"
+      },
+      {
+        "label": "BrightLocal: price of single citations",
+        "url": "https://www.brightlocal.com/citation-builder/"
+      },
+      {
+        "label": "Ahrefs: SEO pricing, survey of 439 people",
+        "url": "https://ahrefs.com/blog/seo-pricing/"
+      },
+      {
+        "label": "SEO Bandwagon: price pages of 653 local SEO agencies in the US",
+        "url": "https://seobandwagon.com/seo-services/local-seo-monthly-service-packages"
+      }
+    ],
+    "lead": "The smallest monthly local SEO plan costs between $199 and $750 at twelve providers that publish a price. Six of them ask less than $400, the other six ask $497 or more. I read all twelve pages on one day, 28 December 2026.",
+    "intro": [
+      "Part of the work in these plans is done once. That is the point most price pages leave out, and further down there is a sum that shows how much it is worth.",
+      "I sell monthly SEO myself, so I am not neutral. My own plan covers technical and on-page work for a website and not the Google Business Profile, so it is not in this table. An AI assistant collected the prices from the pages of the providers."
+    ],
+    "blocks": [
+      {
+        "h": "What the Smallest Local SEO Plan Costs",
+        "image": {
+          "src": "/articles/local-seo-cost",
+          "width": 2000,
+          "height": 1678,
+          "phone": {
+            "width": 1120,
+            "height": 2198
+          },
+          "alt": "Bar chart of the smallest monthly local SEO plan at twelve providers: Your Firm Growth 199 dollars, SEO Bandwagon 249 dollars, Affordable SEO Services 299 dollars, Mainstreethost 299 dollars, Nexalit 350 dollars, W3era 399 dollars, SEOTechPro 497 dollars, BrightLocal 499 dollars, Contractor SEO 499 dollars, SEO Ninja 499 dollars, SEO Monthly Package 649 dollars, HouseCall SEO 750 dollars.",
+          "caption": "List prices for one location, 28 December 2026. Mainstreethost shows its price for yearly billing."
+        }
+      },
+      {
+        "h": "12 Local SEO Packages Compared",
+        "table": {
+          "wide": true,
+          "head": [
+            "Provider",
+            "Contract",
+            "What you can count",
+            "Price"
+          ],
+          "rows": [
+            [
+              "[Your Firm Growth](https://yourfirmgrowth.com/local-seo-packages/)",
+              "No yearly contract",
+              "20 citations, 5 pages improved",
+              "$199"
+            ],
+            [
+              "[SEO Bandwagon](https://seobandwagon.com/seo-services/local-seo-monthly-service-packages)",
+              "Month to month",
+              "Software agents do the work, you approve it",
+              "$249"
+            ],
+            [
+              "[Affordable SEO Services](https://theaffordableseoservices.com/local-seo-services/)",
+              "Month to month, 30 days notice",
+              "No number next to the price",
+              "$299"
+            ],
+            [
+              "[Mainstreethost](https://mainstreethost.com/marketing/local-seo-service/)",
+              "Billed yearly",
+              "No number next to the price",
+              "$299"
+            ],
+            [
+              "[Nexalit](https://nexalitservices.com/local-seo-packages)",
+              "Not stated",
+              "2 posts, 2 pages improved, 5 citations a month",
+              "$350"
+            ],
+            [
+              "[W3era](https://www.w3era.com/seo/pricing/local-seo-packages/)",
+              "Monthly, quarterly or yearly",
+              "No number next to the price",
+              "$399"
+            ],
+            [
+              "[SEOTechPro](https://seotechpro.com/pricing/)",
+              "Month to month",
+              "4 posts a month, 25 citations, 2 pages improved",
+              "$497"
+            ],
+            [
+              "[BrightLocal](https://www.brightlocal.com/local-seo-services/)",
+              "Not stated",
+              "Profile and content plan, your own team builds the pages",
+              "$499"
+            ],
+            [
+              "[Contractor SEO](https://www.contractor-seo.com/pricing/)",
+              "Month to month",
+              "2 new pages a month",
+              "$499"
+            ],
+            [
+              "[SEO Ninja](https://www.seoninja.com/pricing-plans/local-seo-pricing/)",
+              "Month to month",
+              "6 posts a month, 25 citations",
+              "$499"
+            ],
+            [
+              "[SEO Monthly Package](https://seomonthlypackage.com/)",
+              "3 months, then monthly",
+              "1 article and 3 pages improved a month, 10 citations",
+              "$649"
+            ],
+            [
+              "[HouseCall SEO](https://housecallseo.com/affordable-seo-for-contractors/)",
+              "Month to month",
+              "2 articles or 1 page, and 5 links a month",
+              "$750"
+            ]
+          ]
+        },
+        "p": [
+          "A citation is an entry with your name, address and phone number in a directory. A post is a short update in your Google Business Profile. \"Not stated\" means that I did not find it on the page with the price."
+        ]
+      },
+      {
+        "h": "Why Averages Show a Higher Price",
+        "p": [
+          "The survey by Ahrefs puts local SEO at $1,557 a month on average, and at about $1,150 for freelancers. SEO Bandwagon looked at the price pages of 653 local SEO agencies in August 2026. About nine in ten publish no price. Among the 33 with a monthly SEO price, the middle one is $1,199.",
+          "My twelve numbers are lower for two reasons. I only took the smallest plan of each provider, and these pages are written for small businesses with one location. If you get an offer for $1,200 a month, it is not unusual. It should just contain more than the plans in this table."
+        ]
+      },
+      {
+        "h": "Citations Are Paid Once, Not Every Month",
+        "p": [
+          "Five of the twelve plans name a number of citations. BrightLocal sells single citations from $3.20 each, paid once. So 25 citations are worth about $80, and 10 are worth $32.",
+          "The same is true for the first set-up of the profile. SEOTechPro sells it on its own for $297, once. Both together come to $377:"
+        ]
+      },
+      {
+        "table": {
+          "head": [
+            "What you buy",
+            "First year"
+          ],
+          "rows": [
+            [
+              "Profile set-up and 25 citations, once",
+              "$377"
+            ],
+            [
+              "Smallest plan in the table, $199 a month",
+              "$2,388"
+            ],
+            [
+              "Plan for $499 a month",
+              "$5,988"
+            ],
+            [
+              "Plan for $750 a month",
+              "$9,000"
+            ]
+          ]
+        },
+        "p": [
+          "This does not make the plans a bad deal. They also contain work that repeats: posts, new pages, articles, links and reviews. But it gives you the most useful question of all: what exactly happens in month six, when the profile is finished and the citations are placed?"
+        ]
+      },
+      {
+        "h": "What 90 Directories Taught Me",
+        "p": [
+          "In December I tried to list my own website in [90 directories](/articles/seo-directories-tested/). After two days, 17 entries were live, and 4 of them had a followed link. The rest wanted a review, a password, a phone call or money.",
+          "So 25 finished citations are real work, and a much higher number within a month deserves a second look. Ask for the list of addresses at the end, not for the number."
+        ]
+      },
+      {
+        "h": "What No Local SEO Plan Can Sell You",
+        "p": [
+          "Google names three factors for local results: relevance, distance and prominence. Distance is how far your business is from the person who searches. Nobody can change that with a monthly fee.",
+          "Google also writes that there is no way to request or pay for a better local ranking. A plan pays for the work of a person. It does not buy a place on the map, so a guaranteed position is a reason to stop reading."
+        ]
+      },
+      {
+        "h": "What You Can Do Yourself for Free",
+        "ordered": true,
+        "list": [
+          "Claim and verify your Google Business Profile, and choose the main category that fits best.",
+          "Fill in every field: hours, holidays, services, phone number, website.",
+          "Add your own photos, and new ones a few times a year.",
+          "Ask every customer for a review, with a direct link, and answer all of them.",
+          "Write the same name, address and phone number on your website.",
+          "Give every service its own page on your website."
+        ],
+        "p": [
+          "None of this needs an agency. I made a [checklist with 12 points for the profile](https://business-profile-checklist.simdif.com/). For the pages on your website, the [free SEO check](/tools/website-check/) tests 15 points without a sign-up."
+        ]
+      },
+      {
+        "h": "Which Budget Fits",
+        "table": {
+          "wide": true,
+          "head": [
+            "Your situation",
+            "Reason",
+            "Start with"
+          ],
+          "rows": [
+            [
+              "Profile is empty or not verified",
+              "It costs nothing but time",
+              "Do it yourself"
+            ],
+            [
+              "Profile is good, website is not",
+              "The problem is not local",
+              "One audit"
+            ],
+            [
+              "One location, few competitors",
+              "Little work repeats",
+              "Set-up once"
+            ],
+            [
+              "Several services or cities",
+              "New pages are needed each month",
+              "Monthly plan"
+            ],
+            [
+              "Strong competitors with many reviews",
+              "Links and content take months",
+              "Monthly plan"
+            ]
+          ]
+        },
+        "p": [
+          "If you do not know where the problem is, a [single audit](/services/seo-audit/) is cheaper than the first month of most plans here."
+        ]
+      },
+      {
+        "h": "How Many Customers Pay for It?",
+        "p": [
+          "Divide the monthly price by what you earn with one order, after your costs. An example: a plan for $499 and a profit of $80 for each order. You need seven extra orders a month before the plan earns anything.",
+          "For a roofer, one order can pay for several months. For a barber it takes many haircuts, so the free list above should come first. The [ROI calculator](/tools/seo-roi-calculator/) does the sum month by month."
+        ]
+      },
+      {
+        "h": "Questions to Ask Before You Sign",
+        "ordered": true,
+        "list": [
+          "What happens in month one, and what happens in month six?",
+          "Which directories do you use, and do I get the addresses?",
+          "Who owns the Google Business Profile and the new pages when I leave?",
+          "How many new pages do you write, and who approves them?",
+          "How do you ask for reviews? Paid or invented reviews break the rules of Google.",
+          "What is the price for a second location?",
+          "How do you measure calls and requests, not only positions?"
+        ]
+      },
+      {
+        "h": "What This Comparison Does Not Prove",
+        "p": [
+          "I did not buy any of the plans, and I do not rank them. The providers came up in web searches for local SEO prices. A number of posts or pages says nothing about their quality.",
+          "Prices change, so read the page of the provider on the day you decide. For links alone, I compared [ten link building packages](/articles/link-building-packages-compared/) in the same way."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "directory-backlinks-dr4",
     "title": "Directory Backlinks: What 177 Listed Sites Show",
     "description": "I compared 177 sites from launch directories with 109 local businesses. Same Domain Rating today, very different under the new Ahrefs DR4.",
