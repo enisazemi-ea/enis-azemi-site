@@ -39,10 +39,211 @@ export interface Article {
   chart?: boolean;
   // The service page that fits the topic.
   service: Service['key'];
+  // A data file that readers can download. Adds Dataset markup for Google Dataset Search.
+  dataset?: { name: string; description: string; file: string; type: string; fields: string[]; period: string };
   sources: { label: string; url: string }[];
 }
 
 export const articles: Article[] = [
+  {
+    "slug": "seo-price-list",
+    "title": "SEO Price List: 89 Public Prices for Five Services",
+    "description": "What does SEO cost? 89 public prices in one list: packages, local SEO, audits, hours and links, with the lowest, middle and highest price and a free CSV.",
+    "date": "2026-12-28",
+    "tag": "SEO costs",
+    "minutes": 5,
+    "share": "/articles/seo-price-list-share.png",
+    "caseSlug": "technical-seo-home-buyer",
+    "caseLabel": "A client project with the full scope",
+    "service": "technical",
+    "dataset": {"name": "SEO price list, December 2026", "description": "89 public prices of 84 SEO providers in US dollars, euros and pounds: monthly packages, local SEO plans, audits, freelance time and single links. Each row has the provider, the address of the price page, the price, the currency, the unit, a note and the day it was read.", "file": "/data/seo-price-list-2026-12.csv", "type": "text/csv", "fields": ["service", "provider", "source_url", "price", "currency", "unit", "note", "date_read"], "period": "2026-12-26/2026-12-28"},
+    "sources": [
+      {
+        "label": "Ahrefs: SEO pricing, survey of 439 people",
+        "url": "https://ahrefs.com/blog/seo-pricing/"
+      }
+    ],
+    "lead": "The smallest monthly SEO package costs $299 in the middle, a local SEO plan $448, an SEO audit $500, one hour of a freelancer $249 and one link $350. These are the middle values of 55 public prices in US dollars. With the prices in euros and pounds the list has 89 prices from 84 providers, and you can download all of them.",
+    "intro": [
+      "I read the price pages for seven comparisons between 26 and 28 December 2026. This page puts them into one list. An AI assistant collected the prices from the pages of the providers.",
+      "I sell SEO myself, so I am not neutral. [My own prices](/pricing/) are public too, but they are not part of the numbers below."
+    ],
+    "blocks": [
+      {
+        "h": "The Price List",
+        "table": {
+          "wide": true,
+          "head": [
+            "Service",
+            "Prices",
+            "Lowest",
+            "Middle",
+            "Highest"
+          ],
+          "rows": [
+            [
+              "[One link](/articles/link-building-packages-compared/), smallest package",
+              "10",
+              "$131",
+              "$350",
+              "$440"
+            ],
+            [
+              "[Local SEO](/articles/local-seo-cost/), a month",
+              "12",
+              "$199",
+              "$448",
+              "$750"
+            ],
+            [
+              "[SEO audit](/articles/seo-audit-cost/), once",
+              "11",
+              "$349",
+              "$500",
+              "$2,500"
+            ],
+            [
+              "[One hour](/articles/seo-freelance-rates/) of a freelancer",
+              "9",
+              "$45",
+              "$249",
+              "$400"
+            ],
+            [
+              "[SEO package](/articles/seo-packages-small-business/), a month",
+              "13",
+              "$149",
+              "$299",
+              "$2,900"
+            ],
+            [
+              "SEO audit in Germany and Austria",
+              "15",
+              "€299",
+              "€500",
+              "€2,500"
+            ],
+            [
+              "SEO package in Germany, a month",
+              "14",
+              "€150",
+              "€495",
+              "€2,490"
+            ]
+          ]
+        },
+        "p": [
+          "Middle means the median: half of the providers charge less, half charge more. Every price is the smallest size that the provider sells. Prices in euros stay in euros. Five more prices for freelance time are in pounds or euros and are only in the file, because five are too few for a middle value."
+        ]
+      },
+      {
+        "h": "The Clearer the Unit, the Smaller the Gap",
+        "image": {
+          "src": "/articles/seo-price-list",
+          "width": 2000,
+          "height": 1192,
+          "phone": {
+            "width": 1120,
+            "height": 1488
+          },
+          "alt": "Bar chart, highest price divided by lowest price: one link 3.4 times, local SEO 3.8, audit 7.2, audit in Germany and Austria 8.4, one hour 8.9, SEO package in Germany 16.6, SEO package in US dollars 19.5.",
+          "caption": "Highest price divided by the lowest price for the same kind of service. 84 public prices, without the five hourly and day rates in pounds and euros, December 2026."
+        }
+      },
+      {
+        "p": [
+          "The most useful number in this list is not a price. It is the gap between the cheapest and the most expensive provider.",
+          "One link is one link, and the prices stay within a factor of 3.4. A local SEO plan covers one location, and the factor is 3.8. An \"SEO package\" can be ten keywords and one blog post for $189, or two pieces of content or links a month for $2,900. The word is the same, the work is not, and the factor is 19.5.",
+          "So a price comparison works well for links and audits, and badly for packages. Before you compare two packages, write down what each one delivers in a month. If you cannot count it, you cannot compare it."
+        ]
+      },
+      {
+        "h": "What $500 Buys",
+        "p": [
+          "The same budget, at the middle price of each service:"
+        ]
+      },
+      {
+        "table": {
+          "head": [
+            "You buy",
+            "For $500"
+          ],
+          "rows": [
+            [
+              "Monthly package",
+              "One month, with $201 left"
+            ],
+            [
+              "Local SEO plan",
+              "One month, with $52 left"
+            ],
+            [
+              "SEO audit",
+              "One audit"
+            ],
+            [
+              "Freelancer",
+              "Two hours"
+            ],
+            [
+              "Links",
+              "One link, with $150 left"
+            ]
+          ]
+        }
+      },
+      {
+        "p": [
+          "For a new website, this table speaks against starting with a monthly plan. An audit costs about as much as one month and tells you which of the other four you need. If the audit finds three technical problems, two hours can be the better purchase than twelve months of a package."
+        ]
+      },
+      {
+        "h": "How Much Does SEO Usually Cost a Month?",
+        "p": [
+          "19 of the 25 monthly plans in US dollars start at $499 or less. Over a year, the middle package comes to $3,588 and the middle local plan to $5,376.",
+          "That is the entry price, not the average bill. Many providers sell larger sizes as well, and the price pages say little about which size a normal customer ends up with. Ask for that directly: \"Which plan do customers like me have after six months?\""
+        ]
+      },
+      {
+        "h": "What the List Does Not Show",
+        "list": [
+          "Only providers with a public price are in it. Many agencies name a price only after a call, so the whole market can look different.",
+          "It shows the smallest size. A provider with a cheap start can have expensive larger sizes.",
+          "The hourly prices come from people who sell a single hour of advice. In a [survey by Ahrefs](https://ahrefs.com/blog/seo-pricing/) with 439 answers, the average hour costs $111.",
+          "Ten to fifteen prices per service are a small sample. One more provider can move the middle.",
+          "It says nothing about quality. I read price pages, not results."
+        ]
+      },
+      {
+        "h": "Download the Data",
+        "p": [
+          "All 89 prices are in one file, with provider, link to the price page, price, currency, unit, what is included and the day of reading: [SEO price list as CSV](/data/seo-price-list-2026-12.csv).",
+          "You can use the file and the numbers for your own article, table or chart. Please name this page as the source with a link, so that readers can check how the prices were collected."
+        ]
+      },
+      {
+        "h": "The Comparisons Behind the List",
+        "p": [
+          "Each service has its own page with the full table of providers:"
+        ]
+      },
+      {
+        "list": [
+          "[Link building packages: 10 providers](/articles/link-building-packages-compared/)",
+          "[Local SEO cost: 12 smallest monthly plans](/articles/local-seo-cost/)",
+          "[SEO audit cost: 11 public prices](/articles/seo-audit-cost/)",
+          "[SEO freelance rates: 14 hour and day prices](/articles/seo-freelance-rates/)",
+          "[SEO packages for small business: 13 providers](/articles/seo-packages-small-business/)"
+        ]
+      },
+      {
+        "p": [
+          "The German prices are explained in German, for [packages](/de/artikel/seo-pakete-preise/) and for [audits](/de/artikel/seo-audit-kosten/). If you want to know what a price brings back, put your own numbers into the [SEO ROI calculator](/tools/seo-roi-calculator/)."
+        ]
+      }
+    ]
+  },
   {
     "slug": "local-seo-cost",
     "title": "Local SEO Cost: 12 Smallest Monthly Plans Compared",
@@ -317,7 +518,7 @@ export const articles: Article[] = [
       {
         "h": "What This Comparison Does Not Prove",
         "p": [
-          "I did not buy any of the plans, and I do not rank them. The providers came up in web searches for local SEO prices. A number of posts or pages says nothing about their quality.",
+          "I did not buy any of the plans, and I do not rank them. The providers came up in web searches for local SEO prices. A number of posts or pages says nothing about their quality. What other SEO services cost is in my [SEO price list](/articles/seo-price-list/).",
           "Prices change, so read the page of the provider on the day you decide. For links alone, I compared [ten link building packages](/articles/link-building-packages-compared/) in the same way."
         ]
       }
@@ -587,7 +788,7 @@ export const articles: Article[] = [
         "h": "What This Comparison Does Not Prove",
         "p": [
           "A price page says nothing about the quality of the work. I did not buy any of the thirteen plans, and I do not rank them. I picked them because they came up in web searches about SEO packages and because they publish a price.",
-          "Agencies with large clients rarely publish prices, so they are missing here. Prices change as well. Check the page of the provider on the day you buy."
+          "Agencies with large clients rarely publish prices, so they are missing here. Prices change as well. Check the page of the provider on the day you buy. For audits, single hours and links, see the [list of 89 SEO prices](/articles/seo-price-list/)."
         ]
       }
     ]
@@ -855,7 +1056,7 @@ export const articles: Article[] = [
         "h": "What This Comparison Does Not Prove",
         "p": [
           "A price page says nothing about the quality of an audit. I did not order from any of the eleven, and I do not rank them. They are here because they show up in a search for audits with a fixed price and because they publish one.",
-          "Prices change. Check the page of the provider on the day you buy."
+          "Prices change. Check the page of the provider on the day you buy. How an audit compares with the other services is in my [SEO price list](/articles/seo-price-list/)."
         ]
       }
     ]
@@ -1124,7 +1325,7 @@ export const articles: Article[] = [
       {
         "h": "What These Rates Do Not Prove",
         "p": [
-          "A high rate is not proof of good work, and a low one is not proof of bad work. I did not book any of the fourteen, and I do not rank them. They came up in web searches and publish a price. Many do not: in the count by Nathan Ojaokomo, 83 of 186 consultants had public prices. So this list is not the market.",
+          "A high rate is not proof of good work, and a low one is not proof of bad work. I did not book any of the fourteen, and I do not rank them. They came up in web searches and publish a price. Many do not: in the count by Nathan Ojaokomo, 83 of 186 consultants had public prices. So this list is not the market. What packages, audits and links cost is in my [SEO price list](/articles/seo-price-list/).",
           "For links, hours are the wrong unit altogether, because you buy pieces. I compared [ten link building packages](/articles/link-building-packages-compared/) by the price of one link. And if you want to know how much you can spend before SEO pays off, the [ROI calculator](/tools/seo-roi-calculator/) does that sum with your own numbers."
         ]
       }
@@ -1951,7 +2152,7 @@ export const articles: Article[] = [
         "h": "What This Comparison Does Not Prove",
         "p": [
           "A price list says nothing about the quality of the links. I did not order from any of the ten, and I do not rank them. I picked them because they show up in Google for searches about link building packages and prices, or are named on those pages, and because they publish a price.",
-          "Prices change. Check the page of the provider on the day you buy."
+          "Prices change. Check the page of the provider on the day you buy. What the rest of SEO costs is in my [SEO price list](/articles/seo-price-list/)."
         ]
       }
     ]

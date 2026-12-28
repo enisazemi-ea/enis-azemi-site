@@ -52,6 +52,23 @@ const jsonLd = [
       { '@type': 'ListItem', position: 3, name: a.title, item: abs(path) },
     ],
   },
+  ...(a.dataset
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'Dataset',
+        name: a.dataset.name,
+        description: a.dataset.description,
+        url: abs(path),
+        inLanguage: lang,
+        isAccessibleForFree: true,
+        datePublished: a.date,
+        dateModified: a.updated ?? a.date,
+        temporalCoverage: a.dataset.period,
+        variableMeasured: a.dataset.fields,
+        creator: personNode(abs),
+        distribution: [{ '@type': 'DataDownload', encodingFormat: a.dataset.type, contentUrl: abs(a.dataset.file) }],
+      }]
+    : []),
 ];
 ---
 <Base lang={lang} alt={alt} title={pageTitle} description={a.description} jsonLd={jsonLd} ogType="article" image={a.share}>
