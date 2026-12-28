@@ -44,6 +44,276 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    "slug": "seo-freelance-rates",
+    "title": "SEO Freelance Rates: 14 Public Hour and Day Prices",
+    "description": "I read the hourly and day rates that 14 SEO freelancers and small consultancies publish. The table shows price, smallest booking and what comes with the hour.",
+    "date": "2026-12-28",
+    "tag": "SEO costs",
+    "minutes": 6,
+    "share": "/articles/seo-freelance-rates-share.png",
+    "caseSlug": "technical-seo-home-buyer",
+    "caseLabel": "A client project with the full scope",
+    "service": "technical",
+    "sources": [
+      {
+        "label": "Ahrefs: SEO pricing, survey of 439 people",
+        "url": "https://ahrefs.com/blog/seo-pricing/"
+      },
+      {
+        "label": "Nathan Ojaokomo: SEO consultant rates, 186 consultants checked in November 2026",
+        "url": "https://nathanojaokomo.com/blog/seo-consultant-rates"
+      }
+    ],
+    "lead": "An hour of freelance SEO costs between $45 and $400 at nine providers that publish a price in US dollars, and the middle price is $249. Five more publish in pounds or euros, from €50 an hour to £450 a day. I read all fourteen pages on one day, 28 December 2026.",
+    "intro": [
+      "I work as an SEO freelancer myself, so I am not neutral. My own website lists [fixed prices](/pricing/) and no hourly rate, and further down I explain when that helps the buyer and when it does not.",
+      "An AI assistant collected the prices from the websites of the providers. Some of the fourteen are one person, some are small consultancies that sell single hours."
+    ],
+    "blocks": [
+      {
+        "h": "Nine Hourly Rates in US Dollars",
+        "image": {
+          "src": "/articles/seo-freelance-rates",
+          "width": 2000,
+          "height": 1372,
+          "phone": {
+            "width": 1120,
+            "height": 1698
+          },
+          "alt": "Bar chart of the lowest price for one hour of SEO work at nine providers: Eljo SEO Web 45 dollars, SEO Freelancer Guru 75, The OAG SEO 100, TM Blast 175, Workmatix 249, Assertive Media 250, SEO Optimizers 250, Michal Sieroslawski 398, SEOFrancisco 400.",
+          "caption": "Lowest price for one hour without a volume discount, 28 December 2026. The two highest values are single calls, converted to one hour."
+        }
+      },
+      {
+        "h": "14 SEO Freelance Rates Compared",
+        "table": {
+          "wide": true,
+          "head": [
+            "Provider",
+            "Smallest booking",
+            "Price"
+          ],
+          "rows": [
+            [
+              "[Eljo SEO Web](https://eljoseoweb.com/en/seo-consultant/)",
+              "1 hour, first 30 minutes free",
+              "$45 an hour"
+            ],
+            [
+              "[SEO Freelancer Guru](https://seofreelancerguru.com/pricing/)",
+              "1 hour, with a brief and a written summary",
+              "$75 an hour"
+            ],
+            [
+              "[The OAG SEO](https://www.theoagseo.com/on-demand-seo-consulting/)",
+              "1 hour, price depends on the task",
+              "$100 to $225 an hour"
+            ],
+            [
+              "[TM Blast](https://tmblast.com/services/hourly-seo-consulting/)",
+              "Agreed before the start, most projects 1 to 4 hours",
+              "$175 an hour"
+            ],
+            [
+              "[Workmatix](https://www.workmatix.com/one-on-one-seo-sem-coaching-sessions-in-minneapolis/)",
+              "Coaching session, a strategy session costs $350",
+              "$249 an hour"
+            ],
+            [
+              "[Assertive Media](https://www.assertive-media.com/seo-consultancy)",
+              "1 hour, $200 an hour from 10 hours",
+              "$250 an hour"
+            ],
+            [
+              "[SEO Optimizers](https://seooptimizers.com/seo/consulting/)",
+              "Strategy session, implementation costs $150 an hour",
+              "$250 an hour"
+            ],
+            [
+              "[SEOFrancisco](https://seofrancisco.com/consultation/)",
+              "30 minutes, one decision",
+              "$200 a call"
+            ],
+            [
+              "[Michal Sieroslawski](https://michalsieroslawski.com/work-with-me/)",
+              "90 minutes, with a check before and a plan after",
+              "$597 a call"
+            ],
+            [
+              "[HB Freelance](https://www.hbfreelance.com/pricing)",
+              "1 hour, a full day costs £400",
+              "£60 an hour"
+            ],
+            [
+              "[Jason Burns](https://jasonburns.co.uk/freelance-seo-consultant)",
+              "Half a day for £225",
+              "£450 a day"
+            ],
+            [
+              "[Joe Johnson](https://www.joejohnsonseo.com/pricing)",
+              "Half a day for £225, VAT included",
+              "£450 a day"
+            ],
+            [
+              "[SEO Audits](https://seo-audits.io/seo-consulting-hourly)",
+              "1 hour, £150 an hour from 10 hours",
+              "£200 an hour"
+            ],
+            [
+              "[Viktor Pasztor](https://viktorpasztor.de/en/seo-costs/)",
+              "By the hour, or €400 a month",
+              "€50 an hour"
+            ]
+          ]
+        },
+        "p": [
+          "The table keeps every price in the currency of its page. I did not convert them, because the exchange rate changes and the price on the page does not."
+        ]
+      },
+      {
+        "h": "Why the Middle Price Is Higher Than in Surveys",
+        "p": [
+          "Two larger collections show lower numbers. Ahrefs asked 439 people and found an average of $111 an hour, and nine out of ten charge $150 or less. Nathan Ojaokomo checked 186 consultants in November 2026, and those who publish an hourly price start at a median of $104.",
+          "My nine dollar prices are a small and special group. They come from people who sell a single hour of advice to strangers. An hour inside a longer project can cost less, because the first hour with a new client includes getting to know the website.",
+          "SEO Optimizers shows this on one page: advice costs $250 an hour, and the same company does the work for $150 an hour."
+        ]
+      },
+      {
+        "h": "One Provider, Several Rates",
+        "p": [
+          "These are the five hourly rates of The OAG SEO, one for each kind of task."
+        ],
+        "table": {
+          "head": [
+            "Task",
+            "Rate"
+          ],
+          "rows": [
+            [
+              "SEO strategy",
+              "$225"
+            ],
+            [
+              "Technical SEO",
+              "$200"
+            ],
+            [
+              "Keyword analysis",
+              "$175"
+            ],
+            [
+              "Local SEO",
+              "$150"
+            ],
+            [
+              "Website remediation",
+              "$100"
+            ]
+          ]
+        }
+      },
+      {
+        "p": [
+          "Deciding costs more than doing. If you already know what has to be fixed, do not pay the strategy rate for it. Ask which rate applies to which part of the work."
+        ]
+      },
+      {
+        "h": "The Hour on the Invoice Is Not the Whole Hour",
+        "p": [
+          "Two of the calls look expensive when you convert them. SEOFrancisco costs $200 for 30 minutes, which is $400 an hour. Michal Sieroslawski charges $597 for 90 minutes, which is $398 an hour.",
+          "The second price also pays for a manual check of the store before the call, a one-page briefing and a 30-day plan afterwards. The work outside the call can easily take longer than the call. SEO Freelancer Guru includes a brief and a written summary in the $75 as well.",
+          "So the first question is not the rate. It is this: does the clock also run while you prepare, and do I get something in writing?"
+        ]
+      },
+      {
+        "h": "Day Rates and Packs",
+        "p": [
+          "A day is cheaper than eight single hours. HB Freelance charges £60 an hour and £400 a day. Eight single hours would cost £480, so the day saves 17 percent.",
+          "Packs work the same way. Assertive Media goes from $250 to $200 an hour when you buy ten hours, and SEO Audits from £200 to £150. That is 20 and 25 percent less. The discount only helps when you use all the hours, so ask when they expire and whether you get money back for the rest.",
+          "At £450 a day, an eight hour day comes to about £56 an hour. The two pages with that day rate do not say how many hours their day has, so ask that too."
+        ]
+      },
+      {
+        "h": "How Many Hours Does a Problem Need?",
+        "p": [
+          "TM Blast describes a real case on its page: Bing did not index the main services of a client. The client bought two hours, and that was enough to find and fix the cause. At $175 an hour that is $350.",
+          "That is what hours are good for: one clear problem, one question, a second opinion before you sign a contract. SEO Optimizers writes that most websites need about three hours of advice for the major problems.",
+          "Hours are a bad way to buy open work. \"Improve my rankings\" has no last hour. For that you need a list of tasks with a price, or a monthly fee with a list of finished tasks."
+        ]
+      },
+      {
+        "h": "Hourly Rate or Fixed Price?",
+        "table": {
+          "wide": true,
+          "head": [
+            "You need",
+            "Reason",
+            "Better choice"
+          ],
+          "rows": [
+            [
+              "An answer to one question",
+              "You pay for one hour and not for a report",
+              "Hourly"
+            ],
+            [
+              "A second opinion",
+              "The size is small and known",
+              "Hourly"
+            ],
+            [
+              "A check of the whole website",
+              "You know the price before the work starts",
+              "Fixed"
+            ],
+            [
+              "Repairs from a finished list",
+              "Ask for the estimated hours first",
+              "Either"
+            ],
+            [
+              "New articles or links",
+              "You can count what you get",
+              "Fixed per piece"
+            ]
+          ]
+        },
+        "p": [
+          "I sell fixed prices. My [SEO audit](/services/seo-audit/) costs $150 for up to 25 pages. That is less than one hour at six of the nine dollar prices above, but it is a different product: you get a document of a fixed size, and not my time for any question you like.",
+          "A fixed price has a weakness too. It does not tell you how many hours you get, and a provider who works faster earns more. You are paying for the result, so the result has to be described well."
+        ]
+      },
+      {
+        "h": "If You Are the Freelancer",
+        "p": [
+          "Other people's rates tell you what is possible, not what you need. This sum tells you what you need:",
+          "Income you want plus costs, divided by the hours you can sell. Here is an example with invented numbers: $60,000 income plus $10,000 for tools, insurance and tax advice is $70,000. If you can sell 20 hours a week in 46 weeks, that is 920 hours. The rate is $76 an hour, before income tax.",
+          "The number that is easy to get wrong is the 20. Offers, invoices, learning and looking for clients are work, but nobody pays for those hours."
+        ]
+      },
+      {
+        "h": "Questions to Ask Before You Book an Hour",
+        "ordered": true,
+        "list": [
+          "What is the smallest number of hours I can buy?",
+          "Does preparation count, or only the call?",
+          "Do I get a written summary?",
+          "How many hours do you expect for my problem?",
+          "Will you ask me before you go over that number?",
+          "Who does the work: you or somebody else?",
+          "Is tax included in the price?"
+        ]
+      },
+      {
+        "h": "What These Rates Do Not Prove",
+        "p": [
+          "A high rate is not proof of good work, and a low one is not proof of bad work. I did not book any of the fourteen, and I do not rank them. They came up in web searches and publish a price. Many do not: in the count by Nathan Ojaokomo, 83 of 186 consultants had public prices. So this list is not the market.",
+          "For links, hours are the wrong unit altogether, because you buy pieces. I compared [ten link building packages](/articles/link-building-packages-compared/) by the price of one link. And if you want to know how much you can spend before SEO pays off, the [ROI calculator](/tools/seo-roi-calculator/) does that sum with your own numbers."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "directory-backlinks-dr4",
     "title": "Directory Backlinks: What 177 Listed Sites Show",
     "description": "I compared 177 sites from launch directories with 109 local businesses. Same Domain Rating today, very different under the new Ahrefs DR4.",
