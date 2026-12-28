@@ -88,7 +88,7 @@ export const person = {
     'https://www.connectively.us/p/enis-azemi',
     'https://theorg.com/org/enis-azemi',
     'https://www.rightfirms.co/company/enis-azemi',
-    'https://www.businessfirms.co/company/enis-azemi',
+    'https://businessfirms.co/company/enis-azemi',
     'https://yellowpagecity.com/US/NY/New+Rochelle/8246-Enis+Azemi/',
     'https://www.showmysites.com/enis-azemi/',
     'https://www.cylex.us.com/company/enis-azemi-40830568.html',
