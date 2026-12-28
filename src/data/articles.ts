@@ -46,6 +46,191 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    "slug": "white-label-link-building",
+    "title": "White Label Link Building: 7 Price Lists Compared",
+    "description": "What does white label link building cost? Seven public price lists side by side, from $41 to $600 a link, what traffic does to the price, and ten questions.",
+    "date": "2026-12-28",
+    "tag": "Link building prices",
+    "minutes": 6,
+    "share": "/articles/white-label-share.png",
+    "caseSlug": "flying-cat-marketing",
+    "caseLabel": "Link building for a B2B SaaS SEO agency",
+    "service": "links",
+    "sources": [
+      {
+        "label": "Google Search Central: Spam policies, link spam",
+        "url": "https://developers.google.com/search/docs/essentials/spam-policies#link-spam"
+      },
+      {
+        "label": "Google Search Central: Qualify your outbound links",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links"
+      }
+    ],
+    "lead": "White label link building means that somebody else builds the links and your agency delivers them under its own name. In seven public price lists a link costs between $41 and $600. The rating of the website explains a part of that. How many visitors the website must have explains another.",
+    "intro": [
+      "I read the pages of seven providers that sell to agencies on 28 December 2026. An AI assistant collected the prices.",
+      "I sell this service myself, as one person, so I am not neutral. My own price is below, with what it leaves out."
+    ],
+    "blocks": [
+      {
+        "h": "Seven White Label Price Lists",
+        "table": {
+          "wide": true,
+          "head": [
+            "Provider",
+            "If a link disappears",
+            "DR 30+",
+            "DR 40+",
+            "DR 50+"
+          ],
+          "rows": [
+            [
+              "[Stan Ventures](https://www.stanventures.com/white-label-link-building-agency/)",
+              "Replaced for 12 months",
+              "$41",
+              "$74",
+              "$272"
+            ],
+            [
+              "[LinkBuildingHQ](https://www.linkbuildinghq.com/pricing/)",
+              "Replaced for 12 months",
+              "$110",
+              "$180",
+              "$255"
+            ],
+            [
+              "[SEOReseller](https://www.seoreseller.com/guest-posting-services/)",
+              "Not found on the page",
+              "$119",
+              "$219",
+              "$319"
+            ],
+            [
+              "[FATJOE](https://fatjoe.com/blogger-outreach/)",
+              "Lifetime guarantee",
+              "$130",
+              "$234",
+              "$364"
+            ],
+            [
+              "[Rhino Rank](https://www.rhinorank.io/pricing/)",
+              "Replaced for 12 months",
+              "$130",
+              "$215",
+              "$315"
+            ],
+            [
+              "[The HOTH](https://www.thehoth.com/link-outreach/)",
+              "Replaced for 6 months",
+              "$200",
+              "$315",
+              "$375"
+            ],
+            [
+              "[Stellar SEO](https://stellarseo.com/white-label-link-building/)",
+              "Replaced for 6 months",
+              "$297",
+              "$397",
+              "$600"
+            ]
+          ]
+        },
+        "p": [
+          "Prices are for one guest post with one link, text included, at the normal price. Stan Ventures and The HOTH had sales on that day, which I left out. SEOReseller and Stellar SEO use the Domain Authority from Moz, The HOTH lets you choose between the two ratings.",
+          "Two providers do not fit into the table. [Loganix](https://loganix.com/link-building/) takes $400 for a link in an existing article, whatever the rating, and shows you the page first. [Outreach Monks](https://outreachmonks.com/white-label-link-building-services/) starts at $99 and gives agencies its other prices on request."
+        ]
+      },
+      {
+        "h": "Same Rating, Three Times the Price"
+      },
+      {
+        "image": {
+          "src": "/articles/white-label",
+          "width": 2000,
+          "height": 1198,
+          "phone": {
+            "width": 1120,
+            "height": 1664
+          },
+          "alt": "Bar chart, price of one link on a website with a rating of 40 or higher: Stan Ventures with 100 visits a month 74 dollars, LinkBuildingHQ 180, Rhino Rank with 500 visits 215, SEOReseller 219, Stan Ventures with 500 visits 228, FATJOE with 500 visits 234, The HOTH 315, Stellar SEO with 1,000 visits 397.",
+          "caption": "One link on a website with a rating of 40 or higher. The number in brackets is the smallest number of search visits a month that the provider promises. For three providers I found no such number on the page."
+        }
+      },
+      {
+        "p": [
+          "Look at Stan Ventures, because it sells the same rating twice. A website with DR 40 and 100 visits a month costs $74. With 500 visits it costs $228. The price list names no other difference.",
+          "The three offers that promise at least 500 visits lie close together: $215, $228 and $234. That is the nearest thing to a market price I have found in link building. When an offer is far below it, ask how many people visit the website. When it is far above, ask what you get for the difference. Stellar SEO answers that: at least 1,000 visits.",
+          "For your client the visits matter more than the rating. A rating can be collected with links from other weak websites. How fast it can disappear again is in my [test of 177 sites from launch directories](/articles/directory-backlinks-dr4/)."
+        ]
+      },
+      {
+        "h": "What Stays for the Agency",
+        "p": [
+          "Outreach Monks writes that most of its agencies resell at 1.8 to 2.5 times the price they pay. With the $215 to $234 from above, your client would pay between $390 and $585 for such a link.",
+          "Your client can compare. In my list of [ten link building packages](/articles/link-building-packages-compared/) for end customers the middle price is $350 per link. So a high margin needs a reason that your client can see: the choice of the pages, the check of each website, the report and somebody who answers when a link disappears.",
+          "Count your own hours as well. If you check five websites, write to the client twice and build a report, two hours are gone before the first link is live."
+        ]
+      },
+      {
+        "h": "Three Ways to Outsource Link Building",
+        "list": [
+          "Order single links. You choose rating and page, a team delivers in one to six weeks. Good for a few links and for peaks. You often see the website only when the link is live: The HOTH, for example, does not allow approval before publication for this product.",
+          "Hand over the campaign. A provider plans and delivers each month, from $500 a month at Rhino Rank up to $2,999 at Stan Ventures for a plan that includes digital PR. Good when link building is a fixed part of what you sell.",
+          "Work with one freelancer. You talk to the person who writes the emails, and you approve each website. It is slower, and one person can be ill or full. Good for clients in a narrow field, or in a second language."
+        ]
+      },
+      {
+        "p": [
+          "I am the third kind. $600 a month covers the work for about four live links in English or German, and if a publisher charges a fee, it comes on top. Your client does not hear my name, and every website, email and link is in a sheet that you can copy into your report. A B2B SaaS agency [hired me for links to its own page](/work/flying-cat-marketing/): 14 live links in two months, each website approved before I wrote to it."
+        ]
+      },
+      {
+        "h": "The Risk You Should Not Hide From Your Client",
+        "p": [
+          "Google counts [buying links for ranking purposes](https://developers.google.com/search/docs/essentials/spam-policies#link-spam) as link spam, and that includes money for a post with a link. Paid links should carry the tag \"sponsored\" or \"nofollow\". The offers in the table are sold as followed links. Stellar SEO even lists \"No Sponsored Tags\" as a feature, and Rhino Rank offers the tag as an option.",
+          "The same is true for my work when a publisher asks for a fee. Many websites that take guest posts do, and you know the amount before the money is spent. You decide for your client, but do not promise links that are \"100% safe\". Nobody can keep that promise."
+        ]
+      },
+      {
+        "h": "Ten Questions Before the First Order",
+        "ordered": true,
+        "list": [
+          "How many search visits does the website have at least, and in which country?",
+          "Can I see and refuse the website before the link goes live?",
+          "Which three links did you place last month?",
+          "Does the price include the text and the fee of the publisher?",
+          "How long do you replace a link that disappears?",
+          "Is that longer than the contract with my client?",
+          "Do you use the same website for two of my clients, or for their competitors?",
+          "Who sees the name of my client, and do you sign a confidentiality agreement?",
+          "Do you ever write to my client directly?",
+          "Is the report free of your name, also in the file name and in the link to the sheet?"
+        ]
+      },
+      {
+        "p": [
+          "Question six is easy to forget. If you promise your client twelve months and your provider replaces a link for six, you pay for the second half yourself."
+        ]
+      },
+      {
+        "h": "Start With Three Links",
+        "p": [
+          "Order three links for your own website, not for a client. Four of the seven say on their page that there is no contract or no minimum, so the test costs a few hundred dollars.",
+          "Then look at each page with one question: would I show this to my best client without explaining it? Write the links into a list with date, page, target and visits. The [free template for a link building report](/articles/link-building-report/) has the 13 columns I use. Check it again after six months, and you know more about the provider than any review can tell you."
+        ]
+      },
+      {
+        "h": "What This Comparison Does Not Show",
+        "list": [
+          "I did not order from any of the seven. The table is not a ranking.",
+          "I took providers that appear in the search for white label link building and publish a price. Many ask you to call.",
+          "Prices and sales change. What counts is the page of the provider on the day you order.",
+          "The numbers of visits are the promises of the providers. I did not check them."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "link-building-report",
     "title": "Link Building Report: 13 Columns and a Free Template",
     "description": "What belongs in a link building report? 13 columns for the link list, one page for the client, and the report of my own website as an example. Free Excel file.",
@@ -2867,7 +3052,7 @@ export const articles: Article[] = [
         "h": "What This Comparison Does Not Prove",
         "p": [
           "A price list says nothing about the quality of the links. I did not order from any of the ten, and I do not rank them. I picked them because they show up in Google for searches about link building packages and prices, or are named on those pages, and because they publish a price.",
-          "Prices change. Check the page of the provider on the day you buy. What the rest of SEO costs is in my [SEO price list](/articles/seo-price-list/)."
+          "Prices change. Check the page of the provider on the day you buy. What agencies pay is in the comparison of [white label link building](/articles/white-label-link-building/). What the rest of SEO costs is in my [SEO price list](/articles/seo-price-list/)."
         ]
       }
     ]

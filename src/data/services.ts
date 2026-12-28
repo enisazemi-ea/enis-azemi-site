@@ -473,7 +473,7 @@ export const services: Service[] = [
       title: { en: 'Link building for agencies', de: 'Linkaufbau für Agenturen' },
       text: [
         {
-          en: 'I work with agencies that manage client accounts, from a few links a month to campaigns across several sites. If you need white label link building, I work in the background: you keep the client relationship, and I deliver the links and the log.',
+          en: 'I work with agencies that manage client accounts, from a few links a month to campaigns across several sites. If you need [white label link building](/articles/white-label-link-building/), I work in the background: you keep the client relationship, and I deliver the links and the log.',
           de: 'Ich arbeite mit Agenturen, die Kundenkonten betreuen, von wenigen Links im Monat bis zu Kampagnen über mehrere Websites. Wenn Sie White-Label-Linkaufbau brauchen, arbeite ich im Hintergrund: Die Kundenbeziehung bleibt bei Ihnen, ich liefere die Links und die Dokumentation.',
         },
         {
