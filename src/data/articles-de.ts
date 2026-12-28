@@ -8,6 +8,314 @@ export const articlesBaseDe = '/de/artikel/';
 
 export const articlesDe: GermanArticle[] = [
   {
+    "slug": "seo-pakete-preise",
+    "en": "seo-packages-small-business",
+    "title": "SEO-Pakete: 14 Preise im Vergleich, mit Stundensatz",
+    "description": "Was kosten SEO-Pakete? Das kleinste Paket von 14 Anbietern mit Preis, Laufzeit und Umfang. Vier Anbieter nennen Stunden: das ergibt 60 bis 123 € pro Stunde.",
+    "date": "2026-12-28",
+    "tag": "SEO-Kosten",
+    "minutes": 6,
+    "share": "/articles/seo-pakete-share-de.png",
+    "caseSlug": "technical-seo-home-buyer",
+    "caseLabel": "Ein Kundenprojekt mit dem vollen Umfang",
+    "service": "technical",
+    "sources": [
+      {
+        "label": "Viktor Pasztor: SEO-Kosten, Stundensätze von Freelancern und Agenturen",
+        "url": "https://viktorpasztor.de/seo-kosten/"
+      },
+      {
+        "label": "Google Search Central: Spamrichtlinien, Missbrauch durch massenhaft erstellte Inhalte",
+        "url": "https://developers.google.com/search/docs/essentials/spam-policies?hl=de#scaled-content"
+      },
+      {
+        "label": "Google Search Central: Brauchen Sie einen SEO?",
+        "url": "https://developers.google.com/search/docs/fundamentals/do-i-need-seo?hl=de"
+      }
+    ],
+    "lead": "Das kleinste SEO-Paket kostet bei 14 Anbietern im deutschsprachigen Markt zwischen 150 € und 2.490 € im Monat. Sieben liegen unter 495 €, sieben darüber. Alle Seiten habe ich an einem Tag gelesen, am 28. Dezember 2026.",
+    "intro": [
+      "Ich verkaufe selbst laufendes SEO und bin deshalb nicht neutral. Jeder Preis führt zu seiner Quelle, und mein eigenes Angebot steht in derselben Tabelle, mit der Lücke, die es dort hat.",
+      "Ein KI-Assistent hat die Preise auf den Seiten der Anbieter gesammelt. Verglichen ist immer nur das kleinste Paket, und fast alle Preise sind netto."
+    ],
+    "blocks": [
+      {
+        "h": "Was das kleinste SEO-Paket kostet",
+        "image": {
+          "src": "/articles/seo-pakete-de",
+          "width": 2000,
+          "height": 1882,
+          "phone": {
+            "width": 1120,
+            "height": 2482
+          },
+          "alt": "Balkendiagramm der kleinsten SEO-Pakete pro Monat bei 14 Anbietern: Jovica Cicic 150 Euro, TheSite24 199 Euro, dogado 260 Euro, SEOaufstieg 300 Euro, Viktor Pasztor 400 Euro, Olaf Battermann 490 Euro, pixelegg 490 Euro, SEO Pakete 499 Euro, Neuroseiten 500 Euro, DTILE 549 Euro, SEO Agentur 799 Euro, Parya Golpaygani 990 Euro, State Interactive 1400 Euro, SEO Effekt 2490 Euro.",
+          "caption": "Listenpreise der Anbieter, 28. Dezember 2026. SEOaufstieg nennt 300 € statt 400 €. Bei SEO Agentur und Parya Golpaygani gab es an diesem Tag Rabatte, hier steht der reguläre Preis."
+        }
+      },
+      {
+        "h": "14 SEO-Pakete im Vergleich",
+        "table": {
+          "wide": true,
+          "head": [
+            "Anbieter",
+            "Laufzeit",
+            "Was im Paket steht",
+            "Preis"
+          ],
+          "rows": [
+            [
+              "[Jovica Cicic](https://jovicacicic.com/seo-de/)",
+              "30 Tage Kündigungsfrist",
+              "Lokales SEO für kleine Städte",
+              "150 €"
+            ],
+            [
+              "[TheSite24](https://www.the-site24.de/was-kostet-seo/)",
+              "3, 6 oder 12 Monate",
+              "Etwa 3 Stunden, 1 Ratgeber",
+              "199 €"
+            ],
+            [
+              "[dogado](https://www.dogado.de/marketing/suchmaschinen-optimierung-seo)",
+              "Jährliche Zahlung, dazu einmalig 499 €",
+              "4 SEO-Checks",
+              "260 €"
+            ],
+            [
+              "[SEOaufstieg](https://seoaufstieg.de/preise/)",
+              "Nicht beim Preis genannt",
+              "4 Stunden",
+              "300 €"
+            ],
+            [
+              "[Viktor Pasztor](https://viktorpasztor.de/seo-kosten/)",
+              "Monatlich kündbar",
+              "Laufende Betreuung, keine Zahl",
+              "400 €"
+            ],
+            [
+              "[Olaf Battermann](https://olafbattermann.de/seo-pakete/)",
+              "Nicht beim Preis genannt",
+              "4 Stunden",
+              "490 €"
+            ],
+            [
+              "[pixelegg](https://www.pixelegg.de/leistungen/seo-pakete.html)",
+              "Keine Mindestlaufzeit, dazu einmalig 490 €",
+              "Lokales Paket für einen Standort",
+              "490 €"
+            ],
+            [
+              "[SEO Pakete](https://seopakete.de/)",
+              "Monatlich kündbar",
+              "Keine Zahl",
+              "499 €"
+            ],
+            [
+              "[Neuroseiten](https://neuroseiten.de/seo-paket)",
+              "3 Monate, dann monatlich",
+              "Umfang nach der Analyse",
+              "500 €"
+            ],
+            [
+              "[DTILE](https://dtile-marketing.de/seo/seo-pakete/)",
+              "Monatlich kündbar",
+              "Keine Zahl beim Preis",
+              "549 €"
+            ],
+            [
+              "[SEO Agentur](https://www.seoagentur.de/seo-pakete/)",
+              "\"Flexible Laufzeit\"",
+              "60 KI-gestützte Texte und bis zu 5 Links pro Halbjahr",
+              "799 €"
+            ],
+            [
+              "[Parya Golpaygani](https://paryagolpaygani.com/seo-pakete/)",
+              "3 Monate, dann monatlich",
+              "Briefings, Ihr Team schreibt die Texte",
+              "990 €"
+            ],
+            [
+              "[State Interactive](https://www.stateinteractive.de/seo-kosten/)",
+              "3 Monate",
+              "Keine Zahl beim Preis",
+              "1.400 €"
+            ],
+            [
+              "[SEO Effekt](https://seoeffekt.de/pakete/)",
+              "Keine Mindestlaufzeit",
+              "Keine Zahl beim Preis",
+              "2.490 €"
+            ],
+            [
+              "[Mein Angebot](/de/preise/)",
+              "Nicht genannt",
+              "Jede Aufgabe in einer geteilten Tabelle",
+              "500 $"
+            ]
+          ]
+        },
+        "p": [
+          "\"Nicht genannt\" heißt, dass ich es auf der Seite mit dem Preis nicht gefunden habe. Es kann an anderer Stelle oder im Vertrag stehen.",
+          "Auch mein eigenes Angebot nennt auf der Preisseite weder Stunden noch Laufzeit. Fragen Sie mich danach genauso wie alle anderen."
+        ]
+      },
+      {
+        "h": "Vier Anbieter nennen Stunden",
+        "p": [
+          "Ein Monatspreis allein sagt wenig. Mit den Stunden dahinter lassen sich zwei Pakete vergleichen, auch wenn sie ganz verschieden beschrieben sind."
+        ],
+        "table": {
+          "wide": true,
+          "head": [
+            "Paket",
+            "Stunden im Monat",
+            "Pro Stunde"
+          ],
+          "rows": [
+            [
+              "pixelegg, SEO Basis für 899 €",
+              "15",
+              "60 €"
+            ],
+            [
+              "TheSite24, Einstieg für 199 €",
+              "etwa 3",
+              "66 €"
+            ],
+            [
+              "SEOaufstieg, Paket S für 300 €",
+              "4",
+              "75 €"
+            ],
+            [
+              "Olaf Battermann, Starter für 490 €",
+              "4",
+              "123 €"
+            ]
+          ]
+        }
+      },
+      {
+        "p": [
+          "Der letzte Preis ist doppelt so hoch wie der erste, und trotzdem kann er der bessere sein. Eine Stunde von jemandem, der das Problem schon kennt, ist mehr wert als zwei Stunden Suche. Die Zahl ersetzt kein Gespräch. Sie zeigt nur, wonach Sie fragen müssen."
+        ]
+      },
+      {
+        "h": "Wie viele Stunden stecken in Ihrem Budget?",
+        "p": [
+          "Der Freelancer Viktor Pasztor hat Stundensätze gesammelt. Der mittlere Satz von SEO-Freelancern auf der Plattform freelancermap liegt danach bei 80 €. Mit diesem Satz habe ich die Tabelle gerechnet."
+        ],
+        "table": {
+          "head": [
+            "Budget im Monat",
+            "Stunden bei 80 €"
+          ],
+          "rows": [
+            [
+              "200 €",
+              "2,5"
+            ],
+            [
+              "300 €",
+              "3,8"
+            ],
+            [
+              "500 €",
+              "6,3"
+            ],
+            [
+              "1.000 €",
+              "12,5"
+            ]
+          ]
+        }
+      },
+      {
+        "p": [
+          "Mit vier Stunden im Monat kann man Titel und Überschriften auf einigen Seiten verbessern, defekte Links reparieren und die Search Console auswerten. Vier neue Fachartikel und zehn gute Links passen nicht in diese Zeit. Verspricht ein Paket das trotzdem, erledigt ein Programm die Arbeit, oder die Stunden kosten sehr viel weniger."
+        ]
+      },
+      {
+        "h": "Viele Texte sind kein Qualitätsmerkmal",
+        "p": [
+          "Ein Paket in der Tabelle enthält 60 KI-gestützte Texte pro Halbjahr, also zehn im Monat. Das muss nicht schlecht sein. Google verbietet KI-Texte nicht, wohl aber Seiten, die massenhaft und ohne Nutzen für Leser entstehen.",
+          "Entscheidend ist deshalb eine Frage: Wer liest jeden Text, bevor er online geht, und kennt diese Person Ihr Geschäft? Zehn Texte, die niemand geprüft hat, können mehr Arbeit machen als einer, der stimmt."
+        ]
+      },
+      {
+        "h": "Einrichtung, Rabatt und Mehrwertsteuer",
+        "ordered": false,
+        "list": [
+          "Zwei Anbieter verlangen zum Start eine einmalige Gebühr. Bei dogado kostet das erste Jahr damit 3.619 € und nicht 3.120 €, beim lokalen Paket von pixelegg 6.370 € und nicht 5.880 €.",
+          "Rabatte gelten oft nur bis zum Monatsende. Fragen Sie, was das Paket im zweiten Jahr kostet.",
+          "Netto ist nicht brutto: Aus 500 € werden mit 19 % Umsatzsteuer 595 €. Unternehmen holen sich das zurück, Kleinunternehmer und Vereine meist nicht."
+        ]
+      },
+      {
+        "h": "Paket, Audit oder einzelner Auftrag?",
+        "table": {
+          "wide": true,
+          "head": [
+            "Ihre Lage",
+            "Grund",
+            "Passt"
+          ],
+          "rows": [
+            [
+              "Sie wissen nicht, wo das Problem liegt",
+              "Erst prüfen, dann kaufen",
+              "Audit"
+            ],
+            [
+              "Ein bekannter Fehler",
+              "Hat ein Ende und einen Preis",
+              "Einzelauftrag"
+            ],
+            [
+              "Kleine Website, wenig Zeit",
+              "Jeden Monat ein paar Verbesserungen",
+              "Kleines Paket"
+            ],
+            [
+              "Starke Konkurrenz",
+              "Inhalte und Links brauchen Monate",
+              "Größeres Paket"
+            ]
+          ]
+        },
+        "p": [
+          "Mein [SEO-Audit](/de/leistungen/seo-audit/) kostet einmalig 150 $ und zeigt, ob die Arbeit für eine Woche oder für ein Jahr reicht. Wie viele zusätzliche Aufträge ein Monatspreis braucht, rechnet der [ROI-Rechner](/tools/seo-roi-calculator/) aus."
+        ]
+      },
+      {
+        "h": "Acht Fragen vor der Unterschrift",
+        "ordered": true,
+        "list": [
+          "Wie viele Stunden arbeitet jemand im Monat an meiner Website?",
+          "Wer macht die Arbeit?",
+          "Welche Seiten ändern Sie im ersten Monat?",
+          "Was zählen Sie als Link, und darf ich fünf aus dem letzten Monat sehen?",
+          "Wie lange bin ich gebunden, und wie lang ist die Kündigungsfrist?",
+          "Gehören mir Texte, Konten und Zugänge, wenn ich gehe?",
+          "Welche Kosten kommen dazu?",
+          "Bekomme ich eine Liste der erledigten Aufgaben, nicht nur Kurven?"
+        ],
+        "p": [
+          "Eine Garantie für Platz 1 ist keine gute Antwort. Google schreibt selbst, dass niemand sie geben kann."
+        ]
+      },
+      {
+        "h": "Was dieser Vergleich nicht beweist",
+        "p": [
+          "Eine Preisliste sagt nichts über die Qualität der Arbeit. Ich habe keines der 14 Pakete gekauft, und die Reihenfolge ist keine Rangliste. Ausgewählt habe ich Anbieter, die in der Websuche nach SEO-Paketen und SEO-Preisen erscheinen und einen Preis nennen.",
+          "Große Agenturen veröffentlichen selten Preise und fehlen deshalb. Auch ändern sich Preise: Es gilt, was heute auf der Seite des Anbieters steht. Für Links allein habe ich [zehn Linkaufbau-Pakete](/articles/link-building-packages-compared/) auf dieselbe Weise verglichen."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "seo-verzeichnisse-test",
     "en": "seo-directories-tested",
     "title": "90 SEO- und Firmenverzeichnisse im Test: 17 Einträge live",
