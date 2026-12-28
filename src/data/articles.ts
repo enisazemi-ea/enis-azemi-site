@@ -46,6 +46,217 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    "slug": "saas-link-building",
+    "title": "SaaS Link Building: 300 Links of 12 Small Tools",
+    "description": "SaaS link building with real data: I sorted 300 links of 12 small tools. Quoted guides bring 25%, tool lists 17% and integration pages 12%. With a plan.",
+    "date": "2026-12-28",
+    "tag": "Link building",
+    "minutes": 7,
+    "share": "/articles/saas-links-share.png",
+    "caseSlug": "qr-code-saas",
+    "caseLabel": "A client campaign for a SaaS tool",
+    "service": "links",
+    "dataset": {
+      "name": "Link types of 12 small SaaS tools, December 2026",
+      "description": "The 25 strongest followed content links of 12 small software tools, counted by type of page (quoted guide, tool list, integration page, customer page and others) and by target (homepage, product or help page, article). 300 links in total.",
+      "file": "/data/saas-links-2026-12.csv",
+      "type": "text/csv",
+      "fields": [
+        "tool",
+        "link_type",
+        "links",
+        "to_homepage",
+        "to_product_help_or_app_page",
+        "to_article_or_guide",
+        "date_read"
+      ],
+      "period": "2026-12-28"
+    },
+    "sources": [
+      {
+        "label": "Ahrefs Site Explorer, where the links come from",
+        "url": "https://ahrefs.com/site-explorer"
+      }
+    ],
+    "lead": "Small SaaS tools get their strongest links from guides that others quote (25%), tool lists and reviews (17%), articles that name the tool (15%) and integration pages (12%). That is the result for 300 links of 12 tools. Integration pages are the part that most link building plans leave out.",
+    "intro": [
+      "Guides on SaaS link building tend to name tactics and big brands. I wanted to know what small tools really have. So I took 12 of them, for holiday planning, backups, time tracking, forms, HR, video meetings and similar work. Their Domain Rating is between 51 and 70.",
+      "For each tool I read the 25 strongest websites in Ahrefs that link to it with a followed link inside the main content. An AI assistant sorted the 300 links by the title, the address and the type of the page. I sell link building myself, so I am not neutral."
+    ],
+    "blocks": [
+      {
+        "h": "Where the Links Come From"
+      },
+      {
+        "image": {
+          "src": "/articles/saas-links",
+          "width": 2000,
+          "height": 1198,
+          "phone": {
+            "width": 1120,
+            "height": 1584
+          },
+          "alt": "Bar chart, 300 links of 12 small SaaS tools by type of page: quoted guides and numbers 74, tool lists and reviews 50, articles that name the tool 46, integration and partner pages 37, customers in public 29, developer pages 16, own pages 12, everything else 36.",
+          "caption": "300 followed links of 12 small SaaS tools by type of page, 28 December 2026. Everything else: copies, spam and links meant for another tool 18, links that are not about the tool 10, news about the company 5, podcasts 3."
+        }
+      },
+      {
+        "h": "Which Page Gets the Link",
+        "table": {
+          "head": [
+            "Type of page",
+            "Links",
+            "Homepage",
+            "Product or help",
+            "Article"
+          ],
+          "rows": [
+            [
+              "Quoted guides",
+              "74",
+              "0%",
+              "4%",
+              "96%"
+            ],
+            [
+              "Tool lists",
+              "50",
+              "64%",
+              "32%",
+              "4%"
+            ],
+            [
+              "Articles",
+              "46",
+              "96%",
+              "4%",
+              "0%"
+            ],
+            [
+              "Integrations",
+              "37",
+              "24%",
+              "73%",
+              "3%"
+            ],
+            [
+              "Customers",
+              "29",
+              "14%",
+              "79%",
+              "7%"
+            ]
+          ],
+          "wide": true
+        },
+        "p": [
+          "Overall 42% of the links go to the homepage, 31% to a product, help or app page and 27% to an article. For [20 small online shops](/articles/ecommerce-link-building/) the last number was 17%. Software gives more to explain than a product in a shop."
+        ]
+      },
+      {
+        "h": "Quoted Guides: 74 Links",
+        "p": [
+          "Ten of the 12 tools have such links. What gets quoted is narrow:"
+        ]
+      },
+      {
+        "list": [
+          "Laws, one country per page. Vacation Tracker has a page on leave laws for each of many countries. UN Women, Workday and four others quote one of them.",
+          "Numbers with a date. The statistics on annual leave by Timetastic are quoted by BambooHR, Personio, the HuffPost and Lancaster University.",
+          "One subject, explained in many small parts. Teamdeck gets 12 of its 25 links to its articles on project management, among them from the websites of two universities.",
+          "An honest experiment. CharlieHR tried unlimited holiday and wrote down why it failed. A psychology journal quotes it."
+        ]
+      },
+      {
+        "p": [
+          "One example shows the limit. Papertrail makes software for checking safety equipment. Four of its links go to an article about the business model of a clothing brand, and most of them come from pages about fashion. The links are real, but nobody there needs the product. Choose a subject that your customers ask about, not only one that many people quote."
+        ]
+      },
+      {
+        "h": "Integration Pages: 37 Links",
+        "p": [
+          "Eleven of the 12 tools have them. They are also the easiest to plan, because the other company wants the page too.",
+          "SimpleBackups is the best example. Backblaze, Wasabi, MEGA and UpCloud sell storage, and each has a help page that explains how to use SimpleBackups with it. That is four strong links from companies that can win a customer with that page.",
+          "Go through these places for your own tool:"
+        ]
+      },
+      {
+        "list": [
+          "App stores and marketplaces: Slack, Microsoft Teams, Xero, ADP, Webflow, Linear.",
+          "Automation tools: Zapier, n8n, Pipedream and Tray have pages for the apps they connect.",
+          "Help centers of partners. Offer to write the instructions yourself, with screenshots.",
+          "Catalogs for AI assistants. Seven of the 300 links come from lists of skills, MCP servers and documentation for AI tools. This kind of page is new, and most entries are free."
+        ]
+      },
+      {
+        "h": "Tool Lists, Alternatives and Reviews: 50 Links",
+        "p": [
+          "This is the only type that all 12 tools have. Three kinds repeat:"
+        ]
+      },
+      {
+        "list": [
+          "Profiles on review websites such as TrustRadius, F6S, Product Hunt and AppSumo. You can create most of them in an afternoon.",
+          "\"Best tools for\" lists. Many are written by other software companies that sell to the same people but do something else.",
+          "\"Alternatives to\" pages for a bigger tool. Buddy Punch is on the pages of Jobber and Housecall Pro as an alternative to Connecteam."
+        ]
+      },
+      {
+        "p": [
+          "Search for \"best\" plus your category and for the name of your biggest competitor plus \"alternatives\". Write to the author with one fact that is missing in the list: a price, a platform or a limit of the tools that are named."
+        ]
+      },
+      {
+        "h": "Articles That Name the Tool: 46 Links",
+        "p": [
+          "A magazine names a tool in one sentence as an example, and 44 of the 46 links go to the homepage. This is also the type I place for clients: one sentence in an article that already exists and has readers. It is 15% of this list, so it is a part of the plan and not the plan.",
+          "What it can do alone shows my [campaign for a QR code tool](/articles/dr-12-to-59-saas-link-building/): two links a month, and the Domain Rating went from 12 to 59 in 13 months. A rating is not traffic, and I say so there."
+        ]
+      },
+      {
+        "h": "Customers in Public: 29 Links",
+        "p": [
+          "Nobody built these links. They exist because customers show the product: an event page made with Sessions, a job ad on the recruiting pages of CharlieHR, a privacy page that names Formcarry as the service behind a form.",
+          "If your tool creates something that others can see, let it carry a small link to your website, and let paying customers switch it off. At Sessions, 9 of the 25 strongest links come from customers."
+        ]
+      },
+      {
+        "h": "What Not to Copy",
+        "p": [
+          "28 of the 300 links are worthless for a plan: 18 are copies, spam or meant for another tool with a similar name, and 10 have nothing to do with the tool. Several of the strongest links of Wavebox come from pages of 2012 and 2014 about e-books. They are older than the product, so the address must have had another use before.",
+          "That is why I would never copy the link list of a competitor from top to bottom. Read the page behind each link first."
+        ]
+      },
+      {
+        "h": "A Plan for the First Six Months",
+        "ordered": true,
+        "list": [
+          "Month 1: list every product yours works with. Ask for an entry in each directory and offer to write the help page.",
+          "Month 1: create the free profiles on review websites and in the catalogs for AI assistants.",
+          "Month 2: write one page that others need as a source. A law, a number or a comparison, with a date and its sources.",
+          "Month 3: collect 30 lists and \"alternatives\" pages for your category and write to the ones where you really fit.",
+          "Months 4 to 6: ask for links to the page from month 2, and add articles that name tools like yours.",
+          "Every month: note each link with its page, target and date in a [link building report](/articles/link-building-report/), and check whether the old ones are still there."
+        ]
+      },
+      {
+        "h": "What This Study Does Not Show",
+        "list": [
+          "Twelve tools are a small sample, and I chose them by hand.",
+          "I looked at the 25 strongest websites per tool, not at all links. Weaker links can have another mix.",
+          "Strong means a high Domain Rating here. That is a number from Ahrefs and not from Google.",
+          "I cannot see how a link came about, or whether somebody paid for it.",
+          "Where one link fits two types, I chose the main purpose of the page. Another person would sort some of them differently."
+        ]
+      },
+      {
+        "p": [
+          "The counts for each tool are in a [CSV file](/data/saas-links-2026-12.csv)."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "white-label-link-building",
     "title": "White Label Link Building: 7 Price Lists Compared",
     "description": "What does white label link building cost? Seven public price lists side by side, from $41 to $600 a link, what traffic does to the price, and ten questions.",
@@ -826,7 +1037,7 @@ export const articles: Article[] = [
       },
       {
         "p": [
-          "If you want links to product pages, gift guides and roundups are the way. If a category page needs help and nobody links to categories in your market, write the guide and link from the guide to the category."
+          "If you want links to product pages, gift guides and roundups are the way. For software the picture is different: I did the same count for [300 links of 12 SaaS tools](/articles/saas-link-building/). If a category page needs help and nobody links to categories in your market, write the guide and link from the guide to the category."
         ]
       },
       {
@@ -3764,6 +3975,7 @@ export const articles: Article[] = [
         p: [
           'Slow and checked. Two links a month, each from [a site that passed the check](/services/link-building/), was enough to move this profile by 47 points.',
           'The same checks apply to every link I place today. What a month of that work costs is on my [pricing page](/pricing/).',
+          'Links in articles are one of several types. Which ones small tools really have is in my count of [300 links of 12 SaaS tools](/articles/saas-link-building/).',
         ],
       },
     ],
