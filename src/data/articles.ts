@@ -113,7 +113,7 @@ export const articles: Article[] = [
             [
               "Page with the link",
               "Once",
-              "So that anybody can check it"
+              "So anyone can check"
             ],
             [
               "Target page",
@@ -143,17 +143,17 @@ export const articles: Article[] = [
             [
               "Visitors a month",
               "Once",
-              "Whether anybody reads it"
+              "If anybody reads it"
             ],
             [
               "Domain Rating",
               "Once",
-              "Strength, only for comparison"
+              "Only for comparison"
             ],
             [
               "On Google",
               "At each check",
-              "Whether Google knows the page"
+              "If Google knows it"
             ],
             [
               "Status",
