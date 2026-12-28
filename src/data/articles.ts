@@ -261,6 +261,37 @@ export const articles: Article[] = [
         ]
       },
       {
+        "h": "Package, Retainer or Single Project?",
+        "table": {
+          "head": [
+            "You buy",
+            "What is fixed",
+            "Fits when"
+          ],
+          "rows": [
+            [
+              "Package",
+              "Price and list of work",
+              "Small site"
+            ],
+            [
+              "SEO retainer",
+              "Price and time, the work changes",
+              "Site keeps changing"
+            ],
+            [
+              "Project",
+              "Price and end date",
+              "One known problem"
+            ]
+          ]
+        },
+        "p": [
+          "An SEO retainer is a monthly fee for a person's time and attention. The list of work is agreed on each month and not on a price page. Many providers use both words for the same thing, so read what is fixed and not what it is called.",
+          "The risk is different. With a package you may get pages you do not need. With a retainer you may pay for a quiet month. A short list of finished tasks every month protects you in both cases."
+        ]
+      },
+      {
         "h": "Questions to Ask Before You Sign",
         "ordered": true,
         "list": [
