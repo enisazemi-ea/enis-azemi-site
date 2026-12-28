@@ -7,6 +7,12 @@ import { held } from '../data/hold';
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// A page on hold is not public yet. A sentence that points to it is left out until the page is.
+const open = (text: string) =>
+  [...text.matchAll(LINK)].some((m) => held(m[2]))
+    ? text.split(/(?<=[.!?])\s+/).filter((s) => ![...s.matchAll(LINK)].some((m) => held(m[2]))).join(' ')
+    : text;
+
 interface Options {
   // The site base path, for internal links.
   base?: string;
@@ -15,7 +21,8 @@ interface Options {
 }
 
 /** HTML for a string that may contain [text](url) links. Everything else is escaped. */
-export function rich(text: string, { base = '', lang = 'en' }: Options = {}): string {
+export function rich(raw: string, { base = '', lang = 'en' }: Options = {}): string {
+  const text = open(raw);
   let out = '';
   let last = 0;
   for (const m of text.matchAll(LINK)) {
@@ -23,12 +30,6 @@ export function rich(text: string, { base = '', lang = 'en' }: Options = {}): st
     const at = m.index ?? 0;
     out += esc(text.slice(last, at));
     const external = /^https?:\/\//.test(href);
-    // A page on hold is not public yet, so its name stays plain text.
-    if (held(href)) {
-      out += esc(label);
-      last = at + whole.length;
-      continue;
-    }
     // Articles, case studies and the tool exist in English only, so German pages mark those links.
     const english = lang === 'de' && !external && !href.startsWith('/de/');
     const attrs = `${external ? ' rel="noopener"' : ''}${english ? ' hreflang="en"' : ''}`;
@@ -40,4 +41,4 @@ export function rich(text: string, { base = '', lang = 'en' }: Options = {}): st
 }
 
 /** The same string without the link markup. */
-export const plain = (text: string) => text.replace(LINK, '$1');
+export const plain = (text: string) => open(text).replace(LINK, '$1');
