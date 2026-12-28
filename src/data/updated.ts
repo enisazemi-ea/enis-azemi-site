@@ -26,7 +26,7 @@ export const pageUpdated: Record<string, string> = {
   '/de/leistungen/linkaufbau-dach/': '2026-12-24',
   '/articles/': '2026-12-26',
   '/de/artikel/': '2026-12-26',
-  '/tools/': '2026-12-27',
+  '/tools/': '2026-12-28',
   '/tools/website-check/': '2026-12-26',
   '/tools/hreflang-generator/': '2026-12-27',
   '/tools/seo-roi-calculator/': '2026-12-27',
