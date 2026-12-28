@@ -34,6 +34,7 @@ export const GET: APIRoute = ({ site }) => {
     line('Contact', '/#contact', 'Contact form on the homepage.'),
     '',
     '## Optional',
+    line('SEO ROI calculator', '/tools/seo-roi-calculator/', 'Shows cost and profit of SEO month by month and the break-even month.'),
     line('Hreflang generator', '/tools/hreflang-generator/', 'Writes hreflang tags for HTML, HTTP header or sitemap and marks codes that Google ignores.'),
     ...(import.meta.env.PUBLIC_TOOL ? [line('Free website check', '/tools/website-check/', 'A free on-page and technical check of one page.')] : []),
     line('German version', '/de/', 'The homepage in German.'),

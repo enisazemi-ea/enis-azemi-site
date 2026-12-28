@@ -29,6 +29,7 @@ export const pageUpdated: Record<string, string> = {
   '/tools/': '2026-12-27',
   '/tools/website-check/': '2026-12-26',
   '/tools/hreflang-generator/': '2026-12-27',
+  '/tools/seo-roi-calculator/': '2026-12-27',
 };
 
 export const lastmod: Record<string, string> = {

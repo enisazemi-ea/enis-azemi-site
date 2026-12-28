@@ -1,0 +1,229 @@
+---
+import Base from '../../layouts/Base.astro';
+import { person, ui } from '../../data/site';
+import { prices } from '../../data/pricing';
+import { personNode } from '../../lib/schema';
+
+const t = ui.en;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
+const description = 'Free SEO ROI calculator: enter cost, visitors, conversion rate and margin. See the ROI after 12, 24 and 36 months and the month in which SEO pays for itself.';
+const fields = [
+  { id: 'cost', label: 'SEO cost per month', note: 'Service, texts, tools and publisher fees together', unit: '$', value: prices.small, min: 0, step: 50 },
+  { id: 'once', label: 'One-time cost', note: 'For example an audit or a relaunch', unit: '$', value: 150, min: 0, step: 50 },
+  { id: 'vis', label: 'Extra visitors per month', note: 'From Google, once the work has its full effect', unit: '', value: 150, min: 0, step: 10 },
+  { id: 'conv', label: 'Visitors who become customers', note: 'If you do not know it, try 1 and 3', unit: '%', value: 2, min: 0, step: 0.1 },
+  { id: 'val', label: 'Revenue per customer', note: 'Everything a new customer spends with you', unit: '$', value: 800, min: 0, step: 50 },
+  { id: 'mar', label: 'Your margin', note: 'What is left after goods, staff and fees', unit: '%', value: 40, min: 0, step: 1 },
+  { id: 'wait', label: 'Months without a result', note: 'Three to six is a cautious guess', unit: '', value: 3, min: 0, step: 1 },
+  { id: 'full', label: 'Full effect after month', note: 'Visitors grow evenly until then', unit: '', value: 12, min: 1, step: 1 },
+];
+const sources = [
+  { what: 'Extra visitors', where: 'Add up the monthly searches of the keywords you want to rank for. Only a part of these people click, and only a part of the keywords will work out. Search Console shows how many clicks you get today for the positions you already have.' },
+  { what: 'Conversion rate', where: 'Customers from organic search divided by visitors from organic search, from your analytics tool. A service business counts signed contracts here and not contact forms.' },
+  { what: 'Revenue per customer', where: 'The first order for a shop, a full year for a subscription, an average project for a service business.' },
+  { what: 'Margin', where: 'Your accounts. If one sale of $800 leaves $320 after all direct costs, the margin is 40 percent.' },
+];
+const faq = [
+  { q: 'What is the formula for SEO ROI?', a: 'Take the profit that the extra visitors bring, subtract the cost of SEO, divide the result by the cost of SEO and multiply by 100. Profit means revenue times margin. A result of 0 percent says that you got your money back, 100 percent that you doubled it.' },
+  { q: 'What is a good ROI for SEO?', a: 'Everything above 0 percent earns more than it costs. A better question is whether the same budget would bring more somewhere else, for example in ads, over the same time. Averages from other companies help little, because many of them count revenue instead of profit.' },
+  { q: 'Why is the ROI negative in the first months?', a: 'You pay from the first day, and the visitors come later. That is normal and no sign of bad work. It becomes a problem when the line for profit has not started to rise after the time you agreed on.' },
+  { q: 'Which visitors count as extra?', a: 'Only those above the number you would have had without the work. Take the same month of the previous year as the starting point, and leave out people who searched for your company name.' },
+  { q: 'Can I use it for a single project?', a: 'Yes. Set the monthly cost to 0 and enter the whole price as a one-time cost.' },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'SEO ROI calculator',
+    url: abs('/tools/seo-roi-calculator/'),
+    description,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    author: personNode(abs),
+  },
+];
+---
+<Base title="SEO ROI Calculator With Break-Even Month | Enis Azemi" description={description} jsonLd={jsonLd} image="/share-seo-roi.png">
+  <section class="hero tool-hero">
+    <h1><span class="kicker">Free SEO ROI calculator<span class="sr-only">: </span></span>When does SEO <span class="accent">pay&nbsp;for&nbsp;itself?</span></h1>
+    <p class="lead">Eight numbers, and you see cost and profit month by month for three years. It counts your margin and not your revenue, and it includes the months in which nothing happens yet.</p>
+  </section>
+
+  <section class="section">
+    <div class="wrap roi">
+      <form id="roi" class="roi-in">
+        {fields.map((f) => (
+          <label for={f.id}>
+            <span>{f.label}</span>
+            <span class="roi-f">{f.unit === '$' && <i>$</i>}<input id={f.id} type="number" inputmode="decimal" value={f.value} min={f.min} step={f.step} />{f.unit === '%' && <i>%</i>}</span>
+            <small>{f.note}</small>
+          </label>
+        ))}
+      </form>
+      <div class="roi-out">
+        <p class="roi-main" aria-live="polite"><strong id="r-even"></strong><span id="r-text"></span></p>
+        <figure class="roi-chart">
+          <div id="chart"></div>
+          <div id="tip" class="roi-tip" hidden></div>
+          <figcaption>Added up since the start. The lines are a model, not a forecast.</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table class="roi-sum">
+            <thead><tr><th scope="col">After</th><th scope="col">ROI</th><th scope="col">SEO cost</th><th scope="col">Profit</th><th scope="col">Customers</th></tr></thead>
+            <tbody id="sum"></tbody>
+          </table>
+        </div>
+        <details class="roi-months"><summary>All 36 months</summary>
+          <div class="table-wrap"><table class="roi-sum"><thead><tr><th scope="col">Month</th><th scope="col">Extra visitors</th><th scope="col">Cost so far</th><th scope="col">Profit so far</th><th scope="col">Difference</th></tr></thead><tbody id="months"></tbody></table></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>The SEO ROI formula</h2>
+      <p class="roi-formula">SEO ROI = (profit from extra visitors − SEO cost) ÷ SEO cost × 100</p>
+      <p class="prose">With the numbers that are filled in above: 150 extra visitors at 2 percent are 3 customers a month. Each one spends $800 and leaves $320. That is $960 a month against a cost of $500, but only when the work has its full effect.</p>
+      <p class="prose">In the first year the visitors are still on their way up. They bring 15 customers and $4,800 of profit, and the year costs $6,150. The ROI after twelve months is minus 22 percent. After two years it is plus 34 percent, because nobody has to wait a second time.</p>
+      <p class="prose">With revenue instead of profit, the same first year would show an ROI of plus 95 percent. That is why it is worth asking which of the two a report uses.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Where to get your numbers</h2>
+      <dl class="roi-src">
+        {sources.map((s) => <><dt>{s.what}</dt><dd>{s.where}</dd></>)}
+      </dl>
+      <p class="prose">If you would rather start from the other side, my <a class="roi-link" href="https://seo-break-even.enisazemi.workers.dev/">break-even calculator</a> tells you how many customers a given SEO price has to bring in the first year.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>What the result does not say</h2>
+      <p class="prose">The calculator assumes that visitors grow evenly and then stay. Real curves jump, stop and sometimes fall after an update by Google. It also leaves out what you cannot count easily: people who find you on Google and call a week later, or who see your name in an AI answer and never click.</p>
+      <p class="prose">Use it to test limits. Halve the visitors and see if the result is still acceptable. If the plan only works with the best case, the price is too high or the keyword is too small.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap faq-wrap">
+      <h2>Questions about SEO ROI</h2>
+      <div class="faq">
+        {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap promise case-cta">
+      <h2>You need a number for the cost?</h2>
+      <p>My prices are public. An audit is a one-time cost and tells you which work could pay off at all. Everything monthly comes after that.</p>
+      <div class="btn-row start">
+        <a class="btn btn-primary" href={`${base}/pricing/`}>See prices</a>
+        <a class="btn" href={`${base}/services/seo-audit/`}>SEO audit</a>
+        {person.bookingUrl && <a class="btn" href={person.bookingUrl} rel="noopener">{t.book}</a>}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+(()=>{
+const $=i=>document.getElementById(i),N=36,usd=x=>(x<0?'−$':'$')+Math.abs(Math.round(x)).toLocaleString('en-US'),pct=x=>x===null?'no cost':(x<0?'−':'+')+Math.abs(Math.round(x)).toLocaleString('en-US')+'%';
+const num=(i,min,max)=>{const v=parseFloat($(i).value);return Math.min(max,Math.max(min,isFinite(v)?v:0))};
+let D=[],G;
+function model(){
+ const cost=num('cost',0,1e7),once=num('once',0,1e8),vis=num('vis',0,1e8),k=num('conv',0,100)/100*num('val',0,1e8)*num('mar',0,100)/100,w=Math.round(num('wait',0,35)),f=Math.max(w+1,Math.round(num('full',1,36)));
+ let c=once,p=0,n=0;const a=[{m:0,v:0,c,p,n}];
+ for(let m=1;m<=N;m++){const v=m<=w?0:vis*Math.min(1,(m-w)/(f-w));c+=cost;p+=v*k;n+=v*num('conv',0,100)/100;a.push({m,v,c,p,n})}
+ return a}
+const roi=d=>d.c>0?(d.p-d.c)/d.c*100:null;
+function nice(x){const e=10**Math.floor(Math.log10(x||1)),r=x/e;return(r<=1?1:r<=2?2:r<=2.5?2.5:r<=5?5:10)*e}
+function draw(){
+ const W=Math.max(300,$('chart').clientWidth),H=Math.round(Math.min(340,Math.max(240,W*.5))),L=58,R=12,T=26,B=30,max=Math.max(D[N].c,D[N].p,1),st=nice(max/4),top=Math.ceil(max/st)*st;
+ const x=m=>L+(W-L-R)*m/N,y=v=>H-B-(H-T-B)*v/top;G={x,y,W,H,T,B};
+ const line=k=>D.map((d,i)=>(i?'L':'M')+x(d.m).toFixed(1)+' '+y(d[k]).toFixed(1)).join('');
+ let s='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Cost and profit added up over 36 months">';
+ for(let v=0;v<=top+1e-9;v+=st)s+='<line class="g" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+(v>=1e6?'$'+(v/1e6)+'M':v>=1e4?'$'+(v/1e3)+'k':usd(v))+'</text>';
+ (W<520?[0,12,24,36]:[0,6,12,18,24,30,36]).forEach(m=>s+='<text x="'+x(m)+'" y="'+(H-8)+'" text-anchor="'+(m===36?'end':'middle')+'">'+(m===0?'Start':m===36?'Month 36':m)+'</text>');
+ s+='<path class="c" d="'+line('c')+'"/><path class="p" d="'+line('p')+'"/>';
+ const e=even();if(e){s+='<line class="e" x1="'+x(e)+'" x2="'+x(e)+'" y1="'+T+'" y2="'+(H-B)+'"/><circle cx="'+x(e)+'" cy="'+y(D[e].p)+'" r="5"/><text class="b" x="'+Math.min(W-R-52,Math.max(L+52,x(e)))+'" y="'+(T-10)+'" text-anchor="middle">Month '+e+'</text>'}
+ s+='<line id="cur" class="e" y1="'+T+'" y2="'+(H-B)+'" hidden visibility="hidden"/></svg><p class="roi-key"><span class="kp">Profit from extra visitors</span><span class="kc">SEO cost</span></p>';
+ $('chart').innerHTML=s}
+function even(){for(let m=1;m<=N;m++)if(D[m].p>=D[m].c&&D[m].c>0)return m;return 0}
+function run(){
+ D=model();const e=even(),d=D[N];
+ $('r-even').textContent=d.c<=0?'No cost entered':e?'Month '+e:'Not within three years';
+ $('r-text').textContent=d.c<=0?'Enter what SEO costs you to see the ROI.':e?'is when the profit from extra visitors has covered the whole SEO cost.':'After 36 months '+usd(d.c-d.p)+' of the cost is still open. '+(d.p>0?'More visitors, a better conversion rate or a lower price would change that.':'Check the visitors, the conversion rate and the margin.');
+ $('sum').innerHTML=[12,24,36].map(m=>{const r=roi(D[m]);return'<tr><th scope="row">'+m+' months</th><td class="'+(r!==null&&r<0?'neg':'pos')+'">'+pct(r)+'</td><td>'+usd(D[m].c)+'</td><td>'+usd(D[m].p)+'</td><td>'+Math.round(D[m].n).toLocaleString('en-US')+'</td></tr>'}).join('');
+ $('months').innerHTML=D.slice(1).map(d=>'<tr><th scope="row">'+d.m+'</th><td>'+Math.round(d.v).toLocaleString('en-US')+'</td><td>'+usd(d.c)+'</td><td>'+usd(d.p)+'</td><td>'+usd(d.p-d.c)+'</td></tr>').join('');
+ draw()}
+function hover(ev){const b=$('chart').querySelector('svg').getBoundingClientRect(),m=Math.round((ev.clientX-b.left-58)/(G.W-70)*N),t=$('tip'),u=document.getElementById('cur');
+ if(m<0||m>N){t.hidden=true;u.setAttribute('visibility','hidden');return}
+ const d=D[m];u.setAttribute('x1',G.x(m));u.setAttribute('x2',G.x(m));u.setAttribute('visibility','visible');u.removeAttribute('hidden');
+ t.innerHTML='<b>'+(m?'Month '+m:'Start')+'</b><span>Profit '+usd(d.p)+'</span><span>Cost '+usd(d.c)+'</span><span>Difference '+usd(d.p-d.c)+'</span>';t.hidden=false;
+ const X=G.x(m),w=t.offsetWidth;t.style.left=(X>G.W/2?X-w-10:X+10)+'px';t.style.top='34px'}
+$('chart').addEventListener('pointermove',hover);$('chart').addEventListener('pointerdown',hover);
+$('chart').addEventListener('pointerleave',()=>{$('tip').hidden=true;const u=document.getElementById('cur');u&&u.setAttribute('visibility','hidden')});
+$('roi').addEventListener('input',run);$('roi').addEventListener('submit',e=>e.preventDefault());
+let W0=0;new ResizeObserver(()=>{const w=$('chart').clientWidth;if(w!==W0){W0=w;if(D.length)draw()}}).observe($('chart'));
+run();
+})();
+  </script>
+</Base>
+
+<style is:global>
+  .roi { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .roi-in { display: grid; gap: 18px; }
+  .roi-in label > span:first-child { display: block; font-weight: 600; line-height: 1.35; }
+  .roi-in small { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+  .roi-f { position: relative; display: block; margin-top: 6px; }
+  .roi-f i { position: absolute; top: 50%; transform: translateY(-50%); font-style: normal; color: var(--muted); }
+  .roi-f i:first-child { left: 16px; }
+  .roi-f i:last-child { right: 16px; }
+  .roi-in input { width: 100%; padding: 11px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: 500 17px/1.4 var(--sans); font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
+  .roi-in input::-webkit-inner-spin-button { appearance: none; }
+  .roi-f i:first-child + input { padding-left: 30px; }
+  .roi-main strong { display: block; font-size: clamp(34px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.03em; }
+  .roi-main span { display: block; margin-top: 8px; max-width: 46ch; color: var(--ink-soft); }
+  .roi-chart { position: relative; margin: 28px 0 24px; }
+  .roi-chart svg { display: block; max-width: 100%; height: auto; touch-action: pan-y; }
+  .roi-chart text { font: 500 13px var(--sans); fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .roi-chart text.b { font-weight: 600; fill: var(--ink); }
+  .roi-chart .g { stroke: #e6ebf0; }
+  .roi-chart .e { stroke: var(--ink); stroke-dasharray: 3 4; }
+  .roi-chart path { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+  .roi-chart .p { stroke: #008573; }
+  .roi-chart .c { stroke: #c2560c; }
+  .roi-chart circle { fill: #008573; stroke: #fff; stroke-width: 2; }
+  .roi-chart figcaption { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+  .roi-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 8px; font-size: 15px; color: var(--ink-soft); }
+  .roi-key span::before { content: ''; display: inline-block; width: 20px; height: 3px; margin-right: 8px; border-radius: 2px; vertical-align: middle; background: #008573; }
+  .roi-key .kc::before { background: #c2560c; }
+  .roi-tip { position: absolute; padding: 10px 14px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 14px; line-height: 1.5; pointer-events: none; white-space: nowrap; }
+  .roi-tip span, .roi-tip b { display: block; font-variant-numeric: tabular-nums; }
+  .roi-sum { width: 100%; border-collapse: collapse; font-size: 16.5px; font-variant-numeric: tabular-nums; }
+  .roi-sum th, .roi-sum td { padding: 11px 0 11px 16px; border-bottom: 1px solid #e6ebf0; text-align: right; white-space: nowrap; }
+  .roi-sum th:first-child { padding-left: 0; text-align: left; }
+  .roi-sum th { font-weight: 600; }
+  .roi-sum .neg { color: #a5300f; font-weight: 600; }
+  .roi-sum .pos { color: var(--accent); font-weight: 600; }
+  .roi-months summary { cursor: pointer; font-weight: 600; }
+  .roi-months .table-wrap { margin-top: 12px; }
+  .roi-formula { margin: 18px 0; padding: 18px 22px; border-radius: 14px; background: var(--tint); font-weight: 600; font-size: 19px; line-height: 1.45; }
+  .roi-formula ~ .prose { margin-top: 14px; }
+  h2 + .prose { margin-top: 14px; }
+  .roi-src { margin: 18px 0 24px; }
+  .roi-src dt { font-weight: 600; margin-top: 18px; }
+  .roi-src dd { margin: 4px 0 0; color: var(--ink-soft); max-width: 64ch; }
+  .roi-link { text-decoration: underline; }
+  .prose + .prose { margin-top: 14px; }
+  @media (max-width: 900px) { .roi { grid-template-columns: minmax(0, 1fr); gap: 36px; } .roi-in { grid-template-columns: 1fr 1fr; gap: 18px 16px; } }
+  @media (max-width: 480px) { .roi-in { grid-template-columns: 1fr; } .roi-sum { font-size: 15px; } .roi-sum th, .roi-sum td { padding-left: 10px; } }
+</style>

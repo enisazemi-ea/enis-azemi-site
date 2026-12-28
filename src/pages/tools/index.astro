@@ -13,6 +13,7 @@ interface Entry { name: string; url: string; text: string; tag: string }
 const tools: Entry[] = [
   ...(toolOn ? [{ name: 'SEO check for one page', url: '/tools/website-check/', tag: 'On this site', text: 'Reads any page and tests 15 points, from the title to the sitemap. Shows the Domain Rating by Ahrefs as well.' }] : []),
   { name: 'Hreflang generator', url: '/tools/hreflang-generator/', tag: 'On this site', text: 'Writes hreflang tags for HTML, HTTP header or sitemap and marks codes that Google ignores.' },
+  { name: 'SEO ROI calculator', url: '/tools/seo-roi-calculator/', tag: 'On this site', text: 'Cost and profit month by month for three years, with the month in which SEO pays for itself.' },
   { name: 'Redirect map builder', url: 'https://redirect-map-builder.lovable.app/', tag: 'lovable.app', text: 'Paste old and new addresses of a site that moves. It finds chains and loops and writes the rules for five servers.' },
   { name: 'Robots.txt builder', url: 'https://robots-txt-builder.base44.app/', tag: 'base44.app', text: 'Folders, sitemap and AI crawlers in one form, with the finished file next to it.' },
   { name: 'Backlink prospect score', url: 'https://prospects-rzfudzwc.manus.space/', tag: 'manus.space', text: 'Ten questions about a website and a score that says whether a link from it is worth your time.' },
