@@ -1,0 +1,60 @@
+{
+ "/articles/link-building-report/": [
+  "articles/link-report-1000.webp",
+  "articles/link-report-phone.webp",
+  "articles/link-report-share.png",
+  "articles/link-report.webp",
+  "downloads/link-building-report-template.xlsx"
+ ],
+ "/articles/seo-price-list/": [
+  "articles/seo-price-list-1000.webp",
+  "articles/seo-price-list-phone.webp",
+  "articles/seo-price-list-share.png",
+  "articles/seo-price-list.webp",
+  "data/seo-price-list-2026-12.csv"
+ ],
+ "/articles/seo-packages-small-business/": [
+  "articles/seo-packages-1000.webp",
+  "articles/seo-packages-phone.webp",
+  "articles/seo-packages-share.png",
+  "articles/seo-packages.webp"
+ ],
+ "/de/artikel/seo-pakete-preise/": [
+  "articles/seo-pakete-de-1000.webp",
+  "articles/seo-pakete-de-phone.webp",
+  "articles/seo-pakete-de.webp",
+  "articles/seo-pakete-share-de.png"
+ ],
+ "/articles/ecommerce-link-building/": [
+  "articles/ecommerce-links-1000.webp",
+  "articles/ecommerce-links-phone.webp",
+  "articles/ecommerce-links-share.png",
+  "articles/ecommerce-links.webp",
+  "data/ecommerce-links-2026-12.csv"
+ ],
+ "/articles/seo-audit-cost/": [
+  "articles/audit-prices-1000.webp",
+  "articles/audit-prices-phone.webp",
+  "articles/audit-prices.webp",
+  "articles/audit-share.png"
+ ],
+ "/de/artikel/seo-audit-kosten/": [
+  "articles/audit-kosten-de-1000.webp",
+  "articles/audit-kosten-de-phone.webp",
+  "articles/audit-kosten-de.webp",
+  "articles/audit-kosten-share-de.png"
+ ],
+ "/articles/seo-freelance-rates/": [
+  "articles/seo-freelance-rates-1000.webp",
+  "articles/seo-freelance-rates-phone.webp",
+  "articles/seo-freelance-rates-share.png",
+  "articles/seo-freelance-rates.webp"
+ ],
+ "/articles/seo-proposal/": [
+  "articles/seo-proposal-1000.webp",
+  "articles/seo-proposal-phone.webp",
+  "articles/seo-proposal-share.png",
+  "articles/seo-proposal.webp",
+  "downloads/seo-proposal-template.docx"
+ ]
+}
