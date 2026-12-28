@@ -109,6 +109,10 @@ export const servicePrice: Partial<Record<string, { text: L; amount: number }>> 
     text: { en: `Part of Monthly SEO, ${usd(prices.small, 'en')} a month.`, de: `Teil des laufenden SEO, ${usd(prices.small, 'de')} im Monat.` },
     amount: prices.small,
   },
+  shop: {
+    text: { en: `Part of Monthly SEO, ${usd(prices.small, 'en')} a month.`, de: `Teil des laufenden SEO, ${usd(prices.small, 'de')} im Monat.` },
+    amount: prices.small,
+  },
   links: {
     text: { en: `${usd(prices.links, 'en')} a month for about ${prices.linkCount} live links, plus any publisher fees.`, de: `${usd(prices.links, 'de')} im Monat mit etwa ${prices.linkCount} Live-Links, zuzüglich möglicher Gebühren der Websites.` },
     amount: prices.links,

@@ -950,7 +950,7 @@ const allArticles: Article[] = [
     "lead": "Small online shops get their strongest links from articles about their topic (29%), gift guides and deal pages (12%), pages that quote a guide on the shop (12%) and product roundups or tests (9%). That is the result for 500 links of 20 shops. Press releases brought 4 of the 500.",
     "intro": [
       "Most guides on ecommerce link building list tactics. I wanted to know which links small shops really have. So I took 20 independent shops from the US, for candles, tea, pens, climbing holds, fishing flies, plants, hot sauce, toys, leather goods, dog collars, socks and knives. Their Domain Rating is between 26 and 50.",
-      "For each shop I read the 25 strongest websites in Ahrefs that link to it with a followed link inside the main content. An AI assistant sorted the 500 links by the title, the address and the type of the page. I sell link building myself, so I am not neutral."
+      "For each shop I read the 25 strongest websites in Ahrefs that link to it with a followed link inside the main content. An AI assistant sorted the 500 links by the title, the address and the type of the page. I sell link building and [SEO for online shops](/services/ecommerce-seo/) myself, so I am not neutral."
     ],
     "blocks": [
       {

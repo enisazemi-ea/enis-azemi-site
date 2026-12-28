@@ -24,6 +24,8 @@ export const pageUpdated: Record<string, string> = {
   '/de/leistungen/linkaufbau/': '2026-12-26',
   '/services/german-link-building/': '2026-12-24',
   '/de/leistungen/linkaufbau-dach/': '2026-12-24',
+  '/services/ecommerce-seo/': '2026-12-28',
+  '/de/leistungen/e-commerce-seo/': '2026-12-28',
   '/articles/': '2026-12-28',
   '/de/artikel/': '2026-12-28',
   '/tools/': '2026-12-28',

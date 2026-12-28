@@ -16,7 +16,7 @@ export const audit = {
 export const servicesBase: L = { en: '/services/', de: '/de/leistungen/' };
 
 export interface Service {
-  key: 'audit' | 'technical' | 'onpage' | 'links' | 'german';
+  key: 'audit' | 'technical' | 'onpage' | 'links' | 'german' | 'shop';
   slug: L;
   name: L;
   // Short text for the cards on the homepage and the services overview.
@@ -616,6 +616,136 @@ export const services: Service[] = [
     ctaText: {
       en: 'Send me your website and your German target pages.',
       de: 'Senden Sie mir Ihre Website und Ihre deutschen Zielseiten.',
+    },
+  },
+  {
+    key: 'shop',
+    slug: { en: 'ecommerce-seo', de: 'e-commerce-seo' },
+    name: { en: 'Ecommerce SEO', de: 'SEO für Onlineshops' },
+    card: {
+      en: 'For online shops: category pages, filter addresses, products that sell out, and links that point to the pages you sell from.',
+      de: 'Für Onlineshops: Kategorieseiten, Filteradressen, ausverkaufte Produkte und Links auf die Seiten, über die Sie verkaufen.',
+    },
+    seoTitle: {
+      en: 'Ecommerce SEO Consultant for Small Online Shops | Enis Azemi',
+      de: 'E-Commerce-SEO vom Freelancer für Onlineshops | Enis Azemi',
+    },
+    seoDesc: {
+      en: 'Freelance ecommerce SEO consultant: category pages, filters, sold out products and links to the pages that sell. From $500 a month, or start with a $150 audit.',
+      de: 'E-Commerce-SEO vom Freelancer: Kategorieseiten, Filter, ausverkaufte Produkte und Links auf Seiten, die verkaufen. Ab 500 $ im Monat oder ab 150 $ als Audit.',
+    },
+    kicker: { en: 'Ecommerce SEO consultant', de: 'E-Commerce-SEO' },
+    h1: { en: 'Get your category pages found, not only your shop name.', de: 'Damit Kunden Ihre Kategorien finden, nicht nur Ihren Shopnamen.' },
+    lead: {
+      en: 'I am Enis Azemi, a freelance SEO consultant. For online shops I sort out which pages Google should show, improve the category pages that customers search for, and build links to them. One person does the work, and every task is in a sheet you can open.',
+      de: 'Ich bin Enis Azemi, freiberuflicher SEO-Spezialist. Für Onlineshops kläre ich, welche Seiten Google zeigen soll, verbessere die Kategorieseiten, nach denen Kunden suchen, und baue Links auf diese Seiten auf. Eine Person macht die Arbeit, und jede Aufgabe steht in einer Tabelle, die Sie öffnen können.',
+    },
+    stats: [
+      { value: '34', label: { en: 'links placed for nine online shops, 2022 to 2024', de: 'platzierte Links für neun Onlineshops, 2022 bis 2024' } },
+      { value: '26', label: { en: 'of them to a category or product page', de: 'davon auf eine Kategorie- oder Produktseite' } },
+      { value: '500', label: { en: 'links of small shops read for my own study', de: 'Links kleiner Shops für meine eigene Studie gelesen' } },
+    ],
+    getTitle: { en: 'What I work on in a shop', de: 'Woran ich in einem Shop arbeite' },
+    get: [
+      { en: 'Category pages: one search for each category, with a title, a heading and a short text that helps people choose', de: 'Kategorieseiten: eine Suchanfrage pro Kategorie, mit Titel, Überschrift und einem kurzen Text, der bei der Auswahl hilft' },
+      { en: 'Filters and sorting: which addresses Google may crawl, and which it should skip ([Google on filter addresses](https://developers.google.com/crawling/docs/faceted-navigation))', de: 'Filter und Sortierung: welche Adressen Google crawlen soll und welche nicht ([Google zu Filteradressen](https://developers.google.com/crawling/docs/faceted-navigation?hl=de))' },
+      { en: 'Products that are sold out or gone: keep, redirect or remove, with one rule for the whole shop', de: 'Ausverkaufte oder eingestellte Produkte: behalten, weiterleiten oder entfernen, mit einer Regel für den ganzen Shop' },
+      { en: 'Variants and copies: the same product in several colors, sizes or categories, with one main address', de: 'Varianten und Kopien: dasselbe Produkt in mehreren Farben, Größen oder Kategorien, mit einer Hauptadresse' },
+      { en: 'Internal links from guides to categories and from categories to products', de: 'Interne Links von Ratgebern zu Kategorien und von Kategorien zu Produkten' },
+      { en: 'Product data for Google: price, availability and reviews in the markup, only what the page really shows', de: 'Produktdaten für Google: Preis, Verfügbarkeit und Bewertungen im Markup, nur was die Seite wirklich zeigt' },
+      { en: '[Links from articles, gift guides and roundups](/articles/ecommerce-link-building/) to the pages that sell', de: '[Links aus Artikeln, Geschenklisten und Vergleichen](/articles/ecommerce-link-building/) auf die Seiten, die verkaufen' },
+    ],
+    stepsTitle: { en: 'How it works', de: 'So läuft es ab' },
+    steps: [
+      {
+        title: { en: 'Check', de: 'Prüfung' },
+        text: {
+          en: 'A crawl in Ahrefs shows how many addresses your shop has and how many of them are categories, products and filters. With Search Console access I compare that with what Google has in its index.',
+          de: 'Ein Crawl in Ahrefs zeigt, wie viele Adressen Ihr Shop hat und wie viele davon Kategorien, Produkte und Filter sind. Mit Zugriff auf die Search Console vergleiche ich das mit dem, was Google im Index hat.',
+        },
+      },
+      {
+        title: { en: 'Pick', de: 'Auswahl' },
+        text: {
+          en: 'We choose the categories with demand and margin. You know the margin, I bring the searches and what stands on page one today.',
+          de: 'Wir wählen die Kategorien mit Nachfrage und Marge. Die Marge kennen Sie, ich bringe die Suchanfragen und was heute auf Seite eins steht.',
+        },
+      },
+      {
+        title: { en: 'Fix', de: 'Umsetzung' },
+        text: {
+          en: 'I prepare the changes for each page, and you approve the wording before it goes live. Technical points go to you or your developer with the exact address and the exact change.',
+          de: 'Ich bereite die Änderungen für jede Seite vor, und Sie geben die Formulierungen frei, bevor sie live gehen. Technische Punkte erhalten Sie oder Ihr Entwickler mit genauer Adresse und genauer Änderung.',
+        },
+      },
+      {
+        title: { en: 'Links', de: 'Links' },
+        text: {
+          en: 'You approve each website before I write to it. Every live link is in your sheet with its anchor text, target page and Domain Rating.',
+          de: 'Sie geben jede Website frei, bevor ich sie anschreibe. Jeder Live-Link steht mit Ankertext, Zielseite und Domain Rating in Ihrer Tabelle.',
+        },
+      },
+    ],
+    proofTitle: { en: 'What I have done for shops', de: 'Was ich für Shops gemacht habe' },
+    proof: {
+      en: 'My link record from 2022 to 2024 has 34 links for nine online shops. 26 of them go to a category or a product page. In [my study of 500 links of 20 small shops](/articles/ecommerce-link-building/) that is true for 37% of the links, most of the others go to the homepage. I do not name the shops here. The two case studies below are not shops, but they show the same technical work and the same link work.',
+      de: 'Meine Linkliste von 2022 bis 2024 enthält 34 Links für neun Onlineshops. 26 davon führen auf eine Kategorie- oder Produktseite. In [meiner Studie über 500 Links von 20 kleinen Shops (EN)](/articles/ecommerce-link-building/) gilt das für 37 % der Links, die meisten anderen führen auf die Startseite. Die Shops nenne ich hier nicht. Die beiden Fallstudien unten sind keine Shops, zeigen aber dieselbe technische Arbeit und denselben Linkaufbau.',
+    },
+    cases: ['technical-seo-home-buyer', 'qr-code-saas'],
+    extra: {
+      title: { en: 'When a shop does not need a consultant', de: 'Wann ein Shop keinen Berater braucht' },
+      text: [
+        {
+          en: 'If your shop has 20 products and opened last month, spend the money on photos, prices and reviews first. A one-time [SEO audit](/services/seo-audit/) is enough to find technical mistakes.',
+          de: 'Wenn Ihr Shop 20 Produkte hat und letzten Monat eröffnet wurde, investieren Sie zuerst in Fotos, Preise und Bewertungen. Ein einmaliges [SEO-Audit](/de/leistungen/seo-audit/) reicht, um technische Fehler zu finden.',
+        },
+        {
+          en: 'Monthly work makes sense when people already search for what your categories offer, and other shops of your size stand on page one. Put your average order and your margin into the [SEO ROI calculator](/tools/seo-roi-calculator/) before you decide: it shows how many extra orders a month the work has to bring.',
+          de: 'Monatliche Arbeit lohnt sich, wenn Menschen bereits nach dem suchen, was Ihre Kategorien bieten, und andere Shops Ihrer Größe auf Seite eins stehen. Tragen Sie Ihren durchschnittlichen Bestellwert und Ihre Marge in den [ROI-Rechner (EN)](/tools/seo-roi-calculator/) ein, bevor Sie entscheiden: Er zeigt, wie viele zusätzliche Bestellungen im Monat die Arbeit bringen muss.',
+        },
+      ],
+    },
+    faq: [
+      {
+        q: { en: 'What does an ecommerce SEO consultant cost?', de: 'Was kostet E-Commerce-SEO beim Freelancer?' },
+        a: {
+          en: 'With me, work on the shop itself is $500 a month. With link outreach on top it is $1,000 a month, and link building alone is $600 a month for about four live links, plus any publisher fees. The audit costs $150 or $300 once. All prices are on the [pricing page](/pricing/).',
+          de: 'Bei mir kostet die Arbeit am Shop selbst 500 $ im Monat. Mit Link-Outreach sind es 1.000 $ im Monat, Linkaufbau allein kostet 600 $ im Monat für etwa vier Live-Links, zuzüglich möglicher Gebühren der Websites. Das Audit kostet einmalig 150 $ oder 300 $. Alle Preise stehen auf der [Preisseite](/de/preise/).',
+        },
+      },
+      {
+        q: { en: 'Does my shop system matter?', de: 'Spielt mein Shopsystem eine Rolle?' },
+        a: {
+          en: 'Yes, because each system decides how free you are with addresses, filters and markup. Tell me the system in your first message. I then say which changes you can make in the settings and which need a developer.',
+          de: 'Ja, denn jedes System gibt vor, wie frei Sie bei Adressen, Filtern und Markup sind. Nennen Sie mir das System in der ersten Nachricht. Ich sage Ihnen dann, welche Änderungen Sie in den Einstellungen machen können und wofür Sie einen Entwickler brauchen.',
+        },
+      },
+      {
+        q: { en: 'Should I write long texts for every category?', de: 'Brauche ich lange Texte auf jeder Kategorieseite?' },
+        a: {
+          en: 'No. A few sentences that help people choose are better than 800 words under the products. Longer answers belong in a guide that links to the category.',
+          de: 'Nein. Ein paar Sätze, die bei der Auswahl helfen, sind besser als 800 Wörter unter den Produkten. Längere Antworten gehören in einen Ratgeber, der auf die Kategorie verlinkt.',
+        },
+      },
+      {
+        q: { en: 'Do you write product descriptions?', de: 'Schreiben Sie Produktbeschreibungen?' },
+        a: {
+          en: 'Not for a whole catalog. I show which products need their own text, for example because many shops use the same text of the manufacturer, and give you an outline for them.',
+          de: 'Nicht für einen ganzen Katalog. Ich zeige, welche Produkte einen eigenen Text brauchen, zum Beispiel weil viele Shops denselben Herstellertext nutzen, und gebe Ihnen eine Gliederung dafür.',
+        },
+      },
+      {
+        q: { en: 'Do you guarantee rankings or sales?', de: 'Garantieren Sie Rankings oder Umsatz?' },
+        a: {
+          en: 'No. Nobody can guarantee a position in Google. What you can hold me to is the work: which pages are improved, which links are live and what changed in Search Console.',
+          de: 'Nein. Niemand kann eine Position bei Google garantieren. Festhalten können Sie mich an der Arbeit: welche Seiten verbessert sind, welche Links live sind und was sich in der Search Console geändert hat.',
+        },
+      },
+    ],
+    ctaTitle: { en: 'Send me your shop.', de: 'Senden Sie mir Ihren Shop.' },
+    ctaText: {
+      en: 'Add the two categories that matter most to you. I will answer with what stands in the way first.',
+      de: 'Nennen Sie die zwei Kategorien, die Ihnen am wichtigsten sind. Ich antworte mit dem, was zuerst im Weg steht.',
     },
   },
 ];
