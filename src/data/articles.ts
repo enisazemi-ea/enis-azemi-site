@@ -44,6 +44,1270 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    "slug": "local-seo-cost",
+    "title": "Local SEO Cost: 12 Smallest Monthly Plans Compared",
+    "description": "What does local SEO cost? The smallest plan at 12 providers with a public price, what you can count in it, and which part you only need to pay for once.",
+    "date": "2026-12-28",
+    "tag": "SEO costs",
+    "minutes": 6,
+    "share": "/articles/local-seo-cost-share.png",
+    "caseSlug": "technical-seo-home-buyer",
+    "caseLabel": "A client project with city pages",
+    "service": "technical",
+    "sources": [
+      {
+        "label": "Google Business Profile Help: Tips to improve your local ranking",
+        "url": "https://support.google.com/business/answer/7091"
+      },
+      {
+        "label": "BrightLocal: price of single citations",
+        "url": "https://www.brightlocal.com/citation-builder/"
+      },
+      {
+        "label": "Ahrefs: SEO pricing, survey of 439 people",
+        "url": "https://ahrefs.com/blog/seo-pricing/"
+      },
+      {
+        "label": "SEO Bandwagon: price pages of 653 local SEO agencies in the US",
+        "url": "https://seobandwagon.com/seo-services/local-seo-monthly-service-packages"
+      }
+    ],
+    "lead": "The smallest monthly local SEO plan costs between $199 and $750 at twelve providers that publish a price. Six of them ask less than $400, the other six ask $497 or more. I read all twelve pages on one day, 28 December 2026.",
+    "intro": [
+      "Part of the work in these plans is done once. That is the point most price pages leave out, and further down there is a sum that shows how much it is worth.",
+      "I sell monthly SEO myself, so I am not neutral. My own plan covers technical and on-page work for a website and not the Google Business Profile, so it is not in this table. An AI assistant collected the prices from the pages of the providers."
+    ],
+    "blocks": [
+      {
+        "h": "What the Smallest Local SEO Plan Costs",
+        "image": {
+          "src": "/articles/local-seo-cost",
+          "width": 2000,
+          "height": 1678,
+          "phone": {
+            "width": 1120,
+            "height": 2198
+          },
+          "alt": "Bar chart of the smallest monthly local SEO plan at twelve providers: Your Firm Growth 199 dollars, SEO Bandwagon 249 dollars, Affordable SEO Services 299 dollars, Mainstreethost 299 dollars, Nexalit 350 dollars, W3era 399 dollars, SEOTechPro 497 dollars, BrightLocal 499 dollars, Contractor SEO 499 dollars, SEO Ninja 499 dollars, SEO Monthly Package 649 dollars, HouseCall SEO 750 dollars.",
+          "caption": "List prices for one location, 28 December 2026. Mainstreethost shows its price for yearly billing."
+        }
+      },
+      {
+        "h": "12 Local SEO Packages Compared",
+        "table": {
+          "wide": true,
+          "head": [
+            "Provider",
+            "Contract",
+            "What you can count",
+            "Price"
+          ],
+          "rows": [
+            [
+              "[Your Firm Growth](https://yourfirmgrowth.com/local-seo-packages/)",
+              "No yearly contract",
+              "20 citations, 5 pages improved",
+              "$199"
+            ],
+            [
+              "[SEO Bandwagon](https://seobandwagon.com/seo-services/local-seo-monthly-service-packages)",
+              "Month to month",
+              "Software agents do the work, you approve it",
+              "$249"
+            ],
+            [
+              "[Affordable SEO Services](https://theaffordableseoservices.com/local-seo-services/)",
+              "Month to month, 30 days notice",
+              "No number next to the price",
+              "$299"
+            ],
+            [
+              "[Mainstreethost](https://mainstreethost.com/marketing/local-seo-service/)",
+              "Billed yearly",
+              "No number next to the price",
+              "$299"
+            ],
+            [
+              "[Nexalit](https://nexalitservices.com/local-seo-packages)",
+              "Not stated",
+              "2 posts, 2 pages improved, 5 citations a month",
+              "$350"
+            ],
+            [
+              "[W3era](https://www.w3era.com/seo/pricing/local-seo-packages/)",
+              "Monthly, quarterly or yearly",
+              "No number next to the price",
+              "$399"
+            ],
+            [
+              "[SEOTechPro](https://seotechpro.com/pricing/)",
+              "Month to month",
+              "4 posts a month, 25 citations, 2 pages improved",
+              "$497"
+            ],
+            [
+              "[BrightLocal](https://www.brightlocal.com/local-seo-services/)",
+              "Not stated",
+              "Profile and content plan, your own team builds the pages",
+              "$499"
+            ],
+            [
+              "[Contractor SEO](https://www.contractor-seo.com/pricing/)",
+              "Month to month",
+              "2 new pages a month",
+              "$499"
+            ],
+            [
+              "[SEO Ninja](https://www.seoninja.com/pricing-plans/local-seo-pricing/)",
+              "Month to month",
+              "6 posts a month, 25 citations",
+              "$499"
+            ],
+            [
+              "[SEO Monthly Package](https://seomonthlypackage.com/)",
+              "3 months, then monthly",
+              "1 article and 3 pages improved a month, 10 citations",
+              "$649"
+            ],
+            [
+              "[HouseCall SEO](https://housecallseo.com/affordable-seo-for-contractors/)",
+              "Month to month",
+              "2 articles or 1 page, and 5 links a month",
+              "$750"
+            ]
+          ]
+        },
+        "p": [
+          "A citation is an entry with your name, address and phone number in a directory. A post is a short update in your Google Business Profile. \"Not stated\" means that I did not find it on the page with the price."
+        ]
+      },
+      {
+        "h": "Why Averages Show a Higher Price",
+        "p": [
+          "The survey by Ahrefs puts local SEO at $1,557 a month on average, and at about $1,150 for freelancers. SEO Bandwagon looked at the price pages of 653 local SEO agencies in August 2026. About nine in ten publish no price. Among the 33 with a monthly SEO price, the middle one is $1,199.",
+          "My twelve numbers are lower for two reasons. I only took the smallest plan of each provider, and these pages are written for small businesses with one location. If you get an offer for $1,200 a month, it is not unusual. It should just contain more than the plans in this table."
+        ]
+      },
+      {
+        "h": "Citations Are Paid Once, Not Every Month",
+        "p": [
+          "Five of the twelve plans name a number of citations. BrightLocal sells single citations from $3.20 each, paid once. So 25 citations are worth about $80, and 10 are worth $32.",
+          "The same is true for the first set-up of the profile. SEOTechPro sells it on its own for $297, once. Both together come to $377:"
+        ]
+      },
+      {
+        "table": {
+          "head": [
+            "What you buy",
+            "First year"
+          ],
+          "rows": [
+            [
+              "Profile set-up and 25 citations, once",
+              "$377"
+            ],
+            [
+              "Smallest plan in the table, $199 a month",
+              "$2,388"
+            ],
+            [
+              "Plan for $499 a month",
+              "$5,988"
+            ],
+            [
+              "Plan for $750 a month",
+              "$9,000"
+            ]
+          ]
+        },
+        "p": [
+          "This does not make the plans a bad deal. They also contain work that repeats: posts, new pages, articles, links and reviews. But it gives you the most useful question of all: what exactly happens in month six, when the profile is finished and the citations are placed?"
+        ]
+      },
+      {
+        "h": "What 90 Directories Taught Me",
+        "p": [
+          "In December I tried to list my own website in [90 directories](/articles/seo-directories-tested/). After two days, 17 entries were live, and 4 of them had a followed link. The rest wanted a review, a password, a phone call or money.",
+          "So 25 finished citations are real work, and a much higher number within a month deserves a second look. Ask for the list of addresses at the end, not for the number."
+        ]
+      },
+      {
+        "h": "What No Local SEO Plan Can Sell You",
+        "p": [
+          "Google names three factors for local results: relevance, distance and prominence. Distance is how far your business is from the person who searches. Nobody can change that with a monthly fee.",
+          "Google also writes that there is no way to request or pay for a better local ranking. A plan pays for the work of a person. It does not buy a place on the map, so a guaranteed position is a reason to stop reading."
+        ]
+      },
+      {
+        "h": "What You Can Do Yourself for Free",
+        "ordered": true,
+        "list": [
+          "Claim and verify your Google Business Profile, and choose the main category that fits best.",
+          "Fill in every field: hours, holidays, services, phone number, website.",
+          "Add your own photos, and new ones a few times a year.",
+          "Ask every customer for a review, with a direct link, and answer all of them.",
+          "Write the same name, address and phone number on your website.",
+          "Give every service its own page on your website."
+        ],
+        "p": [
+          "None of this needs an agency. I made a [checklist with 12 points for the profile](https://business-profile-checklist.simdif.com/). For the pages on your website, the [free SEO check](/tools/website-check/) tests 15 points without a sign-up."
+        ]
+      },
+      {
+        "h": "Which Budget Fits",
+        "table": {
+          "wide": true,
+          "head": [
+            "Your situation",
+            "Reason",
+            "Start with"
+          ],
+          "rows": [
+            [
+              "Profile is empty or not verified",
+              "It costs nothing but time",
+              "Do it yourself"
+            ],
+            [
+              "Profile is good, website is not",
+              "The problem is not local",
+              "One audit"
+            ],
+            [
+              "One location, few competitors",
+              "Little work repeats",
+              "Set-up once"
+            ],
+            [
+              "Several services or cities",
+              "New pages are needed each month",
+              "Monthly plan"
+            ],
+            [
+              "Strong competitors with many reviews",
+              "Links and content take months",
+              "Monthly plan"
+            ]
+          ]
+        },
+        "p": [
+          "If you do not know where the problem is, a [single audit](/services/seo-audit/) is cheaper than the first month of most plans here. If you sell outside one town, compare the [general SEO packages](/articles/seo-packages-small-business/) too."
+        ]
+      },
+      {
+        "h": "How Many Customers Pay for It?",
+        "p": [
+          "Divide the monthly price by what you earn with one order, after your costs. An example: a plan for $499 and a profit of $80 for each order. You need seven extra orders a month before the plan earns anything.",
+          "For a roofer, one order can pay for several months. For a barber it takes many haircuts, so the free list above should come first. The [ROI calculator](/tools/seo-roi-calculator/) does the sum month by month."
+        ]
+      },
+      {
+        "h": "Questions to Ask Before You Sign",
+        "ordered": true,
+        "list": [
+          "What happens in month one, and what happens in month six?",
+          "Which directories do you use, and do I get the addresses?",
+          "Who owns the Google Business Profile and the new pages when I leave?",
+          "How many new pages do you write, and who approves them?",
+          "How do you ask for reviews? Paid or invented reviews break the rules of Google.",
+          "What is the price for a second location?",
+          "How do you measure calls and requests, not only positions?"
+        ]
+      },
+      {
+        "h": "What This Comparison Does Not Prove",
+        "p": [
+          "I did not buy any of the plans, and I do not rank them. The providers came up in web searches for local SEO prices. A number of posts or pages says nothing about their quality.",
+          "Prices change, so read the page of the provider on the day you decide. For links alone, I compared [ten link building packages](/articles/link-building-packages-compared/) in the same way."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "seo-packages-small-business",
+    "title": "SEO Packages for Small Business: 13 Smallest Plans",
+    "description": "I read the smallest monthly SEO package at 13 providers. The table shows price, contract and what you can count, and one simple division shows the rest.",
+    "date": "2026-12-28",
+    "tag": "SEO costs",
+    "minutes": 6,
+    "share": "/articles/seo-packages-share.png",
+    "caseSlug": "technical-seo-home-buyer",
+    "caseLabel": "A client project with the full scope",
+    "service": "technical",
+    "sources": [
+      {
+        "label": "WebFX: SEO pricing, hourly rates for consulting",
+        "url": "https://www.webfx.com/seo/pricing/"
+      },
+      {
+        "label": "Google Search Central: Spam policies, link spam",
+        "url": "https://developers.google.com/search/docs/essentials/spam-policies#link-spam"
+      }
+    ],
+    "lead": "The smallest monthly SEO package costs between $149 and $2,900 at thirteen providers that publish their price, and the middle price is $299. I read all pages on one day, 28 December 2026. What stands behind the price differs far more than the price itself.",
+    "intro": [
+      "I sell monthly SEO myself, so I am not neutral. Every price below links to its source, and my own plan stands in the same table, including one thing that my page does not say either.",
+      "An AI assistant collected the prices from the pages of the providers. They are list prices for one website, and I only compared the smallest monthly plan of each provider."
+    ],
+    "blocks": [
+      {
+        "h": "The Price of the Smallest Package",
+        "image": {
+          "src": "/articles/seo-packages",
+          "width": 2000,
+          "height": 1780,
+          "phone": {
+            "width": 1120,
+            "height": 2340
+          },
+          "alt": "Bar chart of the smallest monthly SEO package at thirteen providers: Mainstreethost 149 dollars, SEOTonic 189, WebSEOTrends 199, Affordable SEO Services, Expert SEO Freelance, SEO Specialist USA and The Ranking Store 299 each, Aazz Agency and Third Marble Marketing 499 each, SEO Ninja 599, Elsner 749, ECOSIRE 1,499, WebFX 2,900.",
+          "caption": "List prices from the provider pages, 28 December 2026. Mainstreethost shows its price for yearly billing."
+        }
+      },
+      {
+        "h": "13 SEO Packages Compared",
+        "table": {
+          "wide": true,
+          "head": [
+            "Provider",
+            "Contract",
+            "What you can count",
+            "Price"
+          ],
+          "rows": [
+            [
+              "[Mainstreethost](https://www.mainstreethost.com/seo-packages/)",
+              "Billed yearly",
+              "No number on the page",
+              "$149"
+            ],
+            [
+              "[SEOTonic](https://www.seotonic.com/packages/)",
+              "Not stated",
+              "10 keywords, 1 blog post",
+              "$189"
+            ],
+            [
+              "[WebSEOTrends](https://webseotrends.com/seo-packages/)",
+              "Month to month",
+              "Up to 15 keywords",
+              "$199"
+            ],
+            [
+              "[Affordable SEO Services](https://theaffordableseoservices.com/affordable-seo-packages/)",
+              "Month to month, 30 days notice",
+              "Up to 5 pages, 5 to 8 keywords",
+              "$299"
+            ],
+            [
+              "[Expert SEO Freelance](https://expertseofreelance.com/fixed-price-seo-packages)",
+              "Month to month",
+              "5 to 10 pages, 1 post, 5 citations, 15 links",
+              "$299"
+            ],
+            [
+              "[SEO Specialist USA](https://www.seospecialistusa.com/seo-packages/)",
+              "Not stated",
+              "4 articles, 2 to 3 new pages, 5 to 10 page updates, 30 to 40 links",
+              "$299"
+            ],
+            [
+              "[The Ranking Store](https://therankingstore.com/affordable-seo-packages/)",
+              "Month to month",
+              "Up to 10 keywords",
+              "$299"
+            ],
+            [
+              "[Aazz Agency](https://aazzagency.com/pricing/seo-pricing)",
+              "Not stated",
+              "Up to 10 keywords",
+              "$499"
+            ],
+            [
+              "[Third Marble Marketing](https://www.thirdmarblemarketing.com/seo-packages)",
+              "No long contract",
+              "No number on the page",
+              "$499"
+            ],
+            [
+              "[SEO Ninja](https://www.seoninja.com/pricing-plans/)",
+              "Cancel anytime",
+              "15 pages, 4 posts, 15 links, 10 keywords",
+              "$599"
+            ],
+            [
+              "[Elsner](https://www.elsner.com/seo-packages/)",
+              "Not stated",
+              "2 blog posts, 2 guest posts, 4 other texts, 15 keywords",
+              "$749"
+            ],
+            [
+              "[ECOSIRE](https://ecosire.com/services/seo/pricing)",
+              "Month to month",
+              "Up to 30 pages a month",
+              "$1,499"
+            ],
+            [
+              "[WebFX](https://www.webfx.com/seo/services/)",
+              "6 months",
+              "2 pieces of content or links a month",
+              "$2,900"
+            ],
+            [
+              "[My own plan](/pricing/)",
+              "Not stated",
+              "Every task in a shared sheet",
+              "$500"
+            ]
+          ]
+        },
+        "p": [
+          "\"Not stated\" means that I did not find it on the page with the price. It can stand somewhere else or in the contract.",
+          "My plan has the same gap that I found at four others: my page does not say how long you are bound. It also gives no number of pages. It pays for technical fixes and on-page work, and [links are a separate package](/services/link-building/)."
+        ]
+      },
+      {
+        "h": "Keywords Are Not Work",
+        "p": [
+          "Eight of the thirteen describe their smallest plan with a number of keywords, from 5 to 100. For three of them it is the only number.",
+          "A keyword is a word somebody watches. It does not say how many pages are changed, who writes the text or how many hours go into it. Ten keywords can mean ten rewritten pages or one report with ten lines.",
+          "So ask what happens on the website each month. \"Up to 5 pages\" is a small promise, but you can check it. That makes it worth more than \"15 keywords\"."
+        ]
+      },
+      {
+        "h": "Divide the Price by the Work",
+        "table": {
+          "head": [
+            "Smallest plan",
+            "Pieces a month",
+            "Per piece"
+          ],
+          "rows": [
+            [
+              "SEO Specialist USA, $299",
+              "41 to 57",
+              "$5 to $7"
+            ],
+            [
+              "Expert SEO Freelance, $299",
+              "21",
+              "$14"
+            ],
+            [
+              "SEO Ninja, $599",
+              "19",
+              "$32"
+            ],
+            [
+              "WebFX, $2,900",
+              "2",
+              "$750"
+            ]
+          ]
+        },
+        "p": [
+          "A piece is one article, page, page update, directory entry or link. For WebFX, the $750 is the value that its own page gives for one piece. The other three are the price divided by the pieces, and they come out too high, because the same price also has to pay for research, technical work and the report.",
+          "I left the 15 optimized pages of SEO Ninja and the 5 to 10 of Expert SEO Freelance out of the division, because the pages do not say clearly whether that is a monthly number.",
+          "Now compare that with the market for links alone. In [ten link building packages](/articles/link-building-packages-compared/) that I read two days earlier, the cheapest link cost $131. A link for $7 is a different product. Directory entries and profile pages can cost that little. A link in an article on a website with real readers does not."
+        ]
+      },
+      {
+        "h": "What $299 Pays For in Hours",
+        "p": [
+          "WebFX writes that SEO consulting costs $75 to $200 an hour. I collected [the public hourly rates of SEO freelancers](/articles/seo-freelance-rates/) separately. At that rate, $299 buys between one and a half and four hours a month.",
+          "That is enough for a small job done well: fix the titles on a few pages, repair broken links, look at Search Console and write down what changed. It is not enough for four articles, three new pages and forty links.",
+          "When a plan promises that much for that price, there are three explanations: the hours cost far less than in the United States, software does the work, or the pieces are very small. None of the three is a secret you should have to guess, so ask."
+        ]
+      },
+      {
+        "h": "When Software Builds the Links",
+        "p": [
+          "One of the thirteen describes packages in which software automates the texts and \"Tier 1 and Tier 2 link networks\". Google lists \"using automated programs or services to create links to your site\" as an example of link spam in its policies.",
+          "I do not know what that does to a single website. I do know that the owner carries the risk, not the seller. If a plan includes links, ask for the addresses of the links from last month before you sign."
+        ]
+      },
+      {
+        "h": "What a Small Business Package Should Contain",
+        "list": [
+          "A first check of the website, so that the work starts with real problems.",
+          "Technical fixes that are done, not only listed.",
+          "A named number of pages that change each month.",
+          "Access to Search Console in your own account.",
+          "A list of finished tasks, not only a chart.",
+          "One person you can ask."
+        ],
+        "p": [
+          "Links and new articles can wait until the first five are in place. If you do not know yet whether you need a monthly plan at all, a [single audit](/services/seo-audit/) is cheaper: it shows whether there is work for one week or for one year. What an [SEO audit costs](/articles/seo-audit-cost/) at eleven providers is in its own table. And the [ROI calculator](/tools/seo-roi-calculator/) shows how many extra orders a monthly price needs before it pays off."
+        ]
+      },
+      {
+        "h": "Package, Retainer or Single Project?",
+        "table": {
+          "head": [
+            "You buy",
+            "What is fixed",
+            "Fits when"
+          ],
+          "rows": [
+            [
+              "Package",
+              "Price and list of work",
+              "Small site"
+            ],
+            [
+              "SEO retainer",
+              "Price and time, the work changes",
+              "Site keeps changing"
+            ],
+            [
+              "Project",
+              "Price and end date",
+              "One known problem"
+            ]
+          ]
+        },
+        "p": [
+          "An SEO retainer is a monthly fee for a person's time and attention. The list of work is agreed on each month and not on a price page. Many providers use both words for the same thing, so read what is fixed and not what it is called.",
+          "The risk is different. With a package you may get pages you do not need. With a retainer you may pay for a quiet month. A short list of finished tasks every month protects you in both cases."
+        ]
+      },
+      {
+        "h": "Questions to Ask Before You Sign",
+        "ordered": true,
+        "list": [
+          "Which pages will you change in the first month?",
+          "Who does the work, and how many hours is that?",
+          "What do you count as a link, and can I see five from last month?",
+          "How long am I bound, and what is the notice period?",
+          "Do the texts, the accounts and the links stay with me when I leave?",
+          "Which costs come on top?"
+        ]
+      },
+      {
+        "h": "What This Comparison Does Not Prove",
+        "p": [
+          "A price page says nothing about the quality of the work. I did not buy any of the thirteen plans, and I do not rank them. I picked them because they came up in web searches about SEO packages and because they publish a price.",
+          "Agencies with large clients rarely publish prices, so they are missing here. Prices change as well. Check the page of the provider on the day you buy."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "seo-audit-cost",
+    "title": "SEO Audit Cost: 11 Public Prices from $349 to $2,500",
+    "description": "I read the prices of 11 SEO audits on one day. The table shows price, delivery time and call for each, and what you pay when the site gets larger.",
+    "date": "2026-12-28",
+    "tag": "SEO costs",
+    "minutes": 6,
+    "share": "/articles/audit-share.png",
+    "caseSlug": "technical-seo-home-buyer",
+    "caseLabel": "A client project that started with an audit",
+    "service": "audit",
+    "sources": [
+      {
+        "label": "WebFX: SEO audit pricing, survey of 250 US businesses",
+        "url": "https://www.webfx.com/seo/pricing/how-much-does-seo-audit-cost/"
+      },
+      {
+        "label": "Neil Patel: SEO audit pricing",
+        "url": "https://neilpatel.com/blog/seo-audit-pricing/"
+      },
+      {
+        "label": "Expert Market: SEO audit cost",
+        "url": "https://www.expertmarket.com/seo-services/seo-audit-cost"
+      }
+    ],
+    "lead": "The smallest SEO audit costs between $349 and $2,500 at eleven providers that publish their price, and the middle price is $500. I read all pages on one day, 27 December 2026. What you pay above that depends mostly on the size of the website.",
+    "intro": [
+      "I sell audits myself, so I am not neutral. Every price below links to its source, and my own offer stands in the same table, with what it leaves out.",
+      "An AI assistant collected the prices from the pages of the providers. They are list prices for one website, paid once."
+    ],
+    "blocks": [
+      {
+        "h": "The Price of the Smallest Audit",
+        "image": {
+          "src": "/articles/audit-prices",
+          "width": 2000,
+          "height": 1576,
+          "phone": {
+            "width": 1120,
+            "height": 1982
+          },
+          "alt": "Bar chart of the smallest SEO audit at eleven providers: QC Webworks 349 dollars, SEO Freelancer Guru 499, Loganix, Mohsin Ali, WDC Tampa and Reliablesoft 500 each, CRO.media 699, Sarhan Digital 750, Audit Content 997, SEOSkit 999, Corey Fox 2,500.",
+          "caption": "List prices from the provider pages, 27 December 2026. CRO.media and Corey Fox audit Shopify shops."
+        }
+      },
+      {
+        "h": "11 SEO Audits Compared",
+        "table": {
+          "wide": true,
+          "head": [
+            "Provider",
+            "Next size",
+            "Smallest audit",
+            "Delivery in days"
+          ],
+          "rows": [
+            [
+              "[QC Webworks](https://qcwebworks.com/services-seo-audit/)",
+              "$1,200 with fixes",
+              "$349",
+              "5"
+            ],
+            [
+              "[SEO Freelancer Guru](https://seofreelancerguru.com/seo-audit-consultant/)",
+              "$999, 500 URLs",
+              "$499, 100 URLs",
+              "Not stated"
+            ],
+            [
+              "[Loganix](https://loganix.com/seo-audits/)",
+              "$750",
+              "$500",
+              "10"
+            ],
+            [
+              "[Mohsin Ali](https://mohsinali.co/audits/)",
+              "One size",
+              "$500",
+              "7"
+            ],
+            [
+              "[WDC Tampa](https://webdesigncompanytampa.org/services/seo-audit/)",
+              "One size",
+              "$500",
+              "5"
+            ],
+            [
+              "[Reliablesoft](https://www.reliablesoft.net/seo-audit-services/)",
+              "Quote",
+              "From $500",
+              "About 14"
+            ],
+            [
+              "[CRO.media](https://cro.media/shopify-seo-audit/)",
+              "One size",
+              "$699, Shopify",
+              "1"
+            ],
+            [
+              "[Sarhan Digital](https://sarhandigital.com/services/seo-audit/)",
+              "One size",
+              "$750",
+              "7 to 10"
+            ],
+            [
+              "[Audit Content](https://audit-content.com/services/seo-audit)",
+              "One size",
+              "$997",
+              "14"
+            ],
+            [
+              "[SEOSkit](https://seoskit.com/packages/seo-audit)",
+              "$1,999, 500 pages",
+              "$999, 100 pages",
+              "5 to 7"
+            ],
+            [
+              "[Corey Fox](https://coreyfox.com/shopify-seo-services/)",
+              "One size",
+              "$2,500, Shopify",
+              "10"
+            ],
+            [
+              "[My own audit](/services/seo-audit/)",
+              "One size",
+              "$150 public, $300 private",
+              "2"
+            ]
+          ]
+        },
+        "p": [
+          "Most providers count business days. \"One size\" means that the page shows one audit. A larger one may still exist on request. CRO.media shows its $699 next to a higher price of $1,899.",
+          "My audit is cheaper because it is smaller: up to 25 pages checked by hand, a crawl of the whole site in Ahrefs, and five slides with an action plan. It does not contain a list of every problem on every page. The $150 version may be published on this site as an example, the $300 version stays private."
+        ]
+      },
+      {
+        "h": "What a Larger Website Costs",
+        "p": [
+          "Two of the eleven publish a price for each size, and the difference is large. SEO Freelancer Guru charges $499 for 100 URLs, $999 for 500 and $2,500 for 2,500. SEOSkit charges $999 for up to 100 pages, $1,999 for up to 500 and $5,999 for up to 1,000.",
+          "So the same website with 100 pages costs $499 at one and $999 at the other. The larger package also contains more than a longer list: backlinks, competitors, log files or months of support. Compare the contents before you compare the price per page.",
+          "Before you pay for size, count the templates and not the pages. A shop with 5,000 products often has five or six page types, and a mistake in one of them shows up on all of its pages."
+        ]
+      },
+      {
+        "h": "What the Price Guides Say",
+        "table": {
+          "head": [
+            "Guide",
+            "Price range"
+          ],
+          "rows": [
+            [
+              "[WebFX](https://www.webfx.com/seo/pricing/how-much-does-seo-audit-cost/)",
+              "$101 to $750 for 43% of 250 US businesses"
+            ],
+            [
+              "[Neil Patel](https://neilpatel.com/blog/seo-audit-pricing/)",
+              "$500 to $7,500 for most"
+            ],
+            [
+              "[Expert Market](https://www.expertmarket.com/seo-services/seo-audit-cost)",
+              "$500 to $30,000"
+            ]
+          ]
+        },
+        "p": [
+          "The guides reach much higher than the price pages. One reason is simple: agencies with large clients rarely publish a price, so they are missing in my table. The eleven providers here work mostly for small websites.",
+          "Neil Patel also writes that an audit under $500 is usually automated. That is a fair warning, and it applies to me as well. So ask for a sample and look for sentences that could only be about that one website. A tool export does not have any."
+        ]
+      },
+      {
+        "h": "The Call and the Credit",
+        "table": {
+          "head": [
+            "Provider",
+            "Walkthrough call",
+            "Price credited later"
+          ],
+          "rows": [
+            [
+              "QC Webworks",
+              "30 minutes",
+              "Toward any project"
+            ],
+            [
+              "Mohsin Ali",
+              "45 minutes",
+              "Not stated"
+            ],
+            [
+              "WDC Tampa",
+              "15 minutes",
+              "Refund with a website project"
+            ],
+            [
+              "Reliablesoft",
+              "Yes",
+              "Not stated"
+            ],
+            [
+              "CRO.media",
+              "Yes",
+              "Not stated"
+            ],
+            [
+              "Sarhan Digital",
+              "Yes",
+              "First month of a plan"
+            ],
+            [
+              "Audit Content",
+              "Yes",
+              "Not stated"
+            ],
+            [
+              "SEOSkit",
+              "From $1,999",
+              "Not stated"
+            ],
+            [
+              "Corey Fox",
+              "Not stated",
+              "Yes, within 30 days"
+            ],
+            [
+              "Loganix",
+              "Not stated",
+              "Not stated"
+            ],
+            [
+              "SEO Freelancer Guru",
+              "$75 before the order",
+              "Not stated"
+            ]
+          ]
+        },
+        "p": [
+          "\"Not stated\" means that I did not find it on the page with the price. A credit is useful if you want to stay with the provider anyway. It is also a reason for them to find work, so ask which findings you could fix without them."
+        ]
+      },
+      {
+        "h": "Six Questions Before You Order",
+        "ordered": true,
+        "list": [
+          "Can I see a sample from a website of my size?",
+          "How many pages does a person look at, and how many does only a tool see?",
+          "Is the list sorted by effect, or do I get 200 warnings?",
+          "Who explains the findings to my developer?",
+          "Do you need access to Search Console? An audit without it cannot see which pages Google left out, and why.",
+          "What happens after the audit, and what does it cost if I do nothing with you?"
+        ]
+      },
+      {
+        "h": "When You Do Not Need to Pay",
+        "p": [
+          "If your website has ten pages, start with the free checks. Search Console shows which pages are indexed, and [a free SEO check](/tools/website-check/) reads a single page and names what is missing. Pay for an audit when you do not know why traffic fell, before a relaunch, or when you are about to sign a monthly contract. What such a contract costs is in my comparison of [13 SEO packages for small business](/articles/seo-packages-small-business/).",
+          "An audit alone changes nothing. If you want to know whether the work after it can pay off, put the numbers into the [SEO ROI calculator](/tools/seo-roi-calculator/)."
+        ]
+      },
+      {
+        "h": "What This Comparison Does Not Prove",
+        "p": [
+          "A price page says nothing about the quality of an audit. I did not order from any of the eleven, and I do not rank them. They are here because they show up in a search for audits with a fixed price and because they publish one.",
+          "Prices change. Check the page of the provider on the day you buy."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "seo-freelance-rates",
+    "title": "SEO Freelance Rates: 14 Public Hour and Day Prices",
+    "description": "I read the hourly and day rates that 14 SEO freelancers and small consultancies publish. The table shows price, smallest booking and what comes with the hour.",
+    "date": "2026-12-28",
+    "tag": "SEO costs",
+    "minutes": 6,
+    "share": "/articles/seo-freelance-rates-share.png",
+    "caseSlug": "technical-seo-home-buyer",
+    "caseLabel": "A client project with the full scope",
+    "service": "technical",
+    "sources": [
+      {
+        "label": "Ahrefs: SEO pricing, survey of 439 people",
+        "url": "https://ahrefs.com/blog/seo-pricing/"
+      },
+      {
+        "label": "Nathan Ojaokomo: SEO consultant rates, 186 consultants checked in November 2026",
+        "url": "https://nathanojaokomo.com/blog/seo-consultant-rates"
+      }
+    ],
+    "lead": "An hour of freelance SEO costs between $45 and $400 at nine providers that publish a price in US dollars, and the middle price is $249. Five more publish in pounds or euros, from €50 an hour to £450 a day. I read all fourteen pages on one day, 28 December 2026.",
+    "intro": [
+      "I work as an SEO freelancer myself, so I am not neutral. My own website lists [fixed prices](/pricing/) and no hourly rate, and further down I explain when that helps the buyer and when it does not.",
+      "An AI assistant collected the prices from the websites of the providers. Some of the fourteen are one person, some are small consultancies that sell single hours."
+    ],
+    "blocks": [
+      {
+        "h": "Nine Hourly Rates in US Dollars",
+        "image": {
+          "src": "/articles/seo-freelance-rates",
+          "width": 2000,
+          "height": 1372,
+          "phone": {
+            "width": 1120,
+            "height": 1698
+          },
+          "alt": "Bar chart of the lowest price for one hour of SEO work at nine providers: Eljo SEO Web 45 dollars, SEO Freelancer Guru 75, The OAG SEO 100, TM Blast 175, Workmatix 249, Assertive Media 250, SEO Optimizers 250, Michal Sieroslawski 398, SEOFrancisco 400.",
+          "caption": "Lowest price for one hour without a volume discount, 28 December 2026. The two highest values are single calls, converted to one hour."
+        }
+      },
+      {
+        "h": "14 SEO Freelance Rates Compared",
+        "table": {
+          "wide": true,
+          "head": [
+            "Provider",
+            "Smallest booking",
+            "Price"
+          ],
+          "rows": [
+            [
+              "[Eljo SEO Web](https://eljoseoweb.com/en/seo-consultant/)",
+              "1 hour, first 30 minutes free",
+              "$45 an hour"
+            ],
+            [
+              "[SEO Freelancer Guru](https://seofreelancerguru.com/pricing/)",
+              "1 hour, with a brief and a written summary",
+              "$75 an hour"
+            ],
+            [
+              "[The OAG SEO](https://www.theoagseo.com/on-demand-seo-consulting/)",
+              "1 hour, price depends on the task",
+              "$100 to $225 an hour"
+            ],
+            [
+              "[TM Blast](https://tmblast.com/services/hourly-seo-consulting/)",
+              "Agreed before the start, most projects 1 to 4 hours",
+              "$175 an hour"
+            ],
+            [
+              "[Workmatix](https://www.workmatix.com/one-on-one-seo-sem-coaching-sessions-in-minneapolis/)",
+              "Coaching session, a strategy session costs $350",
+              "$249 an hour"
+            ],
+            [
+              "[Assertive Media](https://www.assertive-media.com/seo-consultancy)",
+              "1 hour, $200 an hour from 10 hours",
+              "$250 an hour"
+            ],
+            [
+              "[SEO Optimizers](https://seooptimizers.com/seo/consulting/)",
+              "Strategy session, implementation costs $150 an hour",
+              "$250 an hour"
+            ],
+            [
+              "[SEOFrancisco](https://seofrancisco.com/consultation/)",
+              "30 minutes, one decision",
+              "$200 a call"
+            ],
+            [
+              "[Michal Sieroslawski](https://michalsieroslawski.com/work-with-me/)",
+              "90 minutes, with a check before and a plan after",
+              "$597 a call"
+            ],
+            [
+              "[HB Freelance](https://www.hbfreelance.com/pricing)",
+              "1 hour, a full day costs £400",
+              "£60 an hour"
+            ],
+            [
+              "[Jason Burns](https://jasonburns.co.uk/freelance-seo-consultant)",
+              "Half a day for £225",
+              "£450 a day"
+            ],
+            [
+              "[Joe Johnson](https://www.joejohnsonseo.com/pricing)",
+              "Half a day for £225, VAT included",
+              "£450 a day"
+            ],
+            [
+              "[SEO Audits](https://seo-audits.io/seo-consulting-hourly)",
+              "1 hour, £150 an hour from 10 hours",
+              "£200 an hour"
+            ],
+            [
+              "[Viktor Pasztor](https://viktorpasztor.de/en/seo-costs/)",
+              "By the hour, or €400 a month",
+              "€50 an hour"
+            ]
+          ]
+        },
+        "p": [
+          "The table keeps every price in the currency of its page. I did not convert them, because the exchange rate changes and the price on the page does not."
+        ]
+      },
+      {
+        "h": "Why the Middle Price Is Higher Than in Surveys",
+        "p": [
+          "Two larger collections show lower numbers. Ahrefs asked 439 people and found an average of $111 an hour, and nine out of ten charge $150 or less. Nathan Ojaokomo checked 186 consultants in November 2026, and those who publish an hourly price start at a median of $104.",
+          "My nine dollar prices are a small and special group. They come from people who sell a single hour of advice to strangers. An hour inside a longer project can cost less, because the first hour with a new client includes getting to know the website.",
+          "SEO Optimizers shows this on one page: advice costs $250 an hour, and the same company does the work for $150 an hour."
+        ]
+      },
+      {
+        "h": "One Provider, Several Rates",
+        "p": [
+          "These are the five hourly rates of The OAG SEO, one for each kind of task."
+        ],
+        "table": {
+          "head": [
+            "Task",
+            "Rate"
+          ],
+          "rows": [
+            [
+              "SEO strategy",
+              "$225"
+            ],
+            [
+              "Technical SEO",
+              "$200"
+            ],
+            [
+              "Keyword analysis",
+              "$175"
+            ],
+            [
+              "Local SEO",
+              "$150"
+            ],
+            [
+              "Website remediation",
+              "$100"
+            ]
+          ]
+        }
+      },
+      {
+        "p": [
+          "Deciding costs more than doing. If you already know what has to be fixed, do not pay the strategy rate for it. Ask which rate applies to which part of the work."
+        ]
+      },
+      {
+        "h": "The Hour on the Invoice Is Not the Whole Hour",
+        "p": [
+          "Two of the calls look expensive when you convert them. SEOFrancisco costs $200 for 30 minutes, which is $400 an hour. Michal Sieroslawski charges $597 for 90 minutes, which is $398 an hour.",
+          "The second price also pays for a manual check of the store before the call, a one-page briefing and a 30-day plan afterwards. The work outside the call can easily take longer than the call. SEO Freelancer Guru includes a brief and a written summary in the $75 as well.",
+          "So the first question is not the rate. It is this: does the clock also run while you prepare, and do I get something in writing?"
+        ]
+      },
+      {
+        "h": "Day Rates and Packs",
+        "p": [
+          "A day is cheaper than eight single hours. HB Freelance charges £60 an hour and £400 a day. Eight single hours would cost £480, so the day saves 17 percent.",
+          "Packs work the same way. Assertive Media goes from $250 to $200 an hour when you buy ten hours, and SEO Audits from £200 to £150. That is 20 and 25 percent less. The discount only helps when you use all the hours, so ask when they expire and whether you get money back for the rest.",
+          "At £450 a day, an eight hour day comes to about £56 an hour. The two pages with that day rate do not say how many hours their day has, so ask that too."
+        ]
+      },
+      {
+        "h": "How Many Hours Does a Problem Need?",
+        "p": [
+          "TM Blast describes a real case on its page: Bing did not index the main services of a client. The client bought two hours, and that was enough to find and fix the cause. At $175 an hour that is $350.",
+          "That is what hours are good for: one clear problem, one question, a second opinion before you sign a contract. SEO Optimizers writes that most websites need about three hours of advice for the major problems.",
+          "Hours are a bad way to buy open work. \"Improve my rankings\" has no last hour. For that you need a list of tasks with a price, or a monthly fee with a list of finished tasks. [Thirteen monthly packages](/articles/seo-packages-small-business/) show what that looks like."
+        ]
+      },
+      {
+        "h": "Hourly Rate or Fixed Price?",
+        "table": {
+          "wide": true,
+          "head": [
+            "You need",
+            "Reason",
+            "Better choice"
+          ],
+          "rows": [
+            [
+              "An answer to one question",
+              "You pay for one hour and not for a report",
+              "Hourly"
+            ],
+            [
+              "A second opinion",
+              "The size is small and known",
+              "Hourly"
+            ],
+            [
+              "A check of the whole website",
+              "You know the price before the work starts",
+              "Fixed"
+            ],
+            [
+              "Repairs from a finished list",
+              "Ask for the estimated hours first",
+              "Either"
+            ],
+            [
+              "New articles or links",
+              "You can count what you get",
+              "Fixed per piece"
+            ]
+          ]
+        },
+        "p": [
+          "I sell fixed prices. My [SEO audit](/services/seo-audit/) costs $150 for up to 25 pages. That is less than one hour at six of the nine dollar prices above, but it is a different product: you get a document of a fixed size, and not my time for any question you like.",
+          "A fixed price has a weakness too. It does not tell you how many hours you get, and a provider who works faster earns more. You are paying for the result, so the result has to be described well."
+        ]
+      },
+      {
+        "h": "If You Are the Freelancer",
+        "p": [
+          "Other people's rates tell you what is possible, not what you need. This sum tells you what you need:",
+          "Income you want plus costs, divided by the hours you can sell. Here is an example with invented numbers: $60,000 income plus $10,000 for tools, insurance and tax advice is $70,000. If you can sell 20 hours a week in 46 weeks, that is 920 hours. The rate is $76 an hour, before income tax.",
+          "The number that is easy to get wrong is the 20. Offers, invoices, learning and looking for clients are work, but nobody pays for those hours."
+        ]
+      },
+      {
+        "h": "Questions to Ask Before You Book an Hour",
+        "ordered": true,
+        "list": [
+          "What is the smallest number of hours I can buy?",
+          "Does preparation count, or only the call?",
+          "Do I get a written summary?",
+          "How many hours do you expect for my problem?",
+          "Will you ask me before you go over that number?",
+          "Who does the work: you or somebody else?",
+          "Is tax included in the price?"
+        ]
+      },
+      {
+        "h": "What These Rates Do Not Prove",
+        "p": [
+          "A high rate is not proof of good work, and a low one is not proof of bad work. I did not book any of the fourteen, and I do not rank them. They came up in web searches and publish a price. Many do not: in the count by Nathan Ojaokomo, 83 of 186 consultants had public prices. So this list is not the market.",
+          "For links, hours are the wrong unit altogether, because you buy pieces. I compared [ten link building packages](/articles/link-building-packages-compared/) by the price of one link. And if you want to know how much you can spend before SEO pays off, the [ROI calculator](/tools/seo-roi-calculator/) does that sum with your own numbers."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "seo-roi-formula-and-example",
+    "title": "SEO ROI: Formula, Example and a Quoted Table Checked",
+    "description": "How to calculate SEO ROI with a worked example, and why a table that 936 websites link to shows returns that its own numbers do not allow.",
+    "date": "2026-12-28",
+    "tag": "SEO costs",
+    "minutes": 6,
+    "share": "/articles/seo-roi-share.png",
+    "caseSlug": "flying-cat-marketing",
+    "service": "audit",
+    "sources": [
+      {
+        "label": "First Page Sage: SEO ROI Statistics, last updated 25 September 2025",
+        "url": "https://firstpagesage.com/reports/seo-roi-statistics-fc/"
+      },
+      {
+        "label": "Aswath Damodaran, NYU Stern: Margins by Sector (US), January 2026",
+        "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html"
+      }
+    ],
+    "lead": "SEO ROI is the profit from the extra visitors minus the cost of SEO, divided by the cost of SEO. Two mistakes make the number look better than it is: counting revenue instead of profit, and leaving out the first months. A table that 936 websites link to shows how easily this happens. In 6 of its 19 industries, the ROI is higher than the revenue and the cost next to it allow.",
+    "intro": [
+      "Search for the return on SEO and you find percentages between 317 and 1,389. Both ends of that range are from [a table by First Page Sage](https://firstpagesage.com/reports/seo-roi-statistics-fc/), an American SEO agency. Ahrefs counted 936 websites with a link to it on 27 December 2026. This article starts with the formula and a small example, so that you can calculate your own number. After that comes the check of the table.",
+      "I sell SEO myself, so a high percentage would suit me. An AI assistant collected both tables used here and did the arithmetic on 27 December 2026."
+    ],
+    "blocks": [
+      {
+        "h": "The SEO ROI Formula",
+        "p": [
+          "SEO ROI = (profit from extra visitors − SEO cost) ÷ SEO cost × 100",
+          "The profit is what stays after you have paid for the goods or the work: revenue times your margin. You need four numbers for it, and each one has a place where you can look it up."
+        ]
+      },
+      {
+        "list": [
+          "Extra visitors from Google: clicks in Search Console, without the searches for your own name. Those people were looking for you anyway.",
+          "Customers per 100 visitors: key events in Google Analytics, or the number of enquiries you count by hand.",
+          "Revenue per customer and margin: your own accounts.",
+          "Cost of SEO: the monthly fee, one-time work such as an audit, content, fees of publishers, and the hours of your own team."
+        ]
+      },
+      {
+        "h": "A Worked Example With Small Numbers",
+        "p": [
+          "A business pays $500 a month and $150 once for an audit. SEO brings 150 extra visitors a month when it has its full effect. Two of 100 buy, each spends $800, and the margin is 40 percent. Nothing happens in the first three months, and the full effect is there after twelve."
+        ]
+      },
+      {
+        "table": {
+          "wide": true,
+          "head": ["After", "SEO cost and profit", "SEO ROI", "With revenue"],
+          "rows": [
+            ["12 months", "$6,150 and $4,800", "−22%", "+95%"],
+            ["24 months", "$12,150 and $16,320", "+34%", "+236%"],
+            ["36 months", "$18,150 and $27,840", "+53%", "+283%"]
+          ]
+        }
+      },
+      {
+        "p": [
+          "Both columns on the right describe the same business. The SEO ROI says that year one was a loss. The last column counts revenue instead of profit, and it says that the money almost doubled. The month in which cost and profit meet is month 15.",
+          "You can put in your own numbers in the [SEO ROI calculator](/tools/seo-roi-calculator/). It shows the break-even month and a table for all 36 months."
+        ]
+      },
+      {
+        "h": "The Quoted Table Does Not Add Up",
+        "p": [
+          "First Page Sage gives two figures for each industry. The first is the return on spend: gross revenue divided by the cost of the campaign. The second is the ROI: net profit divided by the same cost.",
+          "For eCommerce the first figure is 3.65. One dollar of SEO brings $3.65 in revenue. Take the dollar away and $2.65 is left, before anybody has paid for the goods. So the ROI cannot be higher than 265 percent. The table says 317 percent. Five other industries have the same problem."
+        ]
+      },
+      {
+        "table": {
+          "wide": true,
+          "head": [
+            "Industry",
+            "Revenue per $1 of SEO",
+            "Highest possible ROI",
+            "ROI in the table"
+          ],
+          "rows": [
+            [
+              "eCommerce",
+              "$3.65",
+              "265%",
+              "317%"
+            ],
+            [
+              "Higher education",
+              "$10.40",
+              "940%",
+              "994%"
+            ],
+            [
+              "Construction",
+              "$7.40",
+              "640%",
+              "681%"
+            ],
+            [
+              "Financial services",
+              "$11.10",
+              "1,010%",
+              "1,031%"
+            ],
+            [
+              "IT staffing",
+              "$7.00",
+              "600%",
+              "612%"
+            ],
+            [
+              "Legal services",
+              "$6.15",
+              "515%",
+              "526%"
+            ]
+          ]
+        }
+      },
+      {
+        "p": [
+          "The highest possible ROI in this table belongs to a company without any other cost. The remaining 13 industries stay below that line, but only just: their numbers only fit when about 92 percent of the revenue or more is profit.",
+          "The page also has a row for technical SEO as a service. There, $1.35 of revenue per dollar becomes an ROI of 117 percent. The limit would be 35 percent.",
+          "The page does not show the campaigns behind the numbers. Perhaps the two columns come from different campaigns, or the cost of SEO was not taken off. I cannot tell from the outside, and the revenue figures may well be right."
+        ]
+      },
+      {
+        "h": "The Same Table With Real Margins",
+        "p": [
+          "What happens if you keep the revenue and use a normal margin? Aswath Damodaran of NYU Stern publishes [the average gross margin by sector](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html) for listed companies in the US. I multiplied the revenue figure by that margin and took off the cost of SEO."
+        ],
+        "image": {
+          "src": "/articles/seo-roi-margins",
+          "width": 2000,
+          "height": 1574,
+          "phone": {
+            "width": 1120,
+            "height": 2050
+          },
+          "alt": "Bar chart of SEO ROI in the First Page Sage table and after the usual gross margin. Real estate 1,389 to 386 percent, medical device 1,183 to 594, manufacturing 813 to 256, B2B SaaS 702 to 528, construction 681 to 14, IT staffing 612 to 70, eCommerce 317 to 21.",
+          "caption": "ROI as published, and the same revenue with the average gross margin of the sector. Sources: First Page Sage, Damodaran."
+        }
+      },
+      {
+        "p": [
+          "Software keeps most of its return, because a new customer costs little to serve. A shop keeps 21 percent instead of 317. In construction, where 15 cents of each dollar are left after the work is paid, 681 percent becomes 14.",
+          "So the same SEO result can be excellent for one company and barely worth it for another. The margin decides, and a table of averages does not know yours."
+        ]
+      },
+      {
+        "h": "Who These Numbers Are About",
+        "p": [
+          "The page is open about its sample: campaigns that cost about $120,000 a year, and customers who are worth $10,000 or more over time. A company that spends $500 a month on SEO is not in it.",
+          "The same is true for the break-even times of 5 to 14 months in the table. They can be right for those campaigns. For a small budget, calculate with your own waiting time and see whether you can carry the cost until then. If not, a one-time [SEO audit](/services/seo-audit/) is the smaller risk. My own prices, including what I charge a month, are on [the pricing page](/pricing/)."
+        ]
+      },
+      {
+        "h": "Five Questions for Any SEO ROI",
+        "ordered": true,
+        "list": [
+          "Is it revenue or profit? Ask for the margin that was used.",
+          "Which costs are in it? The fee, content, fees of publishers and your own hours all count. For the fee, see [what small SEO packages cost](/articles/seo-packages-small-business/). For links, compare [what packages really include](/articles/link-building-packages-compared/).",
+          "When does the calculation start? It has to include the months in which you paid and nothing happened.",
+          "Are searches for the company name taken out?",
+          "What happens with half the visitors? If the plan only works in the best case, the price is too high or the keyword is too small."
+        ]
+      },
+      {
+        "h": "What This Does Not Prove",
+        "p": [
+          "It does not prove that SEO is a bad investment. The numbers with real margins are still positive in all seven industries, if the revenue figures are right. I could not check those.",
+          "The margins are averages of listed companies, and I had to choose the closest sector: general retail for eCommerce, computer services for IT staffing, engineering and construction for construction, machinery for manufacturing. A small shop can be far away from them. Please do not quote the green bars as the ROI of your industry. Use them as a reason to calculate your own."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "directory-backlinks-dr4",
     "title": "Directory Backlinks: What 177 Listed Sites Show",
     "description": "I compared 177 sites from launch directories with 109 local businesses. Same Domain Rating today, very different under the new Ahrefs DR4.",
