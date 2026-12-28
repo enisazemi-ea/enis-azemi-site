@@ -46,6 +46,237 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    "slug": "seo-contract",
+    "title": "SEO Contract: 10 Real Terms Compared, Free Template",
+    "description": "What belongs in an SEO contract? I read the public terms of ten SEO providers: minimum term, notice, ownership, links. With a free two-page Word template.",
+    "date": "2026-12-28",
+    "tag": "SEO costs",
+    "minutes": 7,
+    "share": "/articles/seo-contract-share.png",
+    "caseSlug": "technical-seo-home-buyer",
+    "caseLabel": "A client project with the full scope",
+    "service": "technical",
+    "sources": [
+      {
+        "label": "Google Search Central: Do you need an SEO?",
+        "url": "https://developers.google.com/search/docs/fundamentals/do-i-need-seo"
+      }
+    ],
+    "lead": "An SEO contract has to answer six questions: what is delivered each month, what it costs, how you get out, who owns the texts and accounts, what happens to the links, and who is liable for what. I read the public terms of ten SEO providers. With four of them you can leave after about a month. With one, a large client is bound for a year.",
+    "intro": [
+      "Most providers show their price before their contract. The contract often costs more than the price, because it decides how long you pay. So I read the terms that ten providers from the US, Canada, the UK and Australia publish on their websites, on 28 December 2026. An AI assistant collected the clauses.",
+      "I am an SEO freelancer, so I sit on the other side of the table. I am not a lawyer, and this is not legal advice."
+    ],
+    "blocks": [
+      {
+        "h": "Ten SEO Contracts Side by Side",
+        "table": {
+          "wide": true,
+          "head": [
+            "Provider",
+            "Country",
+            "Minimum term",
+            "Notice",
+            "Owner"
+          ],
+          "rows": [
+            [
+              "[Complete SEO](https://completeseo.com/terms/)",
+              "US",
+              "None",
+              "End of the paid month",
+              "Not said"
+            ],
+            [
+              "[SEO.co](https://seo.co/services-agreement/)",
+              "US",
+              "None",
+              "30 days",
+              "Provider"
+            ],
+            [
+              "[Visionary Marketing](https://visionary-marketing.co.uk/terms-and-conditions)",
+              "UK",
+              "None",
+              "30 days",
+              "You"
+            ],
+            [
+              "[Merged Media](https://merged.ca/terms/)",
+              "Canada",
+              "None",
+              "30 days",
+              "Not said"
+            ],
+            [
+              "[Whitehat](https://whitehat-seo.co.uk/terms-of-service)",
+              "UK",
+              "3 months",
+              "60 days",
+              "You"
+            ],
+            [
+              "[Ignite SEO](https://www.igniteseo.co.uk/terms-of-service/)",
+              "UK",
+              "3 months",
+              "3 months",
+              "Not said"
+            ],
+            [
+              "[WebFX](https://www.webfx.com/marketing-terms-conditions/)",
+              "US",
+              "6 months",
+              "15 days",
+              "You"
+            ],
+            [
+              "[LocaliQ](https://localiq.com/au/legal/terms-and-conditions/seo-product-terms/)",
+              "Australia",
+              "6 cycles",
+              "7 days before the end",
+              "Provider"
+            ],
+            [
+              "[Quantum Web](https://www.quantumweb.com.au/dm-terms-and-conditions)",
+              "Australia",
+              "6 months",
+              "30, 90 or 180 days",
+              "You"
+            ],
+            [
+              "[The SEO Works](https://www.seoworks.co.uk/terms-and-conditions/)",
+              "UK",
+              "In the proposal",
+              "30 days before the term ends",
+              "Provider"
+            ]
+          ]
+        },
+        "p": [
+          "Owner means who owns the finished texts. These are the standard terms on the website. A signed proposal can say something else. LocaliQ counts in payment cycles, not in months. Quantum Web asks for 30 days up to a monthly budget of A$4,999, for 90 days up to A$14,999 and for 180 days above that."
+        ]
+      },
+      {
+        "h": "The Earliest Way Out"
+      },
+      {
+        "image": {
+          "src": "/articles/seo-contract",
+          "width": 2000,
+          "height": 1382,
+          "phone": {
+            "width": 1120,
+            "height": 1988
+          },
+          "alt": "Bar chart, months until the first possible end of the contract: Complete SEO 1, SEO.co 1, Visionary Marketing 1, Merged Media 1, Whitehat 3, WebFX 6, LocaliQ 6 cycles, Ignite SEO 6, Quantum Web 7 to 12 depending on the budget.",
+          "caption": "First possible end if you give notice as early as the terms allow. The SEO Works is not in the chart, because its term is set in each proposal. For Quantum Web the bar shows the smallest budget."
+        }
+      },
+      {
+        "p": [
+          "The minimum term is only half of the answer. What counts is the first day on which you can really be out."
+        ]
+      },
+      {
+        "list": [
+          "Notice inside the minimum term. At Whitehat you can give notice during the first three months, and the contract ends with them. At WebFX the notice has to arrive 15 days before the last month of the first six.",
+          "Notice on top of the minimum term. At Ignite SEO the right to give notice starts when the three months are over, and then the notice runs for three more. Three months become six.",
+          "Notice by budget. At Quantum Web a large client pays for six months plus 180 days of notice, so about a year.",
+          "Renewal for the same length. At The SEO Works the contract renews for as long as the first term. Miss the date with a 12-month term, and you have signed another 12 months."
+        ]
+      },
+      {
+        "p": [
+          "One question settles all of this: \"If I sign today and want to leave as soon as I can, what is the last month I pay for?\" Ask for the answer as a date, by email."
+        ]
+      },
+      {
+        "h": "Who Owns the Texts You Paid For",
+        "p": [
+          "Four of the ten contracts give the finished work to the client, three of them once everything is paid. Three keep rights with the provider, and three do not mention the question at all.",
+          "The wording matters. In the terms of SEO.co, the client gets a license to use the finished texts for normal business. At The SEO Works, everything that arises from the work belongs to the company, and the client gets a license for the changes on the website. That can work well for years. It becomes a problem when you sell the business, or when you move the texts to a new website.",
+          "If the contract is silent, add one sentence: \"All texts, images and code made for the client belong to the client once the invoice is paid.\" The same goes for accounts. Search Console, Analytics and the Business Profile should be registered to you from the first day, with the provider as a user."
+        ]
+      },
+      {
+        "h": "Nobody Guarantees a Ranking, and That Is a Good Sign",
+        "p": [
+          "None of the ten promises a position in Google, and nine say so directly. Google puts it like this: \"[No one can guarantee a #1 ranking on Google](https://developers.google.com/search/docs/fundamentals/do-i-need-seo).\" If a provider does promise one, the promise is the warning.",
+          "What a contract can guarantee is the work: four pages improved, two links placed, one report by day five. The weakest contracts are not the ones without a ranking guarantee. They are the ones without a number of anything."
+        ]
+      },
+      {
+        "h": "The Clause That Is Usually Missing: Links",
+        "p": [
+          "Links are often the largest part of the bill, and the contracts say the least about them. In only one of the ten I found a rule for links that disappear: SEO.co replaces or refunds a link that is removed within 90 days.",
+          "Four sentences are enough to close the gap:"
+        ]
+      },
+      {
+        "list": [
+          "The provider sends a list with every link, the page it is on, the page it points to and the date.",
+          "Fees for publishers are agreed before they arise.",
+          "A link that disappears within an agreed time is replaced.",
+          "Links stay in place when the contract ends."
+        ]
+      },
+      {
+        "p": [
+          "The last one sounds obvious. Ask anyway, because some offers on the market are rented links that vanish with the last payment. More on what a price for links includes is in the [comparison of ten link building packages](/articles/link-building-packages-compared/)."
+        ]
+      },
+      {
+        "h": "How Much You Get Back When Something Goes Wrong",
+        "p": [
+          "In eight of the ten contracts I found a limit for damages. It runs from the fees of the last 30 days (Merged Media) and three months (WebFX, Visionary Marketing) to twelve months (Whitehat, LocaliQ, Quantum Web, The SEO Works). Ignite SEO is in the middle with six.",
+          "For a small website that is usually fine. If most of your sales come from search, a limit of one month does not cover a failed website move. Then a backup and a written approval before each large change are worth more than a higher limit."
+        ]
+      },
+      {
+        "h": "Before You Sign: Seven Checks",
+        "ordered": true,
+        "list": [
+          "Find the numbers. How many pages, links or hours do you get each month?",
+          "Write down the last month you would pay for if you gave notice as early as possible.",
+          "Look for \"renew\". Does the contract continue month by month or for a whole new term?",
+          "Check who owns texts and accounts.",
+          "Check what happens to links and who pays the publishers.",
+          "Ask what you get in the last week: list of links, list of changes, access.",
+          "Send your changes by email and wait for a yes. A friendly answer on the phone is not part of the contract."
+        ]
+      },
+      {
+        "h": "A Free SEO Contract Template",
+        "p": [
+          "I wrote a template in plain language: two pages, 16 short sections, the fields to fill in are marked. It runs from month to month, gives the finished work to the client and has a section for links. Both sides can use it.",
+          "[Download the SEO contract template (Word)](/downloads/seo-contract-template.docx)",
+          "You can change it and use it for your own business, free and without a link. It is a starting point and not legal advice. Laws differ between states and countries, so let a lawyer read it before you sign, above all for the sections on liability and the end of the contract."
+        ]
+      },
+      {
+        "h": "Do You Need a Contract at All?",
+        "p": [
+          "For a single audit, an email with the scope, the price and the date is often enough. For monthly work, write it down, also with a freelancer you like. A contract is not a sign of distrust. It is the list of answers to questions that are easy today and hard in month seven.",
+          "If a provider has no contract, use the template above and offer to fill it in yourself. The reaction tells you a lot."
+        ]
+      },
+      {
+        "h": "What This Comparison Does Not Show",
+        "list": [
+          "Ten contracts are a small sample. I took providers whose terms are public and mention SEO. Many send their contract only with the offer.",
+          "I read the terms on one day. Providers change them, so read the current version.",
+          "I describe the clauses that matter to a client and leave out many others.",
+          "Terms say nothing about the quality of the work. A strict contract can come with good work, and a friendly one with none."
+        ]
+      },
+      {
+        "p": [
+          "What the monthly fee itself looks like is in the comparison of [SEO packages for small business](/articles/seo-packages-small-business/), and all prices are in the [SEO price list](/articles/seo-price-list/). My own prices are on the [pricing page](/pricing/)."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "ecommerce-link-building",
     "title": "Ecommerce Link Building: 500 Links of 20 Small Shops",
     "description": "Ecommerce link building with real data: I sorted 500 links of 20 small online shops. Topic articles, gift guides and shop guides bring half of them.",
@@ -766,7 +997,7 @@ export const articles: Article[] = [
         "h": "What This Comparison Does Not Prove",
         "p": [
           "I did not buy any of the plans, and I do not rank them. The providers came up in web searches for local SEO prices. A number of posts or pages says nothing about their quality. What other SEO services cost is in my [SEO price list](/articles/seo-price-list/).",
-          "Prices change, so read the page of the provider on the day you decide. For links alone, I compared [ten link building packages](/articles/link-building-packages-compared/) in the same way."
+          "Prices change, so read the page of the provider on the day you decide. For links alone, I compared [ten link building packages](/articles/link-building-packages-compared/) in the same way. And before you sign, read [what ten SEO contracts say](/articles/seo-contract/) about notice and ownership."
         ]
       }
     ]
