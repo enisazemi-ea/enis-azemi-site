@@ -3235,6 +3235,7 @@ const allArticles: Article[] = [
     "title": "How Many Backlinks Do I Need? 217 Ranking Pages Counted",
     "description": "I counted the links behind 217 first page results for 30 keywords. 73 of 162 subpages had five linking websites or fewer. How to find your own number.",
     "date": "2026-12-26",
+    "updated": "2026-12-29",
     "tag": "Link building",
     "minutes": 6,
     "share": "/articles/backlinks-share.png",
@@ -3366,6 +3367,22 @@ const allArticles: Article[] = [
         ],
         "p": [
           "If your DR is close and your page is not on page one, the page is the more likely problem, not the links. Then [on-page work](/services/on-page-seo/) comes first."
+        ]
+      },
+      {
+        "h": "How to See How Many Backlinks a Site Has",
+        "p": [
+          "Two free places answer this, one for your own website and one for any other."
+        ]
+      },
+      {
+        "list": [
+          "Your own website: open the [Links report](https://support.google.com/webmasters/answer/9049606) in Google Search Console. It shows which websites link to you and which of your pages they link to.",
+          "Any website: enter the domain in a free backlink checker, for example [the one by Ahrefs](https://ahrefs.com/backlink-checker/). Read the number of linking websites, often called referring domains."
+        ],
+        "p": [
+          "Do not be surprised when the two do not match. On 29 December 2026, Ahrefs knew 35 websites that link to my own new website, and Search Console showed zero. No tool sees every link.",
+          "Compare linking websites, not links. One website can link to you a thousand times from its footer, and it is still one website."
         ]
       },
       {
