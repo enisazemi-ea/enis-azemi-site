@@ -114,7 +114,7 @@ const allArticles: Article[] = [
         "h": "Which Links Count the Most",
         "p": [
           "Ahrefs explains the rule in its own article. Only followed links count, and only the first one from each website. What a website passes on is roughly its own rating, divided by the number of websites it links to.",
-          "The second half of that rule is the part that most people forget. I calculated it for my 25 followed links:"
+          "The second half of that rule is the part that most people forget. I calculated the share of each of my 25 followed links:"
         ]
       },
       {
@@ -123,14 +123,14 @@ const allArticles: Article[] = [
           "head": [
             "Website",
             "Rating",
-            "Links to",
-            "Share of my links"
+            "Sites it links to",
+            "Share"
           ],
           "rows": [
             [
               "LaunchUp Club",
               "13",
-              "540 websites",
+              "540",
               "14%"
             ],
             [
