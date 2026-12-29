@@ -3655,7 +3655,7 @@ const allArticles: Article[] = [
         "list": [
           "Lowest price per link: FATJOE with about $131. Its sites start at DR 20.",
           "Lowest first payment: one single link at GoPeak for $250 on a monthly term.",
-          "Lowest price for a fixed package: FATJOE with $655 for five links, paid per campaign. The next one is Link Fish Media with $1,050 a month for three links."
+          "Lowest price for a fixed package: FATJOE with $655 for five links, paid per campaign. After that come two trials with three links, GoPeak for $990 and OneLittleWeb for $999, and Link Fish Media with $1,050 a month for three links."
         ],
         "p": [
           "My own package is $600 a month for about four links, and fees for publishers come on top.",
