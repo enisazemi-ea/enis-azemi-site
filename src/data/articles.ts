@@ -47,6 +47,192 @@ export interface Article {
 
 const allArticles: Article[] = [
   {
+    "slug": "increase-domain-rating",
+    "title": "How to Increase Domain Rating: 0 to 4 in Five Days",
+    "description": "My new website went from Domain Rating 0 to 4 in five days. The full log of 35 linking websites: which links counted, which did not, and what it is worth.",
+    "date": "2026-12-28",
+    "tag": "Link building",
+    "minutes": 6,
+    "share": "/articles/dr-log-share.png",
+    "caseSlug": "qr-code-saas",
+    "caseLabel": "A client campaign: Domain Rating 12 to 59 in 13 months",
+    "service": "links",
+    "dataset": {
+      "name": "Domain Rating log of a new website, December 2026",
+      "description": "35 websites that link to a new website, with the Domain Rating, the DR4 preview, the type of link, the estimated search visits, the number of websites each one links to and the day Ahrefs first saw the link.",
+      "file": "/data/domain-rating-log-2026-12.csv",
+      "type": "text/csv",
+      "fields": [
+        "website",
+        "domain_rating",
+        "dr4_preview",
+        "followed_link",
+        "estimated_search_visits_a_month",
+        "websites_it_links_to",
+        "first_seen",
+        "date_read"
+      ],
+      "period": "2026-12-25/2026-12-28"
+    },
+    "sources": [
+      {
+        "label": "Ahrefs: Domain Rating, how it is calculated",
+        "url": "https://ahrefs.com/blog/domain-rating/"
+      },
+      {
+        "label": "Ahrefs: DR4, the next version of Domain Rating",
+        "url": "https://ahrefs.com/blog/domain-rating-dr4/"
+      }
+    ],
+    "lead": "A Domain Rating rises when new websites link to you with followed links, and small websites that link to few others can count more than famous ones. My own new website went from 0 to 4 in five days, mostly with free listings. Below is the full log. The same website still has a 0 in the next version of the rating, and it got one click from Google. So the number is easy to move and says little.",
+    "intro": [
+      "[Domain Rating](https://ahrefs.com/blog/domain-rating/) is a number by Ahrefs from 0 to 100 for the links of a whole website. Clients ask for it, directories demand it, and sellers of links advertise with it. I wanted to see what moves it at the very beginning.",
+      "An AI assistant filled in most of the forms and read the numbers, I made the decisions and passed the robot checks. All numbers are from 24 to 28 December 2026 and from one website."
+    ],
+    "blocks": [
+      {
+        "h": "The Log: 28 Websites Did Nothing, Then It Moved",
+        "image": {
+          "src": "/articles/dr-log",
+          "width": 2000,
+          "height": 1476,
+          "phone": {
+            "width": 1120,
+            "height": 1406
+          },
+          "alt": "Bar chart of linking websites at six checks. 26 December: 3, then 9. 27 December: 18, then 21. 28 December: 28 in the morning with a Domain Rating of 0, and 35 in the evening with a Domain Rating of 4. The followed ones are 1, 5, 11, 13, 19 and 25.",
+          "caption": "Websites that link to enisazemi.me according to Ahrefs, at six checks. Times are New York time."
+        }
+      },
+      {
+        "p": [
+          "On the morning of 28 December, 28 websites linked to me and 19 of them with a followed link. The rating was 0. In the evening it was 35 and 25, and the rating was 4.",
+          "At that time 166 listings, profiles and small pages were live. Ahrefs had found a fifth of them after five days. A new link needs time before a tool can count it, so do not judge a campaign in its first week."
+        ]
+      },
+      {
+        "h": "Which Links Count the Most",
+        "p": [
+          "Ahrefs explains the rule in its own article. Only followed links count, and only the first one from each website. What a website passes on is roughly its own rating, divided by the number of websites it links to.",
+          "The second half of that rule is the part that most people forget. I calculated the share of each of my 25 followed links:"
+        ]
+      },
+      {
+        "table": {
+          "wide": true,
+          "head": [
+            "Website",
+            "Rating",
+            "Sites it links to",
+            "Share"
+          ],
+          "rows": [
+            [
+              "LaunchUp Club",
+              "13",
+              "540",
+              "14%"
+            ],
+            [
+              "FreeStartupDirectories",
+              "54",
+              "2,316",
+              "13%"
+            ],
+            [
+              "CitableHub",
+              "17",
+              "1,526",
+              "6%"
+            ],
+            [
+              "twelve.tools",
+              "86",
+              "10,568",
+              "5%"
+            ],
+            [
+              "Testimonial",
+              "77",
+              "10,539",
+              "4%"
+            ],
+            [
+              "SideProjectors",
+              "72",
+              "41,874",
+              "1%"
+            ],
+            [
+              "Beacons",
+              "91",
+              "376,883",
+              "0.1%"
+            ],
+            [
+              "ProvenExpert",
+              "91",
+              "1,370,554",
+              "0.04%"
+            ]
+          ]
+        }
+      },
+      {
+        "p": [
+          "These are eight of the 25. The share is my own simple calculation and not a number from Ahrefs, and the real formula is certainly finer.",
+          "It still explains two things. The profile with the best name brought next to nothing, because it shares its strength with 1.4 million others. And nine of the 25 followed links were first seen on 28 December. Together they make up 51% of the calculated strength. That is the day on which the rating moved."
+        ]
+      },
+      {
+        "h": "The Part That Looks Bad",
+        "list": [
+          "15 of the 25 websites with a followed link have no visitors from search at all, according to Ahrefs.",
+          "Ahrefs marks 16 of the 35 linking websites as spam in its own report. The label comes from a computer model, it is not from Google, and it can be wrong. But a client who opens the report will see it.",
+          "The five followed links from websites with more than 1,000 search visits a month make up 10% of the calculated strength. So the links that could bring a customer hardly count."
+        ]
+      },
+      {
+        "h": "The Same Website in DR4: Still 0",
+        "p": [
+          "Ahrefs is working on a new version of the rating. [DR4](https://ahrefs.com/blog/domain-rating-dr4/) gives more weight to links from websites with visitors from search. It is not the default yet, but the values can be looked up.",
+          "I looked up mine on the same evening: 0. The middle rating of my 25 followed websites falls from 30 to 10 in the new version. This fits with my [test of 177 listed websites](/articles/directory-backlinks-dr4/), where the middle value fell from 19 to 0."
+        ]
+      },
+      {
+        "h": "What Google Made of It",
+        "p": [
+          "Nothing that I can show. In the same days my pages came into the index, but only after I [asked for it in Search Console](/articles/new-site-indexing-test/). Until 28 December there was one click from Google.",
+          "Google does not use Domain Rating. It is a number for people who compare websites."
+        ]
+      },
+      {
+        "h": "How I Would Increase a Domain Rating Today",
+        "ordered": true,
+        "list": [
+          "Look at the visitors of a website first. No visitors means no customers now and little weight in the next version.",
+          "Look at how many websites it links to. A page on a platform with a million profiles is good for your name, not for the rating.",
+          "Take the few listings where a customer could really look for you, and do not fill in forms for the number alone. Which ones are open and free is in my [test of 90 directories](/articles/seo-directories-tested/).",
+          "Publish one thing with your own numbers that somebody wants to quote. This page is my try.",
+          "Then ask for links in articles that people read. A software client of mine went [from 12 to 59 in 13 months](/articles/dr-12-to-59-saas-link-building/) with about two such links a month."
+        ]
+      },
+      {
+        "h": "Is a Domain Rating of 4 Good?",
+        "p": [
+          "It is a start and not a result. The scale is logarithmic, so the first steps are the cheapest and each further one needs more. Many websites with a small rating rank well: in my [count of 217 ranking pages](/articles/how-many-backlinks-do-i-need/), 73 of 162 subpages had five linking websites or fewer."
+        ]
+      },
+      {
+        "h": "What This Log Does Not Prove",
+        "p": [
+          "It is one website and five days. I cannot say which single link moved the rating, only which ones were new on that day. The rating can fall again when Ahrefs removes websites or switches to the new version.",
+          "All 35 websites with their numbers are in one file: [Domain Rating log as CSV](/data/domain-rating-log-2026-12.csv). You can use the numbers in your own article. Please name this page as the source with a link."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "seo-proposal",
     "title": "SEO Proposal Template: 10 Compared, Free Word File",
     "description": "What belongs in an SEO proposal? I compared ten public templates. All have a price, three count the work, none mentions publisher fees. With a free Word file.",
