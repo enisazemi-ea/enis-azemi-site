@@ -6,7 +6,7 @@ import { campaigns, person, ui, type Lang } from '../data/site';
 import { articles, formatDate, type Article } from '../data/articles';
 import { articlesBaseDe, articlesDe, germanPath, type GermanArticle } from '../data/articles-de';
 import { serviceByKey, servicePath } from '../data/services';
-import { rich } from '../lib/inline';
+import { rich, shown, cell } from '../lib/inline';
 import { aboutPath } from '../data/about';
 import { personNode } from '../lib/schema';
 
@@ -107,12 +107,12 @@ const jsonLd = [
             <div class="table-wrap" tabindex={b.table.wide ? 0 : undefined}>
               <table class:list={['data', b.table.wide && 'wide']}>
                 <thead><tr>{b.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
-                <tbody>{b.table.rows.map((r) => <tr>{r.map((cell) => <td set:html={rich(cell, { base, lang })} />)}</tr>)}</tbody>
+                <tbody>{b.table.rows.map((r) => <tr>{r.map((c) => <td set:html={rich(cell(c), { base, lang })} />)}</tr>)}</tbody>
               </table>
             </div>
           )}
-          {b.list && b.ordered && <ol class="numbered">{b.list.map((l) => <li><span set:html={rich(l, { base, lang })} /></li>)}</ol>}
-          {b.list && !b.ordered && <ul class="checks one">{b.list.map((l) => <li><span set:html={rich(l, { base, lang })} /></li>)}</ul>}
+          {b.list && b.ordered && <ol class="numbered">{b.list.filter(shown).map((l) => <li><span set:html={rich(l, { base, lang })} /></li>)}</ol>}
+          {b.list && !b.ordered && <ul class="checks one">{b.list.filter(shown).map((l) => <li><span set:html={rich(l, { base, lang })} /></li>)}</ul>}
           {b.p?.map((p) => <p class="prose" set:html={rich(p, { base, lang })} />)}
         </>
       ))}
