@@ -38,20 +38,20 @@ const data = interactive ? JSON.stringify({ values, months, xs: xs.map((x) => +x
     <span class="gain" data-count>{gain}</span>
   </figcaption>
   <svg class="chart" data-draw viewBox="0 0 520 220" role="img" aria-label={alt}>
-    <line x1="20" y1="200" x2="500" y2="200" stroke="#D5DCE6" />
-    <line x1="20" y1="140" x2="500" y2="140" stroke="#EDF1F4" />
-    <line x1="20" y1="80" x2="500" y2="80" stroke="#EDF1F4" />
-    <line x1="20" y1="20" x2="500" y2="20" stroke="#EDF1F4" />
-    <polygon class="chart-area" points={`${line} 500,200 20,200`} fill="#0F766E" fill-opacity="0.1" />
-    <polyline class="chart-line" pathLength="1" points={line} fill="none" stroke="#0F766E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
-    <circle cx={xs[0]} cy={ys[0]} r="5" fill="#0F766E" />
-    <circle class="chart-end" cx={xs[last]} cy={ys[last]} r="5" fill="#0F766E" />
-    <text x="28" y={ys[0] + 22} fill="#14213D" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DR {values[0]}</text>
-    <text class="chart-end chart-end-label" x="436" y={ys[last] + 29} fill="#14213D" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DR {values[last]}</text>
+    <line x1="20" y1="200" x2="500" y2="200" style="stroke: var(--edge)" />
+    <line x1="20" y1="140" x2="500" y2="140" style="stroke: var(--track)" />
+    <line x1="20" y1="80" x2="500" y2="80" style="stroke: var(--track)" />
+    <line x1="20" y1="20" x2="500" y2="20" style="stroke: var(--track)" />
+    <polygon class="chart-area" points={`${line} 500,200 20,200`} style="fill: var(--accent)" fill-opacity="0.1" />
+    <polyline class="chart-line" pathLength="1" points={line} fill="none" style="stroke: var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx={xs[0]} cy={ys[0]} r="5" style="fill: var(--accent)" />
+    <circle class="chart-end" cx={xs[last]} cy={ys[last]} r="5" style="fill: var(--accent)" />
+    <text x="28" y={ys[0] + 22} style="fill: var(--ink)" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DR {values[0]}</text>
+    <text class="chart-end chart-end-label" x="436" y={ys[last] + 29} style="fill: var(--ink)" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DR {values[last]}</text>
     {interactive && (
       <g class="chart-marker" aria-hidden="true">
-        <line class="guide" x1={xs[last]} x2={xs[last]} y1="20" y2="200" stroke="#14213D" stroke-width="1" stroke-dasharray="3 4" />
-        <circle class="dot" cx={xs[last]} cy={ys[last]} r="8" fill="#14213D" stroke="#fff" stroke-width="3" />
+        <line class="guide" x1={xs[last]} x2={xs[last]} y1="20" y2="200" style="stroke: var(--ink)" stroke-width="1" stroke-dasharray="3 4" />
+        <circle class="dot" cx={xs[last]} cy={ys[last]} r="8" style="fill: var(--solid); stroke: var(--surface)" stroke-width="3" />
       </g>
     )}
   </svg>

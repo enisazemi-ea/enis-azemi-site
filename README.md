@@ -15,6 +15,10 @@ Website for Enis Azemi, freelance SEO consultant: technical SEO, on-page SEO and
 | Privacy page and legal notice (Impressum) | `src/data/legal.ts` |
 | Styles | `src/styles/global.css` |
 
+### Light and dark mode
+
+The site follows the device setting: light by default, dark when the visitor's device is set to dark. All colors are variables at the top of `src/styles/global.css`: the first block is light, the block inside `@media (prefers-color-scheme: dark)` is dark. Use the variables for new styles instead of fixed colors, so both modes stay correct.
+
 English pages sit at the root, German pages under `/de/`. Articles, case studies and the free check exist in English only.
 
 ### Change the prices

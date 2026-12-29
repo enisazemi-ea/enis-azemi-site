@@ -8,10 +8,13 @@ const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // A page on hold is not public yet. A sentence that points to it is left out until the page is.
-const open = (text: string) =>
-  [...text.matchAll(LINK)].some((m) => held(m[2]))
-    ? text.split(/(?<=[.!?])\s+/).filter((s) => ![...s.matchAll(LINK)].some((m) => held(m[2]))).join(' ')
-    : text;
+const waits = (text: string) => [...text.matchAll(LINK)].some((m) => held(m[2]));
+const open = (text: string) => (waits(text) ? text.split(/(?<=[.!?])\s+/).filter((s) => !waits(s)).join(' ') : text);
+
+/** For lists: false when nothing of the item is left, so the item can be skipped. */
+export const shown = (text: string) => open(text) !== '';
+/** For table cells: a link to a page on hold becomes its plain label, so the row keeps its name. */
+export const cell = (text: string) => text.replace(LINK, (whole, label, href) => (held(href) ? label : whole));
 
 interface Options {
   // The site base path, for internal links.

@@ -188,7 +188,7 @@ run();
   .roi-f i { position: absolute; top: 50%; transform: translateY(-50%); font-style: normal; color: var(--muted); }
   .roi-f i:first-child { left: 16px; }
   .roi-f i:last-child { right: 16px; }
-  .roi-in input { width: 100%; padding: 11px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: 500 17px/1.4 var(--sans); font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
+  .roi-in input { width: 100%; padding: 11px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); color: var(--ink); font: 500 17px/1.4 var(--sans); font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
   .roi-in input::-webkit-inner-spin-button { appearance: none; }
   .roi-f i:first-child + input { padding-left: 30px; }
   .roi-main strong { display: block; font-size: clamp(34px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.03em; }
@@ -197,23 +197,23 @@ run();
   .roi-chart svg { display: block; max-width: 100%; height: auto; touch-action: pan-y; }
   .roi-chart text { font: 500 13px var(--sans); fill: var(--muted); font-variant-numeric: tabular-nums; }
   .roi-chart text.b { font-weight: 600; fill: var(--ink); }
-  .roi-chart .g { stroke: #e6ebf0; }
+  .roi-chart .g { stroke: var(--rule); }
   .roi-chart .e { stroke: var(--ink); stroke-dasharray: 3 4; }
   .roi-chart path { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
-  .roi-chart .p { stroke: #008573; }
-  .roi-chart .c { stroke: #c2560c; }
-  .roi-chart circle { fill: #008573; stroke: #fff; stroke-width: 2; }
+  .roi-chart .p { stroke: var(--chart-a); }
+  .roi-chart .c { stroke: var(--chart-b); }
+  .roi-chart circle { fill: var(--chart-a); stroke: var(--bg); stroke-width: 2; }
   .roi-chart figcaption { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
   .roi-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 8px; font-size: 15px; color: var(--ink-soft); }
-  .roi-key span::before { content: ''; display: inline-block; width: 20px; height: 3px; margin-right: 8px; border-radius: 2px; vertical-align: middle; background: #008573; }
-  .roi-key .kc::before { background: #c2560c; }
-  .roi-tip { position: absolute; padding: 10px 14px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 14px; line-height: 1.5; pointer-events: none; white-space: nowrap; }
+  .roi-key span::before { content: ''; display: inline-block; width: 20px; height: 3px; margin-right: 8px; border-radius: 2px; vertical-align: middle; background: var(--chart-a); }
+  .roi-key .kc::before { background: var(--chart-b); }
+  .roi-tip { position: absolute; padding: 10px 14px; border-radius: 10px; background: var(--solid); color: var(--on-solid); font-size: 14px; line-height: 1.5; pointer-events: none; white-space: nowrap; }
   .roi-tip span, .roi-tip b { display: block; font-variant-numeric: tabular-nums; }
   .roi-sum { width: 100%; border-collapse: collapse; font-size: 16.5px; font-variant-numeric: tabular-nums; }
-  .roi-sum th, .roi-sum td { padding: 11px 0 11px 16px; border-bottom: 1px solid #e6ebf0; text-align: right; white-space: nowrap; }
+  .roi-sum th, .roi-sum td { padding: 11px 0 11px 16px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
   .roi-sum th:first-child { padding-left: 0; text-align: left; }
   .roi-sum th { font-weight: 600; }
-  .roi-sum .neg { color: #a5300f; font-weight: 600; }
+  .roi-sum .neg { color: var(--neg); font-weight: 600; }
   .roi-sum .pos { color: var(--accent); font-weight: 600; }
   .roi-months summary { cursor: pointer; font-weight: 600; }
   .roi-months .table-wrap { margin-top: 12px; }

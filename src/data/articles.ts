@@ -231,11 +231,11 @@ const allArticles: Article[] = [
       {
         "list": [
           "Goal: The first enquiry that comes from a Google search.",
-          "Finding 1: 28 websites link to it in Ahrefs, and the Domain Rating is still 0. Most of the links are profiles and directories.",
+          "Finding 1: 35 websites link to it in Ahrefs, and the Domain Rating is 4 out of 100. Most of the links are profiles and directories.",
           "Finding 2: 30 of 36 pages are on Google. The technical side does not hold it back.",
           "Finding 3: 32 impressions and one click so far. Hardly anybody has seen it.",
           "Each month: Two articles with own data, two links from articles on other websites, one report.",
-          "Not included: More directory entries. They would not change finding 1.",
+          "Not included: More directory entries. They were a start, and one click shows their limit.",
           "After 90 days: Six articles online, six links, and a check of which article gets impressions."
         ]
       },
@@ -518,7 +518,7 @@ const allArticles: Article[] = [
       },
       {
         "p": [
-          "The counts for each tool are in a [CSV file](/data/saas-links-2026-12.csv)."
+          "The counts for each tool are in a [CSV file](/data/saas-links-2026-12.csv). You can use the numbers in your own article. Please name this page as the source with a link."
         ]
       }
     ]
@@ -845,7 +845,7 @@ const allArticles: Article[] = [
       {
         "table": {
           "head": [
-            "enisazemi.me, 28 December 2026",
+            "enisazemi.me, morning of 28 December 2026",
             "Number"
           ],
           "rows": [
@@ -883,7 +883,8 @@ const allArticles: Article[] = [
       {
         "p": [
           "A report that shows only the first row sounds like success: 154 links in four days. The other rows say what is true. They are profiles, directories and free pages, almost half of them pass no strength, because they are nofollow or only a mention, Ahrefs has found less than a fifth, and the Domain Rating has not moved.",
-          "The right sentence below this table is not \"great start\". It is: \"The base is done. More of the same will not help, so the next month goes into links from articles.\" A client can work with that sentence. More about the first links is in the [test of 90 SEO directories](/articles/seo-directories-tested/)."
+          "On the evening of the same day, Ahrefs showed 35 linking websites and a Domain Rating of 4. So write the date next to every number, and do not call a zero final in the first week. A 4 is still the bottom of a scale that ends at 100, and it says nothing about visitors.",
+          "The right sentence below this table is not \"great start\". It is: \"The base is done and it brought one click. The next month goes into links from articles.\" A client can work with that sentence. More about the first links is in the [test of 90 SEO directories](/articles/seo-directories-tested/)."
         ]
       },
       {
