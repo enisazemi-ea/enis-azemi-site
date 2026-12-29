@@ -66,6 +66,8 @@ const jsonLd = [
         temporalCoverage: a.dataset.period,
         variableMeasured: a.dataset.fields,
         creator: personNode(abs),
+        // The page says in plain words how the file may be used.
+        license: abs(path),
         distribution: [{ '@type': 'DataDownload', encodingFormat: a.dataset.type, contentUrl: abs(a.dataset.file) }],
       }]
     : []),

@@ -518,7 +518,7 @@ const allArticles: Article[] = [
       },
       {
         "p": [
-          "The counts for each tool are in a [CSV file](/data/saas-links-2026-12.csv)."
+          "The counts for each tool are in a [CSV file](/data/saas-links-2026-12.csv). You can use the numbers in your own article. Please name this page as the source with a link."
         ]
       }
     ]
