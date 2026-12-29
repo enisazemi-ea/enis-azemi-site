@@ -154,21 +154,21 @@ run();
 <style is:global>
   .hl label { display: block; margin-bottom: 8px; font-weight: 600; }
   .hl textarea, .hl pre { width: 100%; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--ink); font: 500 15px/1.6 var(--mono); }
-  .hl textarea { display: block; min-height: 150px; resize: vertical; white-space: pre; overflow-x: auto; background: #fff; }
+  .hl textarea { display: block; min-height: 150px; resize: vertical; white-space: pre; overflow-x: auto; background: var(--field); }
   .hl pre { margin: 0; overflow: auto; max-height: 440px; }
   .hl pre.wrap { max-width: none; white-space: pre-wrap; overflow-wrap: anywhere; }
   .hl .results { margin-top: 20px; }
   .hl .results li { padding: 12px 0; }
   .hl-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 28px 0 12px; }
   .hl-bar div { display: flex; flex-wrap: wrap; gap: 8px; }
-  .hl-bar button { padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: 500 15px/1.4 var(--sans); cursor: pointer; }
+  .hl-bar button { padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: 500 15px/1.4 var(--sans); cursor: pointer; }
   .hl-bar button:hover { border-color: var(--ink); }
-  .hl-bar button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .hl-bar button[aria-pressed='true'] { background: var(--solid); border-color: var(--solid); color: var(--on-solid); }
   .hl .tool-note { margin-top: 12px; }
   .hl textarea, .hl pre { font-variant-ligatures: none; }
   .hl-table { margin-top: 20px; }
   .hl-table table { width: 100%; border-collapse: collapse; font-size: 17px; }
-  .hl-table th, .hl-table td { padding: 12px 18px 12px 0; border-bottom: 1px solid #e6ebf0; text-align: left; vertical-align: top; }
+  .hl-table th, .hl-table td { padding: 12px 18px 12px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
   .hl-table th { font-weight: 600; }
   .hl-table td { color: var(--ink-soft); }
   .hl-table td:nth-child(-n + 2) { font-weight: 600; color: var(--ink); }

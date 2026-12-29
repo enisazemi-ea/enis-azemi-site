@@ -60,6 +60,9 @@ const year = new Date().getFullYear();
     <meta charset="utf-8" />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c1322" media="(prefers-color-scheme: dark)" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {Astro.url.pathname === '/' && <meta name="msvalidate.01" content="5030AA1C35EBEA0E8FD0D3F66C9FD6CF" />}
