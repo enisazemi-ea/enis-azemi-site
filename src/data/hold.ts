@@ -7,6 +7,8 @@ export const hold: string[] = [
   '/articles/seo-price-list/',
   '/articles/seo-packages-small-business/',
   '/de/artikel/seo-pakete-preise/',
+  // Domain Rating log, written 28 December, waits for his yes
+  '/articles/increase-domain-rating/',
   // third group
   '/articles/ecommerce-link-building/',
   '/articles/seo-audit-cost/',

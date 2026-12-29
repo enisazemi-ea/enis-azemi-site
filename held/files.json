@@ -56,5 +56,12 @@
   "articles/seo-proposal-share.png",
   "articles/seo-proposal.webp",
   "downloads/seo-proposal-template.docx"
+ ],
+ "/articles/increase-domain-rating/": [
+  "articles/dr-log-1000.webp",
+  "articles/dr-log-phone.webp",
+  "articles/dr-log-share.png",
+  "articles/dr-log.webp",
+  "data/domain-rating-log-2026-12.csv"
  ]
 }
