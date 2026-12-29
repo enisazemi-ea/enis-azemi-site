@@ -3531,6 +3531,7 @@ const allArticles: Article[] = [
     "title": "Link Building Packages: 10 Providers, $131 to $440 a Link",
     "description": "I read the public prices of 10 link building packages on one day. The full table with price per link, site approval, replacement terms and contract length.",
     "date": "2026-12-26",
+    "updated": "2026-12-29",
     "tag": "Link building prices",
     "minutes": 5,
     "share": "/articles/packages-share.png",
@@ -3642,6 +3643,23 @@ const allArticles: Article[] = [
           "A bigger package is not always cheaper per link. At Sure Oak, OneLittleWeb, Editorial.Link and Outreach Desk the price per link falls by 8 to 14 percent from the smallest to the largest package. At LinkBuilder.io it stays the same. At SaaSy Links, FATJOE and LinkPanda it rises, because the larger packages contain sites with a higher Domain Rating.",
           "The metric sets the price. FATJOE starts with sites from DR 20, SaaSy Links and LinkPanda with DR 50. A price per link means little without the kind of site behind it.",
           "The entry price decides who can buy. Three of the ten providers have a fixed package below $1,500: FATJOE, Link Fish Media and SaaSy Links. Five start at $2,999 a month or more."
+        ]
+      },
+      {
+        "h": "Affordable Link Building Packages: What the Low Prices Buy",
+        "p": [
+          "With a small budget, look at three numbers in the table and not only at one."
+        ]
+      },
+      {
+        "list": [
+          "Lowest price per link: FATJOE with about $131. Its sites start at DR 20.",
+          "Lowest first payment: one single link at GoPeak for $250 on a monthly term.",
+          "Lowest price for a fixed package: FATJOE with $655 for five links, paid per campaign. The next one is Link Fish Media with $1,050 a month for three links."
+        ],
+        "p": [
+          "My own package is $600 a month for about four links, and fees for publishers come on top.",
+          "A lower price often means a lower minimum for the sites: SaaSy Links and LinkPanda start at DR 50. That can be fine for a young website. Ask for three live links from last month before you pay, and open them. If you would not read the article, the link is too expensive at any price."
         ]
       },
       {
