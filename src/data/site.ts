@@ -519,7 +519,7 @@ export const reviews: Review[] = [
 export const ui = {
   en: {
     seoTitle: 'Freelance SEO Consultant for SaaS and B2B | Enis Azemi',
-    seoDesc: `Freelance SEO consultant for SaaS and B2B: technical SEO, on-page SEO and link building by manual outreach. Top Rated Plus on Upwork. Fixed-price audits from $${audit.publicPrice}.`,
+    seoDesc: `Freelance SEO consultant for SaaS and B2B: technical SEO, on-page SEO and link building. Top Rated Plus on Upwork. Fixed-price audits from $${audit.publicPrice}.`,
     nav: { services: 'Services', audit: 'SEO audit', results: 'Results', reviews: 'Reviews', articles: 'Articles', tool: 'Free SEO check' },
     menu: 'Menu',
     cta: 'Send your website',
