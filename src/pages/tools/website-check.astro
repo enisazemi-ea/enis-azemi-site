@@ -46,7 +46,7 @@ const jsonLd = [
 >
   <section class="hero tool-hero">
     <h1><span class="kicker">Free website SEO check<span class="sr-only">: </span></span>Check your website's <span class="accent">SEO&nbsp;basics.</span></h1>
-    <p class="lead">A free SEO check for any page: title, headings, indexing, sitemap, HTTPS and Domain Rating by Ahrefs. Enter an address and see the result, with no sign-up.</p>
+    <p class="lead">A free SEO check for any page: title, headings, indexing, sitemap, HTTPS and Domain Rating by Ahrefs, today and in the coming DR4. Enter an address and see the result, with no sign-up.</p>
 
     {enabled ? (
       <form class="tool-form" id="check-form" novalidate>
@@ -67,7 +67,7 @@ const jsonLd = [
       <div class="wrap narrow">
         <div class="tool-summary">
           <div class="tile dark"><strong id="r-score">0</strong>out of 100 on the basics</div>
-          <div class="tile"><strong id="r-dr">n/a</strong><span id="r-dr-label"><a href="https://ahrefs.com/seo/glossary/domain-rating" rel="noopener">Domain Rating</a> by <a href="https://ahrefs.com/" rel="noopener">Ahrefs</a></span></div>
+          <div class="tile"><strong id="r-dr">n/a</strong><span id="r-dr-label"><a href="https://ahrefs.com/seo/glossary/domain-rating" rel="noopener">Domain Rating</a> by <a href="https://ahrefs.com/" rel="noopener">Ahrefs</a></span><span class="dr4" id="r-dr4" hidden></span></div>
         </div>
         <p class="tool-url" id="r-url"></p>
 
@@ -163,6 +163,10 @@ const jsonLd = [
             } else {
               dr.textContent = data.domainRating;
             }
+            // DR4 is the next version of Domain Rating. Shown only when Ahrefs returns both values.
+            const dr4 = document.getElementById('r-dr4');
+            dr4.hidden = typeof data.dr4 !== 'number' || data.domainRating === null;
+            dr4.textContent = dr4.hidden ? '' : data.dr4 + ' in DR4, the next version (preview)';
             for (const group of ['onpage', 'technical']) {
               const list = document.getElementById('r-' + group);
               list.replaceChildren(...data.checks.filter((c) => c.group === group).map(row));
@@ -182,6 +186,7 @@ const jsonLd = [
 </Base>
 
 <style>
+  .dr4:not([hidden]) { display: block; margin-top: 10px; font-size: 14px; }
   .listed-on { padding: 0 24px 56px; }
   .listed-on ul { max-width: 900px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto; padding: 0; list-style: none; }
   .listed-on li { margin: 0; }

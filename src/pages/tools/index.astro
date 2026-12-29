@@ -12,7 +12,7 @@ const title = 'Free SEO Tools and Checklists | Enis Azemi';
 const description = 'Free SEO tools without a sign-up: a page check, a hreflang generator, robots.txt and llms.txt files and redirect rules. Plus checklists for audits and links.';
 interface Entry { name: string; url: string; text: string; tag: string }
 const tools: Entry[] = [
-  ...(toolOn ? [{ name: 'SEO check for one page', url: '/tools/website-check/', tag: 'On this site', text: 'Reads any page and tests 15 points, from the title to the sitemap. Shows the Domain Rating by Ahrefs as well.' }] : []),
+  ...(toolOn ? [{ name: 'SEO check for one page', url: '/tools/website-check/', tag: 'On this site', text: 'Reads any page and tests 15 points, from the title to the sitemap. Shows the Domain Rating by Ahrefs as well, today and in the coming DR4.' }] : []),
   { name: 'Hreflang generator', url: '/tools/hreflang-generator/', tag: 'On this site', text: 'Writes hreflang tags for HTML, HTTP header or sitemap and marks codes that Google ignores.' },
   { name: 'SEO ROI calculator', url: '/tools/seo-roi-calculator/', tag: 'On this site', text: 'Cost and profit month by month for three years, with the month in which SEO pays for itself.' },
   { name: 'Redirect map builder', url: 'https://redirect-map-builder.lovable.app/', tag: 'lovable.app', text: 'Paste old and new addresses of a site that moves. It finds chains and loops and writes the rules for five servers.' },

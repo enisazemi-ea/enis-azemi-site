@@ -163,28 +163,24 @@ export async function analyze(input, { ahrefsKey = '', allowPrivate = false } = 
   checks.push(check('technical', 'sitemap', 'XML sitemap',
     sitemap ? 'pass' : 'warn', sitemap ? sitemap.slice(0, 120) : 'No sitemap found in robots.txt or at the usual addresses.'));
 
-  // Authority: Domain Rating by Ahrefs (free endpoint, key stays on the server).
-  let domainRating = null;
-  let domainRatingStatus = 'no_key'; // shown in the response to help with setup; never includes the key
-  if (ahrefsKey) {
+  // Authority: Domain Rating by Ahrefs (free endpoint, key stays on the server), today and as a preview of DR4.
+  const rating = async (version) => {
+    if (!ahrefsKey) return { value: null, status: 'no_key' }; // the status helps with setup; never includes the key
     try {
-      const api = `https://api.ahrefs.com/v3/public/domain-rating-free?target=${encodeURIComponent(finalUrl.hostname)}`;
+      const api = `https://api.ahrefs.com/v3/public/domain-rating-free?target=${encodeURIComponent(finalUrl.hostname)}${version ? `&version=${version}` : ''}`;
       const r = await fetch(api, {
         signal: AbortSignal.timeout(6000),
         headers: { authorization: `Bearer ${ahrefsKey.trim()}`, accept: 'application/json' },
       });
-      if (r.ok) {
-        const j = await r.json();
-        const v = j?.domain_rating?.domain_rating ?? j?.domain_rating?.targets?.[0]?.domain_rating;
-        if (typeof v === 'number') { domainRating = Math.round(v); domainRatingStatus = 'ok'; }
-        else domainRatingStatus = 'unexpected_response';
-      } else {
-        domainRatingStatus = `ahrefs_http_${r.status}`;
-      }
+      if (!r.ok) return { value: null, status: `ahrefs_http_${r.status}` };
+      const j = await r.json();
+      const v = j?.domain_rating?.domain_rating ?? j?.domain_rating?.targets?.[0]?.domain_rating;
+      return typeof v === 'number' ? { value: Math.round(v), status: 'ok' } : { value: null, status: 'unexpected_response' };
     } catch (err) {
-      domainRatingStatus = err.name === 'TimeoutError' ? 'ahrefs_timeout' : 'ahrefs_unreachable';
+      return { value: null, status: err.name === 'TimeoutError' ? 'ahrefs_timeout' : 'ahrefs_unreachable' };
     }
-  }
+  };
+  const [dr, dr4] = await Promise.all([rating(''), rating('dr4')]);
 
   const counts = { pass: 0, warn: 0, fail: 0 };
   for (const c of checks) counts[c.status] += 1;
@@ -193,8 +189,10 @@ export async function analyze(input, { ahrefsKey = '', allowPrivate = false } = 
     host: finalUrl.hostname,
     score: Math.round(((counts.pass + counts.warn * 0.5) / checks.length) * 100),
     counts,
-    domainRating,
-    domainRatingStatus,
+    domainRating: dr.value,
+    domainRatingStatus: dr.status,
+    dr4: dr4.value,
+    dr4Status: dr4.status,
     checks,
   };
 }
