@@ -681,6 +681,7 @@ const allArticlesDe: GermanArticle[] = [
     "title": "90 SEO- und Firmenverzeichnisse im Test: 17 Einträge live",
     "description": "Ich wollte meine eigene Website in 90 Verzeichnisse eintragen. Nach zwei Tagen waren 17 Einträge live, 4 davon mit Follow-Link. Alle Zahlen und Kosten.",
     "date": "2026-12-26",
+    "updated": "2026-12-30",
     "tag": "Verzeichnisse",
     "minutes": 6,
     "share": "/articles/directory-test-share-de.png",
@@ -906,6 +907,13 @@ const allArticlesDe: GermanArticle[] = [
         },
         "p": [
           "Ich habe für keines bezahlt. Google verlangt, dass [bezahlte Links gekennzeichnet](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links?hl=de) werden. Eine Gebühr sollte also keinen Link kaufen, der für Rankings zählt."
+        ]
+      },
+      {
+        "h": "Stand 30. Dezember: 24 von 99 sind live",
+        "p": [
+          "Fünf Tage später waren einige Prüfungen abgeschlossen, und ich hatte es bei ein paar weiteren Verzeichnissen versucht. Von insgesamt 99 sind 24 live, 14 noch in Prüfung, 13 warten auf einen Schritt von mir und 48 haben nicht geklappt. Von den 24 Live-Einträgen haben 6 einen Follow-Link, 14 einen Nofollow-Link und 4 keinen Link.",
+          "Alle 99 Namen mit Ergebnis und Hauptgrund stehen in einer Datei: [Verzeichnisse als CSV, auf Englisch](/data/directory-listing-attempts-2026-12.csv). Damit können Sie sich die sparen, die nicht funktioniert haben."
         ]
       },
       {

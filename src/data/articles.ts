@@ -4140,7 +4140,8 @@ const allArticles: Article[] = [
       'I tried to list my own site in 90 SEO and business directories. 17 were live after two days, 4 with a followed link. The full table, the costs and the traps.',
     lead: 'Most free SEO directories are not free, not open or not followed. I tried 90 SEO and business directories for my own site. After two days 17 listings were live, and 4 of them carry a followed link.',
     date: '2026-12-25',
-    updated: '2026-12-27',
+    updated: '2026-12-30',
+    dataset: { name: 'Directory listing attempts, December 2026', description: 'Outcome of 99 attempts to list one new freelance website in business, agency, SEO and web directories. Each row has the directory, its Domain Rating, the group, the outcome on 30 December 2026, the type of website link, the main reason and the price or condition.', file: '/data/directory-listing-attempts-2026-12.csv', type: 'text/csv', fields: ['directory', 'domain_rating', 'group', 'outcome_2026_12_30', 'website_link', 'main_reason', 'price_or_condition'], period: '2026-12-24/2026-12-30' },
     tag: 'Directories',
     minutes: 6,
     share: '/articles/directory-test-share.png',
@@ -4237,6 +4238,13 @@ const allArticles: Article[] = [
       },
       {
         p: ['I paid for none of them. Google asks sites to mark [paid placements as sponsored](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links), so a fee should not buy a link that counts for rankings.'],
+      },
+      {
+        h: 'Update on December 30: 24 of 99 Are Live',
+        p: [
+          'Five days later some reviews had ended, and I had tried a few more directories. Of 99 in total, 24 are live, 14 are still in review, 13 wait for a step from me and 48 did not work out. Of the 24 live listings, 6 have a followed link, 14 a nofollow link and 4 show no link.',
+          'All 99 names with their outcome and the main reason are in one file: [directory listing attempts as CSV](/data/directory-listing-attempts-2026-12.csv). You can use it to skip the ones that did not work. Please name this page as the source with a link.',
+        ],
       },
       {
         h: 'What Is a Directory in SEO?',
