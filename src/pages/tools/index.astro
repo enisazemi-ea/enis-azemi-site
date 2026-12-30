@@ -28,6 +28,25 @@ const tools: Entry[] = [
   { name: 'robots.txt rules for AI crawlers', url: 'https://enisazemi-ea.github.io/ai-crawler-rules/', tag: 'github.io', text: 'Choose which of 14 AI bots may read your site and copy the lines.' },
   { name: 'SEO checks for AI agents and the terminal', url: 'https://github.com/enisazemi-ea/seo-skills', tag: 'github.com', text: 'Three small Python scripts with instructions for coding agents: check a page, a list of backlinks, or hreflang tags.' },
   { name: 'List of hreflang codes', url: 'https://hreflang-tags.pages.dev/', tag: 'pages.dev', text: 'Every language and country with a search, and the 110 codes that mean both.' },
+  { name: 'Canonical tag check', url: 'https://canonical-tag-check.firebaseapp.com/', tag: 'firebaseapp.com', text: 'Paste pages and their canonical addresses from a crawl and find the ones that point to the wrong place.' },
+  { name: 'Internal link finder', url: 'https://internal-link-finder-ceb49.web.app/', tag: 'web.app', text: 'Paste texts from your site and a keyword, and see which pages could link to the page you want to push.' },
+  { name: 'NAP consistency check', url: 'https://enisazemi-nap-consistency-check.static.hf.space/', tag: 'hf.space', text: 'Compares name, address and phone number in your business listings and marks the ones that differ.' },
+  { name: 'LocalBusiness schema generator', url: 'https://local-business-schema.wasmer.app/', tag: 'wasmer.app', text: 'Fill in address and opening hours and copy the structured data for your website.' },
+  { name: 'Click potential calculator', url: 'https://seo-click-potential-calculator.b12sites.com/', tag: 'b12sites.com', text: 'How many more visits a better position would bring, with click rates that you can change.' },
+  { name: 'Keyword grouper', url: 'https://keyword-grouper.lumi.ing/', tag: 'lumi.ing', text: 'Puts keywords with the same main words together, so that you see which ones can share a page.' },
+  { name: 'Backlink price check', url: 'https://backlink-price-check-184-site.magicpatterns.app/', tag: 'magicpatterns.app', text: 'Price, rating and visitors of link offers next to each other, with a simple advice for each line.' },
+  { name: 'Mixed content finder', url: 'https://mixed-content-finder.atoms.world/', tag: 'atoms.world', text: 'Finds images, scripts and links that still use http in the source code of a page.' },
+  { name: 'Meta robots tag reader', url: 'https://meta-robots-tag-reader-wt0d.zai-ai.site/', tag: 'zai-ai.site', text: 'Explains in plain words what a robots tag allows and forbids.' },
+  { name: 'XML sitemap from a list', url: 'https://xml-sitemap-from-list.deed.page/', tag: 'deed.page', text: 'Paste addresses and get a finished sitemap file.' },
+  { name: 'URL slug maker', url: 'https://url-slug-maker.ai.studio/', tag: 'ai.studio', text: 'Turns a page title into a short address, also with German umlauts.' },
+  { name: 'Open Graph preview', url: 'https://open-graph-preview.space.fast/', tag: 'space.fast', text: 'Shows how a page looks when somebody shares it, and what is missing.' },
+  { name: 'Disavow file check', url: 'https://disavow-file-check.webly.site/', tag: 'webly.site', text: 'Finds mistakes in a disavow file before you upload it to Google.' },
+];
+const code: Entry[] = [
+  { name: 'Go package: canonical and hreflang checks', url: 'https://pkg.go.dev/github.com/enisazemi-ea/seo-skills/seocheck', tag: 'pkg.go.dev', text: 'Two functions for template tests. No dependencies, no network.' },
+  { name: 'Elm package: the same two checks', url: 'https://package.elm-lang.org/packages/enisazemi-ea/seo-skills/latest/', tag: 'elm-lang.org', text: 'For websites that are built with Elm.' },
+  { name: 'Java class: robots rules', url: 'https://javadoc.jitpack.io/com/github/enisazemi-ea/seo-skills/java-9142ee47f6-1/javadoc/me/enisazemi/robots/package-summary.html', tag: 'jitpack.io', text: 'Joins the meta tag and the X-Robots-Tag header of a page and says what a search engine may do.' },
+  { name: 'Python scripts: documentation', url: 'https://enisazemi-seo-skills.readthedocs.io/en/latest/', tag: 'readthedocs.io', text: 'How the three scripts for pages, backlinks and hreflang tags work, and where their limits are.' },
 ];
 const templates: Entry[] = [
   { name: 'SEO contract template', url: '/articles/seo-contract/', tag: 'Word file', text: 'Two pages in plain language with 16 sections, from the monthly work to the links. With a comparison of ten real contracts.' },
@@ -59,6 +78,14 @@ const checklists: Entry[] = [
   { name: 'Google Business Profile checklist', url: 'https://business-profile-checklist.simdif.com/', tag: 'simdif.com', text: '12 points from the name to the reviews. Takes about an hour, twice a year.' },
   { name: 'What a monthly SEO report should contain', url: 'https://6b31b97129bc6.site123.me/', tag: 'site123.me', text: 'Eight things to look for, and four questions to send back.' },
   { name: 'What to prepare before you hire an SEO freelancer', url: 'https://before-you-hire-an-seo.framer.media/', tag: 'framer.media', text: 'Seven things that save paid hours, from one goal with a number to a stop date.' },
+  { name: 'Technical SEO checklist', url: 'https://enisaz-xjr6ol.mixo.io/', tag: 'mixo.io', text: 'Indexing, sitemap, speed, internal links and structured data on one page.' },
+  { name: 'Five Search Console graphs and what they mean', url: 'https://search-console-graphs.10web.cloud/', tag: '10web.cloud', text: 'Typical curves, what usually causes them, and what to check first.' },
+  { name: 'Internal links in 20 minutes', url: 'https://internal-links-guide.renderforestsites.com/', tag: 'renderforestsites.com', text: 'Two steps that help a page without a new text or a new backlink.' },
+  { name: 'How to check if a backlink is live', url: 'https://enis-azemi-seo.helpscoutdocs.com/article/4-check-backlink-live', tag: 'helpscoutdocs.com', text: 'About one minute for each link, in the browser and without a paid tool.' },
+  { name: 'Link building terms', url: 'https://link-building-terms.framer.wiki/', tag: 'framer.wiki', text: 'The words in offers and reports, each explained in one or two sentences.' },
+  { name: 'Photos on your site: seven checks', url: 'https://photo-seo.framer.photos/', tag: 'framer.photos', text: 'File size, real width, names and texts, for photos that do not slow a page down.' },
+  { name: 'SEO handover checklist', url: 'https://seo-handover-checklist.mysoftr.app/', tag: 'mysoftr.app', text: 'What to collect when you change your SEO freelancer or agency.' },
+  { name: 'ROI calculator, step by step', url: 'https://app.supademo.com/demo/c3044b28148ad9b20621bf3d0', tag: 'supademo.com', text: 'A short click-through of the calculator on this site with an example budget.' },
   { name: 'Status of the free tools', url: 'https://enisazemi.instatus.com/', tag: 'instatus.com', text: 'Shows whether the page check, the hreflang generator and the ROI calculator answer right now.' },
 ];
 const href = (u: string) => (u.startsWith('/') ? `${base}${u}` : u);
@@ -72,7 +99,7 @@ const jsonLd = [
     author: personNode(abs),
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: [...tools, ...templates, ...checklists].map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: x.url.startsWith('/') ? abs(x.url) : x.url })),
+      itemListElement: [...tools, ...code, ...templates, ...checklists].map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: x.url.startsWith('/') ? abs(x.url) : x.url })),
     },
   },
 ];
@@ -83,7 +110,7 @@ const jsonLd = [
     <p class="lead">Free, and no sign-up. Three tools and {templates.length === 1 ? 'one template' : 'two templates'} are on this site, the rest is on other platforms.</p>
   </section>
 
-  {[{ h: 'Tools', list: tools }, { h: 'Templates', list: templates }, { h: 'Checklists and guides', list: checklists }].map((g) => (
+  {[{ h: 'Tools', list: tools }, { h: 'For developers', list: code }, { h: 'Templates', list: templates }, { h: 'Checklists and guides', list: checklists }].map((g) => (
     <section class="section tool-list">
       <div class="wrap narrow">
         <h2>{g.h}</h2>
