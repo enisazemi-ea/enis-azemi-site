@@ -28,6 +28,20 @@ const placements = [...new Map(
 ).values()].sort((a, b) => b.dr - a.dr);
 
 const jsonLd = [
+  // Tells Google the name of the site, so results and name searches show "Enis Azemi" for the homepage.
+  // Google reads this from the root homepage only.
+  ...(lang === 'en'
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: person.name,
+          alternateName: ['enisazemi.me', `${person.name} SEO`],
+          url: abs('/'),
+          inLanguage: ['en', 'de'],
+        },
+      ]
+    : []),
   {
     '@context': 'https://schema.org',
     // Two types on one item. ProfessionalService is the specific type Google recommends.
