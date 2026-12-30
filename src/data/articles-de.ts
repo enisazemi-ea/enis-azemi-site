@@ -13,7 +13,7 @@ const allArticlesDe: GermanArticle[] = [
     "en": "seo-packages-small-business",
     "title": "SEO-Pakete: 14 Preise im Vergleich, mit Stundensatz",
     "description": "Was kosten SEO-Pakete? Das kleinste Paket von 14 Anbietern mit Preis, Laufzeit und Umfang. Vier Anbieter nennen Stunden: das ergibt 60 bis 123 € pro Stunde.",
-    "date": "2026-12-28",
+    "date": "2026-12-30",
     "tag": "SEO-Kosten",
     "minutes": 6,
     "share": "/articles/seo-pakete-share-de.png",

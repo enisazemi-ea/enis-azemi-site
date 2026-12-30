@@ -3,10 +3,6 @@
 // To publish a page: scripts/publish.py takes the path out of the list, moves the files and sets the date.
 export const hold: string[] = [
   // second group
-  '/articles/link-building-report/',
-  '/articles/seo-price-list/',
-  '/articles/seo-packages-small-business/',
-  '/de/artikel/seo-pakete-preise/',
   // Domain Rating log, written 28 December, waits for his yes
   '/articles/increase-domain-rating/',
   // third group
