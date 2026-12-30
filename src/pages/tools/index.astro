@@ -41,11 +41,13 @@ const tools: Entry[] = [
   { name: 'URL slug maker', url: 'https://url-slug-maker.ai.studio/', tag: 'ai.studio', text: 'Turns a page title into a short address, also with German umlauts.' },
   { name: 'Open Graph preview', url: 'https://open-graph-preview.space.fast/', tag: 'space.fast', text: 'Shows how a page looks when somebody shares it, and what is missing.' },
   { name: 'Disavow file check', url: 'https://disavow-file-check.webly.site/', tag: 'webly.site', text: 'Finds mistakes in a disavow file before you upload it to Google.' },
+  { name: 'Lost link finder', url: 'https://lost-link-finder.shipstatic.com/', tag: 'shipstatic.com', text: 'Compares two backlink lists and shows which links are new and which are gone.' },
 ];
 const code: Entry[] = [
   { name: 'Go package: canonical and hreflang checks', url: 'https://pkg.go.dev/github.com/enisazemi-ea/seo-skills/seocheck', tag: 'pkg.go.dev', text: 'Two functions for template tests. No dependencies, no network.' },
   { name: 'Elm package: the same two checks', url: 'https://package.elm-lang.org/packages/enisazemi-ea/seo-skills/latest/', tag: 'elm-lang.org', text: 'For websites that are built with Elm.' },
   { name: 'Java class: robots rules', url: 'https://javadoc.jitpack.io/com/github/enisazemi-ea/seo-skills/java-9142ee47f6-1/javadoc/me/enisazemi/robots/package-summary.html', tag: 'jitpack.io', text: 'Joins the meta tag and the X-Robots-Tag header of a page and says what a search engine may do.' },
+  { name: 'Kubernetes policy: robots header', url: 'https://artifacthub.io/packages/kyverno/enisazemi-seo/ingress-robots-header', tag: 'artifacthub.io', text: 'Reports open test websites and live websites that send a noindex header.' },
   { name: 'Python scripts: documentation', url: 'https://enisazemi-seo-skills.readthedocs.io/en/latest/', tag: 'readthedocs.io', text: 'How the three scripts for pages, backlinks and hreflang tags work, and where their limits are.' },
 ];
 const templates: Entry[] = [
@@ -86,6 +88,7 @@ const checklists: Entry[] = [
   { name: 'Photos on your site: seven checks', url: 'https://photo-seo.framer.photos/', tag: 'framer.photos', text: 'File size, real width, names and texts, for photos that do not slow a page down.' },
   { name: 'SEO handover checklist', url: 'https://seo-handover-checklist.mysoftr.app/', tag: 'mysoftr.app', text: 'What to collect when you change your SEO freelancer or agency.' },
   { name: 'ROI calculator, step by step', url: 'https://app.supademo.com/demo/c3044b28148ad9b20621bf3d0', tag: 'supademo.com', text: 'A short click-through of the calculator on this site with an example budget.' },
+  { name: 'Which SEO work should come first?', url: 'https://enis-azemi.involve.me/which-seo-work-should-come-first', tag: 'involve.me', text: 'Four questions, one minute, no email address needed.' },
   { name: 'Status of the free tools', url: 'https://enisazemi.instatus.com/', tag: 'instatus.com', text: 'Shows whether the page check, the hreflang generator and the ROI calculator answer right now.' },
 ];
 const href = (u: string) => (u.startsWith('/') ? `${base}${u}` : u);
