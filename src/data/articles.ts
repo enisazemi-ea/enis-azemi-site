@@ -898,7 +898,7 @@ const allArticles: Article[] = [
     "slug": "link-building-report",
     "title": "Link Building Report: 13 Columns and a Free Template",
     "description": "What belongs in a link building report? 13 columns for the link list, one page for the client, and the report of my own website as an example. Free Excel file.",
-    "date": "2026-12-28",
+    "date": "2026-12-30",
     "tag": "Link building",
     "minutes": 6,
     "share": "/articles/link-report-share.png",
@@ -1614,7 +1614,7 @@ const allArticles: Article[] = [
     "slug": "seo-price-list",
     "title": "SEO Price List: 89 Public Prices for Five Services",
     "description": "What does SEO cost? 89 public prices in one list: packages, local SEO, audits, hours and links, with the lowest, middle and highest price and a free CSV.",
-    "date": "2026-12-28",
+    "date": "2026-12-30",
     "tag": "SEO costs",
     "minutes": 5,
     "share": "/articles/seo-price-list-share.png",
@@ -2093,7 +2093,7 @@ const allArticles: Article[] = [
     "slug": "seo-packages-small-business",
     "title": "SEO Packages for Small Business: 13 Smallest Plans",
     "description": "I read the smallest monthly SEO package at 13 providers. The table shows price, contract and what you can count, and one simple division shows the rest.",
-    "date": "2026-12-28",
+    "date": "2026-12-30",
     "tag": "SEO costs",
     "minutes": 6,
     "share": "/articles/seo-packages-share.png",
@@ -3235,6 +3235,7 @@ const allArticles: Article[] = [
     "title": "How Many Backlinks Do I Need? 217 Ranking Pages Counted",
     "description": "I counted the links behind 217 first page results for 30 keywords. 73 of 162 subpages had five linking websites or fewer. How to find your own number.",
     "date": "2026-12-26",
+    "updated": "2026-12-29",
     "tag": "Link building",
     "minutes": 6,
     "share": "/articles/backlinks-share.png",
@@ -3366,6 +3367,22 @@ const allArticles: Article[] = [
         ],
         "p": [
           "If your DR is close and your page is not on page one, the page is the more likely problem, not the links. Then [on-page work](/services/on-page-seo/) comes first."
+        ]
+      },
+      {
+        "h": "How to See How Many Backlinks a Site Has",
+        "p": [
+          "Two free places answer this, one for your own website and one for any other."
+        ]
+      },
+      {
+        "list": [
+          "Your own website: open the [Links report](https://support.google.com/webmasters/answer/9049606) in Google Search Console. It shows which websites link to you and which of your pages they link to.",
+          "Any website: enter the domain in a free backlink checker, for example [the one by Ahrefs](https://ahrefs.com/backlink-checker/). Read the number of linking websites, often called referring domains."
+        ],
+        "p": [
+          "Do not be surprised when the two do not match. On 29 December 2026, Ahrefs knew 35 websites that link to my own new website, and Search Console showed zero. No tool sees every link.",
+          "Compare linking websites, not links. One website can link to you a thousand times from its footer, and it is still one website."
         ]
       },
       {
@@ -3514,6 +3531,7 @@ const allArticles: Article[] = [
     "title": "Link Building Packages: 10 Providers, $131 to $440 a Link",
     "description": "I read the public prices of 10 link building packages on one day. The full table with price per link, site approval, replacement terms and contract length.",
     "date": "2026-12-26",
+    "updated": "2026-12-29",
     "tag": "Link building prices",
     "minutes": 5,
     "share": "/articles/packages-share.png",
@@ -3625,6 +3643,23 @@ const allArticles: Article[] = [
           "A bigger package is not always cheaper per link. At Sure Oak, OneLittleWeb, Editorial.Link and Outreach Desk the price per link falls by 8 to 14 percent from the smallest to the largest package. At LinkBuilder.io it stays the same. At SaaSy Links, FATJOE and LinkPanda it rises, because the larger packages contain sites with a higher Domain Rating.",
           "The metric sets the price. FATJOE starts with sites from DR 20, SaaSy Links and LinkPanda with DR 50. A price per link means little without the kind of site behind it.",
           "The entry price decides who can buy. Three of the ten providers have a fixed package below $1,500: FATJOE, Link Fish Media and SaaSy Links. Five start at $2,999 a month or more."
+        ]
+      },
+      {
+        "h": "Affordable Link Building Packages: What the Low Prices Buy",
+        "p": [
+          "With a small budget, look at three numbers in the table and not only at one."
+        ]
+      },
+      {
+        "list": [
+          "Lowest price per link: FATJOE with about $131. Its sites start at DR 20.",
+          "Lowest first payment: one single link at GoPeak for $250 on a monthly term.",
+          "Lowest price for a fixed package: FATJOE with $655 for five links, paid per campaign. After that come two trials with three links, GoPeak for $990 and OneLittleWeb for $999, and Link Fish Media with $1,050 a month for three links."
+        ],
+        "p": [
+          "My own package is $600 a month for about four links, and fees for publishers come on top.",
+          "A lower price often means a lower minimum for the sites: SaaSy Links and LinkPanda start at DR 50. That can be fine for a young website. Ask for three live links from last month before you pay, and open them. If you would not read the article, the link is too expensive at any price."
         ]
       },
       {

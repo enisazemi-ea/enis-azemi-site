@@ -12,7 +12,7 @@ const title = 'Free SEO Tools and Checklists | Enis Azemi';
 const description = 'Free SEO tools without a sign-up: a page check, a hreflang generator, robots.txt and llms.txt files and redirect rules. Plus checklists for audits and links.';
 interface Entry { name: string; url: string; text: string; tag: string }
 const tools: Entry[] = [
-  ...(toolOn ? [{ name: 'SEO check for one page', url: '/tools/website-check/', tag: 'On this site', text: 'Reads any page and tests 15 points, from the title to the sitemap. Shows the Domain Rating by Ahrefs as well.' }] : []),
+  ...(toolOn ? [{ name: 'SEO check for one page', url: '/tools/website-check/', tag: 'On this site', text: 'Reads any page and tests 15 points, from the title to the sitemap. Shows the Domain Rating by Ahrefs as well, today and in the coming DR4.' }] : []),
   { name: 'Hreflang generator', url: '/tools/hreflang-generator/', tag: 'On this site', text: 'Writes hreflang tags for HTML, HTTP header or sitemap and marks codes that Google ignores.' },
   { name: 'SEO ROI calculator', url: '/tools/seo-roi-calculator/', tag: 'On this site', text: 'Cost and profit month by month for three years, with the month in which SEO pays for itself.' },
   { name: 'Redirect map builder', url: 'https://redirect-map-builder.lovable.app/', tag: 'lovable.app', text: 'Paste old and new addresses of a site that moves. It finds chains and loops and writes the rules for five servers.' },
@@ -35,6 +35,7 @@ const templates: Entry[] = [
   { name: 'Link building report template', url: '/articles/link-building-report/', tag: 'Excel file', text: 'A list with 13 columns and one page for the client. Counts live links, costs and checks that are too old.' },
 ].filter((x) => !held(x.url));
 const checklists: Entry[] = [
+  { name: 'Directory listing checklist', url: 'https://directory-listing-checklist.webflow.io/', tag: 'webflow.io', text: 'Six checks of two minutes that show which directory forms you can skip.' },
   { name: 'New website SEO: the first 30 days', url: 'https://enisazemi.altervista.org/new-website-seo-first-30-days/', tag: 'altervista.org', text: 'Four weeks, one short list for each week, from Search Console to the first links.' },
   { name: 'How the free tools work', url: 'https://enisazemi.mintlify.site/', tag: 'mintlify.site', text: 'All 15 tests of the SEO check with their limits, and what to fix first.' },
   { name: 'SEO audit guide in five pages', url: 'https://enis-azemi.gitbook.io/enis-azemi-docs', tag: 'gitbook.io', text: 'What to look at in an audit, in which order.' },
