@@ -50,7 +50,7 @@ const allArticles: Article[] = [
     "slug": "increase-domain-rating",
     "title": "How to Increase Domain Rating: 0 to 11 in One Week",
     "description": "My new website went from Domain Rating 0 to 11 in one week. The full log of 51 linking websites: which links counted, which did not, and what it is worth.",
-    "date": "2026-12-30",
+    "date": "2027-01-01",
     "tag": "Link building",
     "minutes": 6,
     "share": "/articles/dr-log-share.png",
