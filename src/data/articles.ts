@@ -47,6 +47,257 @@ export interface Article {
 
 const allArticles: Article[] = [
   {
+    "slug": "ahrefs-domain-rating-drop-dr4",
+    "title": "Ahrefs Domain Rating Drop? What DR4 Does to Page One",
+    "description": "169 of 177 websites on page one of Google score lower in DR4, the new Ahrefs Domain Rating. How to check yours and what a drop really tells you.",
+    "date": "2027-01-01",
+    "tag": "Link building",
+    "minutes": 6,
+    "share": "/articles/dr4-page-one-share.png",
+    "caseSlug": "qr-code-saas",
+    "caseLabel": "A client campaign: Domain Rating 12 to 59 in 13 months",
+    "service": "links",
+    "sources": [
+      {
+        "label": "Ahrefs: DR4, the next version of Domain Rating",
+        "url": "https://ahrefs.com/blog/domain-rating-dr4/"
+      },
+      {
+        "label": "Ahrefs: Domain Rating, how it is calculated",
+        "url": "https://ahrefs.com/blog/domain-rating/"
+      },
+      {
+        "label": "SaneChoice: both versions for 11,800 websites",
+        "url": "https://www.sanechoice.cloud/seo/ahrefs-dr4-domain-rating-study/"
+      }
+    ],
+    "lead": "A lower Domain Rating in DR4 does not mean that your website is in trouble. I looked up 177 websites that stood on page one of Google in the last weeks. In the new version of the rating, 169 of them score lower than today. The middle one falls by 6 points. So compare your number with your competitors, and not with your own number of last month.",
+    "intro": [
+      "DR4 is the next version of [Domain Rating by Ahrefs](https://ahrefs.com/), the number from 0 to 100 for the links of a website. It was planned for 1 December 2026, then Ahrefs [delayed it](https://ahrefs.com/blog/domain-rating-dr4/) and has not named a new date. The dashboard still shows the old version, but the new scores can already be looked up.",
+      "An AI assistant read the numbers on 1 January 2027 and did the arithmetic. I sell link building, so I have an interest in the topic. My own new website has a rating of 16 today and 0 in DR4."
+    ],
+    "blocks": [
+      {
+        "h": "How to Check Your DR4 Now",
+        "p": [
+          "You do not find it in the Ahrefs dashboard yet. These are the ways I tried on 1 January:"
+        ]
+      },
+      {
+        "list": [
+          "A free checker: the [DR4 checker by Alberto Murillo](https://albertomurillo.pro/en/tools/dr4-checker/) takes up to 100 domains and shows both versions next to each other. No account needed. For three websites it showed the same numbers that I had from Ahrefs.",
+          "The source: Ahrefs has a free data feed for Domain Rating. It gives the old version unless the request says version=dr4. This is the way for a longer list, and it is how I got the numbers below.",
+          "The [demo page](https://detailed.com/dr-v4/) that Ahrefs names in its article shows examples, but I found no search field there any more."
+        ]
+      },
+      {
+        "p": [
+          "Write down the date and the version next to every number. Until the switch, two people can look at the same website and both be right with different ratings."
+        ]
+      },
+      {
+        "h": "Almost Every Website on Page One Falls",
+        "image": {
+          "src": "/articles/dr4-page-one",
+          "width": 2000,
+          "height": 1474,
+          "phone": {
+            "width": 1120,
+            "height": 1720
+          },
+          "alt": "Bar chart of middle ratings, DR today and DR4. Websites on page one of Google: 4 to 0 with a rating below 10, 41.5 to 27 with 10 to 69, 79 to 72 with 70 to 89, 92 to 90.5 with 90 or more. 72 small pages on free hosts: 77 to 0.",
+          "caption": "Middle rating today and in DR4. Domain Rating by Ahrefs, read on 1 January 2027."
+        }
+      },
+      {
+        "p": [
+          "The websites come from my [count of 217 ranking pages](/articles/how-many-backlinks-do-i-need/): the normal results on page one for 30 keywords, ten local searches in New York, ten business services and ten types of software. The positions are from 18 November to 26 December 2026. Without the doubles, 177 websites are left."
+        ]
+      },
+      {
+        "table": {
+          "wide": true,
+          "head": [
+            "Rating today",
+            "Websites",
+            "DR today",
+            "DR4",
+            "Middle change"
+          ],
+          "rows": [
+            [
+              "Below 10",
+              "15",
+              "4",
+              "0",
+              "-4"
+            ],
+            [
+              "10 to 69",
+              "66",
+              "41.5",
+              "27",
+              "-14"
+            ],
+            [
+              "70 to 89",
+              "56",
+              "79",
+              "72",
+              "-6"
+            ],
+            [
+              "90 or more",
+              "40",
+              "92",
+              "90.5",
+              "-1"
+            ],
+            [
+              "All",
+              "177",
+              "73",
+              "65",
+              "-6"
+            ]
+          ]
+        }
+      },
+      {
+        "p": [
+          "169 websites score lower, six stay the same and two gain. 60 of them lose 10 points or more. All ratings on this page are [Domain Rating by Ahrefs](https://ahrefs.com/).",
+          "The very strong names hardly move. The middle of the field pays the most, and that is where most small and medium companies are. A roofing company in New York goes from 51 to 7. It stood on page one for a search for roofers when I took the positions."
+        ]
+      },
+      {
+        "h": "15 Websites Rank With a DR4 Below 1",
+        "p": [
+          "This is the part I would show to a worried client. Fifteen of the 177 websites have a DR4 below 1, and twelve of them have exactly 0. They still stood on page one, for searches such as \"electrician nyc\", \"roofing company nyc\" and \"document translation services\". Ten of the 15 are small companies with a local search.",
+          "Then I compared the order. For every keyword I took each pair of results and asked whether the higher one also has the higher rating. With the rating of today that is true for 56 of 100 pairs. With DR4 it is also 56 of 100. A coin would get 50. So once a website is on page one, neither version says much about who stands above whom.",
+          "Ahrefs tested this on a far larger scale, with 10 million hosts. There DR4 fits the number of ranking positions better than the old version across all hosts, and worse for main domains alone. My small test does not contradict that, because it only looks inside page one."
+        ]
+      },
+      {
+        "h": "The Scores Are Still Moving",
+        "p": [
+          "Many articles about DR4 repeat the examples that Ahrefs published on 5 November. I looked up the same websites again, and several are clearly lower on 1 January. The last two columns are DR4:"
+        ]
+      },
+      {
+        "table": {
+          "wide": true,
+          "head": [
+            "Website",
+            "DR today",
+            "5 Nov",
+            "1 Jan"
+          ],
+          "rows": [
+            [
+              "play.google.com",
+              "100",
+              "96",
+              "96"
+            ],
+            [
+              "airtable.com",
+              "91",
+              "92",
+              "91"
+            ],
+            [
+              "zoho.com",
+              "92",
+              "91",
+              "90"
+            ],
+            [
+              "monday.com",
+              "91",
+              "90",
+              "85"
+            ],
+            [
+              "blogs.microsoft.com",
+              "96",
+              "89",
+              "82"
+            ],
+            [
+              "help.ahrefs.com",
+              "92",
+              "75",
+              "72"
+            ],
+            [
+              "teamwork.com",
+              "81",
+              "82",
+              "73"
+            ],
+            [
+              "insights.samsung.com",
+              "93",
+              "74",
+              "69"
+            ]
+          ]
+        }
+      },
+      {
+        "p": [
+          "I am not the first to see this. SaneChoice read both versions for almost 11,800 websites on 22 November and again on 29 December. In their largest group, 8,440 ordinary websites, the typical DR4 [went from 37 to 27](https://www.sanechoice.cloud/seo/ahrefs-dr4-domain-rating-study/) while the old rating stayed at 37.",
+          "Ahrefs wrote on 1 December that the changes should be small on average. That average counts every host they know. So do not promise anybody a DR4 number yet, mine included."
+        ]
+      },
+      {
+        "h": "A DR 90 Link From a Free Page Is Now a 0",
+        "p": [
+          "The biggest change is for subdomains. Today a page on a free website builder shows the rating of the builder. In DR4 it gets its own, based on the links to that one address.",
+          "I can test this on myself. In the last week of December I put small tools, guides and profiles on free hosts, most of them built by the AI assistant. The first ones are in my [Domain Rating log](/articles/increase-domain-rating/). 72 of them have their own subdomain. Today they show a middle rating of 77, and 16 of them show 90 or more. In DR4 all 72 have a 0. They are new and hardly anybody besides me links to them, so the 0 is fair.",
+          "Remember this when somebody offers you \"DR 90 backlinks\". Ask for the exact address of the page and look up the DR4 of that host. With a page on a free host, the 90 belongs to the host and not to the page that links to you."
+        ]
+      },
+      {
+        "h": "Your Rating Dropped and DR4 Is Not Live Yet?",
+        "p": [
+          "Then it has another reason. These are the usual ones, and Ahrefs [explains how the number works](https://ahrefs.com/blog/domain-rating/):"
+        ]
+      },
+      {
+        "ordered": true,
+        "list": [
+          "A website that linked to you removed the link or became weaker itself.",
+          "A website that links to you now links to more other websites, so your share is smaller.",
+          "The websites at the top got stronger. The scale ends at 100, so everybody else is pushed down."
+        ]
+      },
+      {
+        "p": [
+          "One or two points are normal. For more than that, open the list of lost links in Ahrefs and sort it by the strongest websites. If one good link is gone, write to the owner of the page and ask. That is a better hour than ordering 50 new directory links."
+        ]
+      },
+      {
+        "h": "What I Would Do Before the Switch",
+        "ordered": true,
+        "list": [
+          "Look up both versions for your website and for three competitors, and save them with the date.",
+          "If you report to a client or a boss, tell them now that the scale is going to change.",
+          "Look at your clicks in Search Console next to the rating. If the clicks are stable, nothing happened to your website.",
+          "Stop buying links by rating alone. Ask how many visitors the linking page has. My [test of two launch directories](/articles/directory-backlinks-dr4/) shows what links without visitors are worth in DR4.",
+          "Do not react with a pile of quick links. They moved my own rating from 0 to 16 in nine days, and DR4 is still 0."
+        ]
+      },
+      {
+        "h": "What This Does Not Prove",
+        "p": [
+          "It is one day, 30 keywords and only websites that already rank. It says nothing about websites that never reach page one. The positions are up to six weeks older than the ratings. Small differences between two ratings can also be rounding.",
+          "Google does not use Domain Rating. It is useful for comparing websites, and after the switch it will probably be harder to inflate. That part is good news for everybody with links from pages that people visit."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "increase-domain-rating",
     "title": "How to Increase Domain Rating: 0 to 11 in One Week",
     "description": "My new website went from Domain Rating 0 to 11 in one week. The full log of 51 linking websites: which links counted, which did not, and what it is worth.",

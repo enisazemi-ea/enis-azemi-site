@@ -2,6 +2,8 @@
 // and sentences with a link to it are left out. Its pictures and files wait in held/ and not in public/.
 // To publish a page: scripts/publish.py takes the path out of the list, moves the files and sets the date.
 export const hold: string[] = [
+  // DR4 article, written 1 January, waits for his yes
+  '/articles/ahrefs-domain-rating-drop-dr4/',
   // third group
   '/articles/ecommerce-link-building/',
   '/articles/seo-audit-cost/',
