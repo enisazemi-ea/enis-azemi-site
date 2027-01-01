@@ -1,6 +1,17 @@
 {
+  "trailingSlash": true,
   "redirects": [
     { "source": "/enis-azemi-site", "destination": "/", "permanent": true },
-    { "source": "/enis-azemi-site/:path*", "destination": "/:path*", "permanent": true }
+    { "source": "/enis-azemi-site/(.*)", "destination": "/$1", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    }
   ]
 }

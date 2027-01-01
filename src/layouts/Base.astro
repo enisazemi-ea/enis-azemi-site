@@ -24,7 +24,10 @@ interface Props {
   // Preview image for shared links, 1200 x 630.
   image?: string;
 }
-const { lang = 'en', title, description, alt, noindex = false, jsonLd = [], cta, ogType = 'website', image = '/share-card-2.png' } = Astro.props;
+const { lang = 'en', title: fullTitle, description, alt, noindex = false, jsonLd = [], cta, ogType = 'website', image = '/share-card-2.png' } = Astro.props;
+// Google cuts titles at about 60 characters. A longer title drops the name at the end, which Google shows as the site name anyway.
+const brandSuffix = ` | ${person.name}`;
+const title = fullTitle.length > 60 && fullTitle.endsWith(brandSuffix) ? fullTitle.slice(0, -brandSuffix.length) : fullTitle;
 const t = ui[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;

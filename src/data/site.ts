@@ -190,7 +190,7 @@ export const campaigns: Campaign[] = [
     kicker: 'SaaS link building case study',
     lead: 'A link building campaign for a QR code generator SaaS. With 23+ links placed in articles on SaaS, marketing and e-commerce blogs, its Domain Rating grew from 12 to 59 in 13 months.',
     published: '2026-12-16',
-    updated: '2026-12-24',
+    updated: '2026-12-30',
     dr: { before: 12, after: 59 },
     series: {
       start: '2024-09',
@@ -237,7 +237,7 @@ export const campaigns: Campaign[] = [
     kicker: 'Technical SEO case study',
     lead: 'A 30-day technical and on-page SEO project for a cash home buyer in Houston. The Ahrefs Health Score went from 86 to 100, and pages with errors went from 63 to 1.',
     published: '2026-12-22',
-    updated: '2026-12-24',
+    updated: '2026-12-30',
     services: ['technical', 'onpage'],
     health: { before: 86, after: 100 },
     tag: { en: 'Technical SEO · Local services, Houston', de: 'Technisches SEO · Lokale Dienstleistung, Houston' },
